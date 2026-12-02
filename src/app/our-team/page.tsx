@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Compass, HeartHandshake, Radio, ShieldCheck } from "lucide-react";
+import {
+  Compass,
+  HeartHandshake,
+  Radio,
+  ShieldCheck,
+} from "lucide-react";
 import { CompanyPageHero } from "@/components/company/CompanyPageHero";
-import { CompanyPagesFooterNav } from "@/components/company/CompanyPagesFooterNav";
-import { RidgeTrekkerWatermark } from "@/components/company/RidgeTrekkerWatermark";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getPublishedTeamMembers } from "@/lib/data";
 import { buildBreadcrumbJsonLd } from "@/lib/seo";
@@ -12,7 +14,7 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Our Team",
   description:
-    "Meet the licensed Sherpa expedition leaders, senior trekking guides, and Kathmandu operations crew at Brothers Holidays Adventure.",
+    "Meet the licensed Sherpa expedition leaders, senior trekking guides, and Kathmandu operations crew at Nepal Frontier Trek.",
 };
 
 const FALLBACK_TEAM = [
@@ -93,64 +95,67 @@ export default async function OurTeamPage() {
         ])}
       />
 
-      <main className="min-h-screen bg-white text-[#111827]">
+      <main className="min-h-screen bg-[#fcfbf9] text-[#102019]">
         <CompanyPageHero
           eyebrow="Kathmandu & Khumbu Field Crew"
           title="Our Mountain Team"
           subtitle="Senior Sherpa climbers, government-licensed trekking guides, wilderness medics, and Thamel operations staff who lead every departure directly."
           imageSrc="/images/trips/peak.jpg"
-          imageAlt="High Himalayan ridge ascent led by Brothers Holidays Adventure mountain guides"
+          imageAlt="High Himalayan ridge ascent led by Nepal Frontier Trek mountain guides"
         />
 
-        {/* Roster Section with Signature Ridge & Trekker Watermark */}
-        <section className="relative w-full overflow-hidden bg-white py-16 sm:py-20">
-          <RidgeTrekkerWatermark />
-
-          <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 space-y-14">
-            <div className="max-w-2xl space-y-2.5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#3f6e15]">
-                Veteran Leadership
-              </p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-semibold uppercase tracking-wide text-[#111827]">
-                The Guides Leading Your Trail
-              </h2>
-              <p className="text-sm sm:text-base text-[#374151] leading-relaxed">
-                Raised in the Khumbu, Manaslu, and Langtang valleys, our crew blends multi-generational route knowledge with international mountain safety standards.
+        <section className="w-full py-14 sm:py-20 px-5 sm:px-8">
+          <div className="max-w-6xl mx-auto space-y-14">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#e7e3dc] pb-6">
+              <div className="max-w-2xl space-y-2">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f7841e]">
+                  Veteran Leadership
+                </p>
+                <h2 className="font-heading text-3xl sm:text-4xl font-bold uppercase tracking-tight text-[#102019]">
+                  The Guides Leading Your Trail
+                </h2>
+              </div>
+              <p className="text-sm text-[#57534e] max-w-md leading-relaxed">
+                Raised in the Khumbu, Manaslu, and Langtang valleys, our crew
+                blends multi-generational route knowledge with international
+                mountain safety standards.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {teamMembers.map((member) => (
                 <article
                   key={member.id}
-                  className="group rounded-2xl border border-[#e7e3dc] bg-white p-4 shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between space-y-4"
+                  className="group rounded-[14px] border border-[#e7e3dc] bg-white overflow-hidden shadow-[0_1px_3px_rgba(28,25,23,0.04)] flex flex-col justify-between"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#f5f3ef]">
-                    <Image
-                      src={member.image}
-                      alt={member.alt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      unoptimized={member.image.startsWith("/api/uploads/")}
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
+                  <div className="p-3 pb-0">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[10px] bg-[#f4f0e8]">
+                      <Image
+                        src={member.image}
+                        alt={member.alt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        unoptimized={member.image.startsWith("/api/uploads/")}
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
                   </div>
 
-                  <div className="space-y-2 px-1 pb-1 flex-1 flex flex-col justify-between">
+                  <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
                     <div className="space-y-1.5">
-                      <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#374151]">
-                        <Compass className="h-3.5 w-3.5 text-[#3f6e15] shrink-0" />
+                      <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#6b665f]">
+                        <Compass className="h-3.5 w-3.5 text-[#f7841e] shrink-0" />
                         <span>{member.experience}</span>
                       </div>
-                      <h3 className="font-heading text-2xl font-bold text-[#111827] tracking-tight">
+                      <h3 className="font-heading text-2xl font-bold text-[#102019] tracking-tight">
                         {member.name}
                       </h3>
-                      <p className="text-xs sm:text-sm font-semibold text-[#3f6e15]">
+                      <p className="text-xs sm:text-sm font-semibold text-[#f7841e]">
                         {member.role}
                       </p>
                     </div>
 
-                    <p className="pt-2.5 border-t border-stone-100 text-sm italic text-[#374151] leading-relaxed">
+                    <p className="rounded-[8px] border border-[#efece6] bg-[#faf8f4] p-3 text-sm italic text-[#57534e] leading-relaxed">
                       &ldquo;{member.quote}&rdquo;
                     </p>
                   </div>
@@ -165,42 +170,21 @@ export default async function OurTeamPage() {
                 return (
                   <div
                     key={item.title}
-                    className="rounded-2xl border border-[#e7e3dc] bg-white/95 p-6 space-y-2.5 shadow-2xs"
+                    className="rounded-[12px] border border-[#e7e3dc] bg-white p-6 space-y-3"
                   >
-                    <div className="h-10 w-10 rounded-xl bg-[#3f6e15]/10 text-[#3f6e15] flex items-center justify-center">
+                    <div className="grid h-10 w-10 place-items-center rounded-[8px] bg-[#fdf4ec] text-[#f7841e]">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <h3 className="font-heading text-lg font-bold text-[#111827]">
+                    <h3 className="font-heading text-lg font-bold text-[#102019]">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-[#374151] leading-relaxed">
+                    <p className="text-sm text-[#57534e] leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
                 );
               })}
             </div>
-
-            {/* CTA */}
-            <div className="rounded-2xl border border-[#e7e3dc] bg-white/95 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <p className="font-heading text-xl font-bold text-[#111827]">
-                  Want to speak directly with a lead guide about your route?
-                </p>
-                <p className="text-sm text-[#374151]">
-                  Message our Thamel desk with your target dates and altitude goals.
-                </p>
-              </div>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#3f6e15] hover:bg-[#315710] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors shrink-0"
-              >
-                <span>Talk With a Guide</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            <CompanyPagesFooterNav currentPath="/our-team" />
           </div>
         </section>
       </main>

@@ -18,43 +18,43 @@ export function CompanyPageHero({
   objectPosition?: string;
 }) {
   return (
-    <section className="relative w-full h-[46vh] min-h-[340px] max-h-[460px] flex items-end overflow-hidden bg-[#081318] text-white">
-      <Image
-        src={imageSrc}
-        alt={imageAlt}
-        fill
-        priority
-        sizes="100vw"
-        className={`object-cover ${objectPosition}`}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(to top, rgba(8,19,24,0.92) 0%, rgba(8,19,24,0.52) 55%, rgba(8,19,24,0.74) 100%)",
-        }}
-      />
+    <section className="relative w-full bg-[#f4f0e8] border-b border-[#e3ddd3] pt-28 pb-10 sm:pt-32 sm:pb-14">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="lg:col-span-7 space-y-4">
+          <div className="flex items-center gap-2.5">
+            <span className="h-[2px] w-7 bg-[#f7841e] shrink-0" />
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#f7841e]">
+              {eyebrow}
+            </p>
+          </div>
 
-      <div className="relative z-10 max-w-6xl mx-auto w-full px-5 sm:px-8 pt-28 pb-10 sm:pb-12 space-y-3">
-        <div className="flex items-center gap-2.5">
-          <span className="h-[1.5px] w-7 bg-[#a3cf75] shrink-0" />
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#a3cf75]">
-            {eyebrow}
+          <h1 className="font-heading text-3xl sm:text-5xl font-bold uppercase tracking-tight text-[#102019] leading-[1.05]">
+            {title}
+          </h1>
+
+          <p className="text-[15px] sm:text-base text-[#57534e] max-w-xl leading-relaxed">
+            {subtitle}
           </p>
+
+          {metaNote && (
+            <p className="inline-flex items-center rounded-[6px] border border-[#e3ddd3] bg-white px-3 py-1 text-xs font-medium text-[#6b665f]">
+              {metaNote}
+            </p>
+          )}
         </div>
 
-        <h1 className="font-serif text-3xl sm:text-5xl font-semibold uppercase tracking-wide text-white leading-[1.08] drop-shadow-sm">
-          {title}
-        </h1>
-
-        <p className="text-sm sm:text-base text-white/85 max-w-2xl leading-relaxed">
-          {subtitle}
-        </p>
-
-        {metaNote && (
-          <p className="pt-1 text-xs font-medium text-white/70">{metaNote}</p>
-        )}
+        <div className="lg:col-span-5">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] border border-[#ddd5c7] bg-[#091e15] shadow-[0_14px_34px_-16px_rgba(9,30,21,0.28)]">
+            <Image
+              src={imageSrc}
+              alt={imageAlt}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className={`object-cover ${objectPosition}`}
+            />
+          </div>
+        </div>
       </div>
     </section>
   );

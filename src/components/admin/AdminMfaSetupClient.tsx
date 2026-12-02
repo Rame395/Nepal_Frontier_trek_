@@ -137,7 +137,7 @@ export default function AdminMfaSetupClient({
   function handleDownloadBackupCodes() {
     if (!backupCodes) return;
     const text = [
-      "BROTHERS Holidays Adventure — Admin Recovery Backup Codes",
+      "Nepal Frontier Trek — Admin Recovery Backup Codes",
       `Account: ${adminEmail}`,
       `Generated: ${new Date().toISOString()}`,
       "",
@@ -148,7 +148,7 @@ export default function AdminMfaSetupClient({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "brothers-admin-backup-codes.txt";
+    a.download = "nepal-frontier-admin-backup-codes.txt";
     a.click();
     URL.revokeObjectURL(url);
   }

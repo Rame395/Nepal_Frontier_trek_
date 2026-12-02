@@ -1,444 +1,259 @@
-"use client";
-
-import type { ReactNode } from "react";
-import { useEffect, useRef } from "react";
-import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
 interface Pillar {
+  number: string;
+  metric: string;
   title: string;
   description: string;
-  renderIcon: (className: string) => ReactNode;
 }
 
-function SherpaPeaksIcon({ className }: { className: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-    >
-      <path
-        d="M3 19.5 9.2 8.2l3.8 6 2.8-4.2L21 19.5H3Z"
-        fill="#3f6e15"
-        fillOpacity="0.1"
-        stroke="#1c1917"
-        strokeWidth={1.6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="m7.1 12.2 2.1 1.2 2.1-1.3"
-        stroke="#3f6e15"
-        strokeWidth={1.6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M9.2 8.2V4.5m0 0 3.2 1.2L9.2 7"
-        stroke="#3f6e15"
-        strokeWidth={1.6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function AlpineSafetyIcon({ className }: { className: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-    >
-      <path
-        d="M12 3 4.8 6.3v5.4c0 4.6 3.1 8.5 7.2 9.5 4.1-1 7.2-4.9 7.2-9.5V6.3L12 3Z"
-        fill="#3f6e15"
-        fillOpacity="0.09"
-        stroke="#1c1917"
-        strokeWidth={1.6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M7.8 12.2h2.1l1.3-2.6 1.7 5 1.4-2.4h2.1"
-        stroke="#3f6e15"
-        strokeWidth={1.7}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function VillageCareIcon({ className }: { className: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-    >
-      <path
-        d="M3.5 19.5h17"
-        stroke="#1c1917"
-        strokeWidth={1.6}
-        strokeLinecap="round"
-      />
-      <path
-        d="M5.5 19.5v-5.5l4-3.2 4 3.2v5.5"
-        fill="#3f6e15"
-        fillOpacity="0.1"
-        stroke="#1c1917"
-        strokeWidth={1.6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M9.5 19.5v-2.8"
-        stroke="#3f6e15"
-        strokeWidth={1.6}
-        strokeLinecap="round"
-      />
-      <path
-        d="M17.2 19.5v-7.2m0 0-2.6 3.5h5.2l-2.6-3.5Zm0-4.2-2.1 2.8h4.2l-2.1-2.8Z"
-        stroke="#3f6e15"
-        strokeWidth={1.6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function TrailMapIcon({ className }: { className: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-    >
-      <path
-        d="M3.5 6.5 9 4l6 2.5 5.5-2.5v13.5L15 20l-6-2.5L3.5 20V6.5Z"
-        fill="#1c1917"
-        fillOpacity="0.05"
-        stroke="#1c1917"
-        strokeWidth={1.6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M9 4v13.5M15 6.5V20"
-        stroke="#1c1917"
-        strokeWidth={1.4}
-        strokeOpacity="0.35"
-      />
-      <path
-        d="M6.8 14.5c1.8-2.8 3.5-4.5 5.6-3.2 1.8 1.1 3.3-.4 4.8-2.6"
-        stroke="#3f6e15"
-        strokeWidth={1.6}
-        strokeLinecap="round"
-      />
-      <circle cx="17.2" cy="8.7" r="1.4" fill="#3f6e15" />
-    </svg>
-  );
-}
-
-function DirectLedgerIcon({ className }: { className: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-    >
-      <path
-        d="M6 3.8h12v16.4l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3V3.8Z"
-        fill="#d97706"
-        fillOpacity="0.08"
-        stroke="#1c1917"
-        strokeWidth={1.6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M9 8.5h6M9 12h4.2"
-        stroke="#1c1917"
-        strokeWidth={1.5}
-        strokeLinecap="round"
-      />
-      <path
-        d="m9.2 15.6 1.5 1.4 3.5-3.4"
-        stroke="#3f6e15"
-        strokeWidth={1.7}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function SummitLeadIcon({ className }: { className: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-    >
-      <circle
-        cx="12"
-        cy="12"
-        r="8.5"
-        fill="#3f6e15"
-        fillOpacity="0.08"
-        stroke="#1c1917"
-        strokeWidth={1.6}
-      />
-      <path
-        d="M12 3.5v1.6M12 18.9v1.6M3.5 12h1.6M18.9 12h1.6"
-        stroke="#1c1917"
-        strokeWidth={1.5}
-        strokeLinecap="round"
-      />
-      <path
-        d="m15 9-1.9 4.5L8.6 15l1.9-4.5L15 9Z"
-        fill="#3f6e15"
-        fillOpacity="0.2"
-        stroke="#3f6e15"
-        strokeWidth={1.5}
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-const PILLARS: Pillar[] = [
+const FEATURED_PILLARS: Pillar[] = [
   {
-    title: "Local Sherpa Expertise",
+    number: "01",
+    metric: "24/7",
+    title: "24/7 Heli Rescue & Oximeter Checks",
     description:
-      "Born and raised across Nepal's mountain valleys, our licensed Sherpa guides know every trail rhythm, weather shift, and hidden viewpoint firsthand.",
-    renderIcon: (cls) => <SherpaPeaksIcon className={cls} />,
+      "Twice-daily blood-oxygen readings above 3,000 m, Garmin inReach satellite tracking, and direct Thamel rescue dispatch with your high-altitude insurer.",
   },
   {
-    title: "Safety-First Approach",
+    number: "02",
+    metric: "100%",
+    title: "Native Sherpa & Tamang Lead Guides",
     description:
-      "Structured acclimatisation days, calibrated pulse oximeters, satellite weather checks, and Kathmandu rescue coordination keep every trekker protected.",
-    renderIcon: (cls) => <AlpineSafetyIcon className={cls} />,
-  },
-  {
-    title: "Responsible Himalayan Travel",
-    description:
-      "Small group footprints, fair porter welfare, and family-run mountain teahouses ensure your journey directly supports highland communities.",
-    renderIcon: (cls) => <VillageCareIcon className={cls} />,
-  },
-  {
-    title: "Personalized Itineraries",
-    description:
-      "No rigid cookie-cutter schedules—we adapt daily walking distances, rest days, and route extensions around your pace and travel window.",
-    renderIcon: (cls) => <TrailMapIcon className={cls} />,
-  },
-  {
-    title: "Transparent Direct Pricing",
-    description:
-      "Book directly with our Thamel operations desk with a clear upfront USD breakdown for permits, flights, and lodges—zero hidden fees or surprises.",
-    renderIcon: (cls) => <DirectLedgerIcon className={cls} />,
-  },
-  {
-    title: "Seasoned Mountain Leadership",
-    description:
-      "Led by veteran Nepalese trek and expedition leaders with thousands of safe high-pass crossings across Everest, Annapurna, Manaslu, and Langtang.",
-    renderIcon: (cls) => <SummitLeadIcon className={cls} />,
+      "Government-licensed guides born in Solukhumbu, Langtang, and Gorkha—salaried year-round with full medical insurance and alpine kit.",
   },
 ];
 
+const SUPPORTING_PILLARS: Pillar[] = [
+  {
+    number: "03",
+    metric: "1:4",
+    title: "Max 1:4 Guide-to-Trekker Ratio",
+    description:
+      "Tight guide-to-guest ratios and flexible daily pacing so acclimatisation stops and rest days adjust to how you actually feel.",
+  },
+  {
+    number: "04",
+    metric: "5,400 m+",
+    title: "Off-Beaten Mustang & Dolpo Routes",
+    description:
+      "In-house restricted-area permits and teahouse-to-camp logistics for Upper Mustang, Nar Phu, and Dolpo—well beyond the crowded trails.",
+  },
+  {
+    number: "05",
+    metric: "20 kg",
+    title: "All Permits & Gear Check in Kathmandu",
+    description:
+      "TIMS, Sagarmatha, ACAP, and MCAP permits arranged before you land, plus an in-person Thamel gear briefing and strict 20 kg IPPG porter cap.",
+  },
+  {
+    number: "06",
+    metric: "Direct",
+    title: "Direct Local USD Pricing",
+    description:
+      "Book straight with our Kathmandu operations desk on an itemized USD tariff covering permits, flights, lodges, and crew—zero overseas markups.",
+  },
+];
+
+const REGISTRY_SPECS = [
+  { label: "ESTABLISHED", value: "2012", editorial: true },
+  { label: "TREKS COMPLETED", value: "4,800+", editorial: true },
+  { label: "GOVT. REG. NO.", value: "58177/068", editorial: false },
+  { label: "NTB LICENSE", value: "1509", editorial: false },
+];
+
+function TopographicPattern() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
+    >
+      <svg
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        className="w-full h-full"
+        fill="none"
+      >
+        <g stroke="#d4cbb9" strokeWidth="1.1" opacity="0.45">
+          {/* Upper-left ridge contours */}
+          <path d="M-80 180 C60 110 190 95 310 155 C410 205 470 300 390 385 C305 475 130 445 -60 490" />
+          <path d="M-90 225 C45 155 170 145 270 195 C355 235 405 310 340 375 C270 445 115 415 -75 450" />
+          <path d="M-95 270 C35 205 145 195 225 235 C295 270 335 320 285 368 C230 420 100 385 -85 412" />
+          <ellipse cx="145" cy="295" rx="95" ry="48" transform="rotate(-12 145 295)" />
+          <ellipse cx="148" cy="296" rx="52" ry="25" transform="rotate(-12 148 296)" />
+
+          {/* Center-to-right Himalayan pass contours */}
+          <path d="M520 -40 C610 110 740 165 920 145 C1110 124 1270 25 1500 95" />
+          <path d="M580 -35 C655 85 775 130 935 112 C1095 95 1245 15 1485 65" />
+          <path d="M645 -30 C710 60 815 95 950 80 C1085 66 1225 8 1470 38" />
+
+          {/* Lower-right valley saddle contours */}
+          <path d="M880 940 C930 780 1045 660 1210 640 C1340 624 1435 675 1520 650" />
+          <path d="M940 945 C985 805 1085 705 1230 688 C1345 674 1435 715 1515 696" />
+          <path d="M1005 950 C1045 830 1130 748 1255 735 C1355 724 1435 755 1510 742" />
+          <ellipse cx="1290" cy="835" rx="135" ry="62" transform="rotate(8 1290 835)" />
+          <ellipse cx="1292" cy="836" rx="76" ry="34" transform="rotate(8 1292 836)" />
+
+          {/* Mid-field subtle elevation sweep */}
+          <path d="M460 560 C630 515 790 545 960 485 C1130 425 1295 360 1510 410" />
+          <path d="M490 615 C655 570 810 595 985 535 C1155 478 1310 415 1515 462" />
+          <path d="M-40 720 C140 675 305 710 475 765 C650 822 775 815 910 880" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 export default function WhyChooseUs() {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const watermarkRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReduced) {
-      if (watermarkRef.current) {
-        watermarkRef.current.style.transform = "translate3d(0, 0px, 0)";
-      }
-      return;
-    }
-
-    let rafId = 0;
-    let inView = false;
-
-    const updateWatermark = () => {
-      rafId = 0;
-      const section = sectionRef.current;
-      const watermark = watermarkRef.current;
-      if (!section || !watermark || !inView) return;
-
-      const rect = section.getBoundingClientRect();
-      const viewportH = window.innerHeight || 900;
-      if (rect.bottom < -160 || rect.top > viewportH + 160) return;
-
-      const progress = Math.min(
-        Math.max((viewportH - rect.top) / (viewportH + rect.height), 0),
-        1
-      );
-      const shiftY = ((progress - 0.5) * -36).toFixed(2);
-      watermark.style.transform = `translate3d(0, ${shiftY}px, 0)`;
-    };
-
-    const onScroll = () => {
-      if (!inView || rafId) return;
-      rafId = window.requestAnimationFrame(updateWatermark);
-    };
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        inView = entry?.isIntersecting ?? false;
-        if (inView) {
-          updateWatermark();
-        }
-      },
-      { rootMargin: "160px 0px 160px 0px", threshold: 0 }
-    );
-
-    const sectionEl = sectionRef.current;
-    if (sectionEl) {
-      observer.observe(sectionEl);
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-
-    return () => {
-      observer.disconnect();
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
-      id="why-choose-us"
-      className="relative w-full overflow-hidden bg-white py-20 sm:py-24 lg:py-28 text-[#111827] border-t border-stone-100"
+      id="why-nepal-frontier-trek"
+      aria-label="Why trek with Nepal Frontier Trek"
+      className="relative w-full bg-[#f4f0e8] py-16 sm:py-20 lg:py-24 border-b border-[#dfd7c9]"
     >
-      {/* Subtle Bottom-Left Trekker & Himalayan Ridge Silhouette Background Art */}
-      <div
-        ref={watermarkRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -bottom-5 z-0 select-none md:will-change-transform"
-      >
-        <svg
-          viewBox="0 0 1440 340"
-          preserveAspectRatio="xMidYMax slice"
-          className="w-full h-[230px] sm:h-[290px] lg:h-[340px]"
-        >
-          {/* Rolling Himalayan foothill ridge */}
-          <path
-            d="M0 340 L0 265 C95 220 155 192 225 194 C285 196 340 238 415 262 C495 288 575 282 670 258 C785 228 895 245 1015 256 C1135 268 1275 232 1440 252 L1440 340 Z"
-            fill="#f1f0ec"
-            opacity="0.88"
-          />
-          <path
-            d="M0 340 L0 296 C150 268 270 278 405 292 C565 308 725 274 915 286 C1105 298 1280 268 1440 288 L1440 340 Z"
-            fill="#edf1ea"
-            opacity="0.92"
-          />
+      <TopographicPattern />
 
-          {/* Subtle alpine grass tufts along ridge shoulder */}
-          <path
-            d="M368 248 L363 230 M372 248 L374 226 M377 249 L385 233 M382 251 L392 240 M360 247 L352 235"
-            stroke="#eceae4"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        {/* Sticky Left Column */}
+        <div className="lg:col-span-5 lg:sticky lg:top-28 self-start space-y-6">
+          <div className="space-y-3">
+            <p className="font-mono text-[11.5px] font-semibold tracking-[0.06em] uppercase text-[#f7841e]">
+              Field Operations · Thamel, Kathmandu
+            </p>
 
-          {/* Standing trekker with backpack & trekking poles on the left ridge */}
-          <g fill="#f0efe9" stroke="#f0efe9" opacity="0.95">
-            <line
-              x1="154"
-              y1="145"
-              x2="137"
-              y2="240"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-            <line
-              x1="216"
-              y1="148"
-              x2="233"
-              y2="240"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-            <circle cx="185" cy="84" r="10.5" stroke="none" />
-            <path
-              d="M170 98 C163 101 160 112 161 132 L164 152 L169 152 L168 198 L175 198 L182 162 L188 162 L195 198 L202 198 L201 150 L206 149 L207 115 C206 102 199 97 189 96 L176 96 Z"
-              stroke="none"
-            />
-            <rect
-              x="166"
-              y="98"
-              width="20"
-              height="38"
-              rx="6"
-              stroke="none"
-            />
-            <path
-              d="M167 107 L154 143 M202 108 L216 146"
-              fill="none"
-              strokeWidth="5.5"
-              strokeLinecap="round"
-            />
-          </g>
-        </svg>
-      </div>
+            <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-[-0.02em] leading-[1.08] text-[#102019]">
+              Why Nepal Frontier
+            </h2>
+          </div>
 
-      {/* Foreground Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
-        {/* Centered Header Matching Selected High Routes */}
-        <ScrollReveal
-          distance={20}
-          className="max-w-2xl mx-auto text-center space-y-2.5"
-        >
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#3f6e15]">
-            The Brothers Difference
+          <p className="text-[15px] leading-[1.7] text-[#57534e]">
+            We organize private, fully supported treks across Nepal, Tibet, and
+            Bhutan directly from our operations office in Thamel—combining
+            native Sherpa leadership, structured acclimatisation, and direct
+            local USD pricing.
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#111827] tracking-wide uppercase leading-tight">
-            Why Brothers Holidays
-          </h2>
-          <p className="text-sm sm:text-[15px] text-[#374151] leading-relaxed">
-            Built in Kathmandu on local Sherpa leadership, structured
-            acclimatisation, and direct transparent pricing.
-          </p>
-        </ScrollReveal>
 
-        {/* Open 3x2 Horizontal Feature Grid */}
-        <div className="mt-12 sm:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 lg:gap-x-12 gap-y-10 sm:gap-y-12">
-          {PILLARS.map((pillar, idx) => (
-            <ScrollReveal key={pillar.title} delay={idx * 65} distance={20}>
-              <div className="group flex items-start gap-4 sm:gap-5">
-                <div className="w-14 h-14 rounded-[12px] bg-white border border-stone-100/90 shadow-[0_10px_28px_-8px_rgba(28,25,23,0.12),0_2px_6px_-1px_rgba(28,25,23,0.05)] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5">
-                  {pillar.renderIcon("w-6 h-6")}
+          {/* Bordered Technical Registry Spec Table */}
+          <div className="rounded-[10px] border border-[#d6cdbe] bg-[#faf8f4] overflow-hidden">
+            <div className="px-3.5 py-2 border-b border-[#e3dcd0] bg-[#efeae0]/70 flex items-center justify-between font-mono text-[10.5px] font-semibold tracking-[0.06em] text-[#57534e]">
+              <span>KATHMANDU REGISTRY</span>
+              <span>TAAN · NMA · NTB</span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-px bg-[#e3dcd0]">
+              {REGISTRY_SPECS.map((spec) => (
+                <div key={spec.label} className="bg-[#faf8f4] px-3.5 py-3">
+                  <span className="block font-mono text-[10.5px] font-medium tracking-[0.05em] text-[#6b665f]">
+                    {spec.label}
+                  </span>
+                  <span
+                    className={
+                      spec.editorial
+                        ? "mt-1 block font-editorial text-[22px] font-semibold leading-tight text-[#102019] tabular-nums"
+                        : "mt-1.5 block font-mono text-[13px] font-semibold leading-tight text-[#102019] tabular-nums"
+                    }
+                  >
+                    {spec.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Tightened Left-Aligned CTAs */}
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
+            <Link
+              href="/about"
+              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto rounded-[10px] bg-[#f7841e] hover:bg-[#de7110] text-white px-5 py-2.5 text-sm font-semibold transition-colors shadow-[0_2px_10px_rgba(247,132,30,0.18)]"
+            >
+              <span>About our Kathmandu team</span>
+              <ArrowUpRight className="w-4 h-4 stroke-[2]" />
+            </Link>
+
+            <Link
+              href="/why-nepal-frontier-trek"
+              className="inline-flex items-center justify-center w-full sm:w-auto rounded-[10px] border border-[#102019]/20 bg-[#faf8f4] hover:border-[#102019] text-[#102019] px-5 py-2.5 text-sm font-semibold transition-colors"
+            >
+              Read our safety charter
+            </Link>
+          </div>
+        </div>
+
+        {/* Right Column: Anchor Photograph + Varied 2-Column Pillars */}
+        <div className="lg:col-span-7 space-y-6">
+          {/* Anchor Field Photograph */}
+          <div className="relative rounded-[14px] overflow-hidden border border-[#d6cdbe] bg-[#102019] aspect-[16/9] sm:aspect-[21/10]">
+            <Image
+              src="/images/home-camp.jpg"
+              alt="Glowing expedition tents at Khumbu Glacier camp beneath Mount Everest at dusk"
+              fill
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              className="object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#102019]/65 via-transparent to-transparent"
+            />
+            <span className="absolute bottom-3 left-3 rounded-[6px] bg-[#102019]/78 backdrop-blur-xs border border-white/15 px-3 py-1 font-mono text-[11px] text-white/95">
+              KHUMBU GLACIER CAMP · 5,364 M
+            </span>
+          </div>
+
+          {/* Highlighted Core Differentiators (01-02) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {FEATURED_PILLARS.map((item) => (
+              <article
+                key={item.number}
+                className="rounded-[12px] bg-[#fcfbf8] border border-[#d8d0c2] p-5 sm:p-6 shadow-[0_2px_10px_rgba(16,32,25,0.04)] hover:border-[#f7841e]/45 transition-colors flex flex-col"
+              >
+                <div className="flex items-baseline justify-between gap-2 pb-3 border-b border-[#eae3d7]">
+                  <span className="font-mono text-xs font-semibold text-[#f7841e] tabular-nums">
+                    {item.number}
+                  </span>
+                  <span className="font-editorial text-[26px] font-semibold leading-none text-[#102019] tabular-nums">
+                    {item.metric}
+                  </span>
                 </div>
 
-                <div className="min-w-0">
-                  <h3 className="font-sans text-[17px] sm:text-[18px] font-semibold text-[#111827] leading-snug tracking-tight group-hover:text-[#3f6e15] transition-colors">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-2 font-sans text-[13.5px] sm:text-[14px] leading-[1.65] text-[#374151]">
-                    {pillar.description}
-                  </p>
+                <h3 className="mt-4 font-heading text-[18px] font-semibold leading-snug text-[#102019]">
+                  {item.title}
+                </h3>
+
+                <p className="mt-2 text-[14px] leading-[1.68] text-[#57534e]">
+                  {item.description}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          {/* Remaining Clean Open Entries (03-06) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6 pt-2">
+            {SUPPORTING_PILLARS.map((item) => (
+              <article
+                key={item.number}
+                className="pt-5 border-t border-[#d8d0c2]"
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-mono text-xs font-semibold text-[#6b665f] tabular-nums">
+                    {item.number}
+                  </span>
+                  <span className="font-editorial text-[20px] font-semibold leading-none text-[#102019] tabular-nums">
+                    {item.metric}
+                  </span>
                 </div>
-              </div>
-            </ScrollReveal>
-          ))}
+
+                <h3 className="mt-3 font-heading text-[16.5px] font-semibold leading-snug text-[#102019]">
+                  {item.title}
+                </h3>
+
+                <p className="mt-1.5 text-[14px] leading-[1.65] text-[#57534e]">
+                  {item.description}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

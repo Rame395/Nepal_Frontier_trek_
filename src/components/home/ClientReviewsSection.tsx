@@ -269,7 +269,7 @@ export default function ClientReviewsSection({
   return (
     <section
       aria-label="Traveller Reviews"
-      className="relative w-full bg-[#faf9f6] py-20 sm:py-24 border-t border-[#e7e3dc]"
+      className="relative w-full bg-[#faf9f6] py-12 sm:py-14 lg:py-16 border-t border-[#e7e3dc]"
     >
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
         {/* Centered Header Matching All Homepage Sections */}
@@ -316,7 +316,7 @@ export default function ClientReviewsSection({
           <div className="max-w-xl mx-auto rounded-[16px] border border-[#e7e3dc] bg-white p-8 text-center space-y-3">
             <p className="text-sm text-[#374151]">
               Be the first traveler to share your rating and trek experience with
-              Brothers Holidays Adventure.
+              Nepal Frontier Trek.
             </p>
             <button
               type="button"

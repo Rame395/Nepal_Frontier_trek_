@@ -187,7 +187,7 @@ export default function MirrorHighRoutes({
   return (
     <section
       ref={sectionRef}
-      className="relative w-full pt-4 sm:pt-8 lg:pt-10 pb-14 sm:pb-20 lg:pb-28 bg-[#edf2f7] text-[#111827] overflow-hidden"
+      className="relative w-full py-12 sm:py-14 lg:py-16 bg-[#edf2f7] text-[#111827] overflow-hidden"
     >
       {/* Soft bottom white mist transition fade */}
       <div
@@ -200,7 +200,7 @@ export default function MirrorHighRoutes({
       />
 
       {/* Centered Editorial Header */}
-      <ScrollReveal className="relative z-20 max-w-2xl mx-auto px-5 sm:px-6 text-center mb-6 sm:mb-10 lg:mb-12 space-y-2.5">
+      <ScrollReveal className="relative z-20 max-w-2xl mx-auto px-5 sm:px-6 text-center mb-6 sm:mb-8 lg:mb-10 space-y-2.5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#3f6e15]">
           Regional Trail Guide
         </p>
@@ -639,7 +639,7 @@ export default function MirrorHighRoutes({
           </div>
         )}
 
-        <div className="mt-8 pt-5 border-t border-stone-300/60 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="mt-6 pt-4 border-t border-stone-300/60 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-[#374151] tabular-nums">
             <span className="md:hidden">
               Route {mobileActiveIndex + 1} of {trips.length}

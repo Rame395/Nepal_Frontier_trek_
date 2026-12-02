@@ -266,7 +266,7 @@ export default function CategoryTripsShowcase({
   return (
     <section
       aria-label="Explore Nepal Adventures"
-      className="relative z-30 w-full bg-white pt-4 pb-16 sm:pt-6 sm:pb-20 lg:pt-8 lg:pb-20 border-b border-[#e7e3dc]"
+      className="relative w-full bg-white py-12 sm:py-14 lg:py-16 border-b border-[#e2dfd7]"
     >
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
         {/* Centered Header Matching Selected High Routes Scale */}

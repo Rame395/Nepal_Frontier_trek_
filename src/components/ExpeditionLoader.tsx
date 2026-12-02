@@ -145,7 +145,7 @@ export default function ExpeditionLoader({ onComplete }: ExpeditionLoaderProps) 
     <div
       role="status"
       aria-live="polite"
-      aria-label={`Loading BROTHERS Holidays Adventure, ${pct} percent`}
+      aria-label={`Loading Nepal Frontier Trek, ${pct} percent`}
       onClick={dismiss}
       className={`bl-root fixed inset-0 z-[99999] flex items-center justify-center overflow-hidden bg-[#070b12] select-none transition-all duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] ${
         fading ? "opacity-0 pointer-events-none" : "opacity-100"
@@ -212,8 +212,8 @@ export default function ExpeditionLoader({ onComplete }: ExpeditionLoaderProps) 
         <div className="bl-rise" style={{ animationDelay: "0.1s" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/brothers_logo_navbar.png"
-            alt="BROTHERS Holidays Adventure"
+            src="/images/nepal-frontier-trek-logo-light.png"
+            alt="Nepal Frontier Trek"
             className="h-20 w-auto object-contain drop-shadow-[0_8px_24px_rgba(0,0,0,0.6)] sm:h-24 md:h-28"
             draggable={false}
           />

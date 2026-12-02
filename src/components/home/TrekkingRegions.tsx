@@ -189,10 +189,10 @@ export default function TrekkingRegions() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full pt-12 pb-20 sm:pt-16 sm:pb-28 lg:pt-20 lg:pb-32 bg-white text-[#1c1917] overflow-hidden"
+      className="relative w-full py-12 sm:py-14 lg:py-16 bg-white text-[#1c1917] overflow-hidden"
     >
       {/* SECTION HEADER (MATCHING THE REFERENCE) */}
-      <ScrollReveal className="text-center max-w-4xl mx-auto px-6 mb-12 sm:mb-16 space-y-4">
+      <ScrollReveal className="text-center max-w-4xl mx-auto px-6 mb-8 sm:mb-10 space-y-4">
         <h2 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[2.8vw] text-[#1c1917] tracking-tight leading-tight">
           Trekking Regions
         </h2>
@@ -309,7 +309,7 @@ export default function TrekkingRegions() {
         </div>
 
         {/* Carousel Pagination Indicator Dots */}
-        <div className="flex items-center justify-center gap-2 mt-8">
+        <div className="flex items-center justify-center gap-2 mt-6">
           {REGION_CARDS.map((r, idx) => (
             <button
               key={r.id}

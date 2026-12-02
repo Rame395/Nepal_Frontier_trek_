@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { Oswald, Poppins } from "next/font/google";
+import { Inter, Oswald, Outfit } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import RouteLoadingIndicator from "@/components/RouteLoadingIndicator";
-import ExpeditionLoader from "@/components/ExpeditionLoader";
-import BackgroundAudio from "@/components/site/BackgroundAudio";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
@@ -21,17 +19,24 @@ import {
 } from "@/lib/seo";
 import { Suspense } from "react";
 
-const poppins = Poppins({
+const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 const oswald = Oswald({
   variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
+
+const outfit = Outfit({
+  variable: "--font-hero",
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
@@ -54,7 +59,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "Manaslu Circuit",
       "Langtang Valley",
       "Alpine Field Journal",
-      "BROTHERS Holidays Adventure",
+      "Nepal Frontier Trek",
     ],
     openGraph: {
       type: "website",
@@ -95,10 +100,9 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      data-scroll-behavior="smooth"
-      className={`${poppins.variable} ${oswald.variable} scroll-smooth`}
+      className={`${inter.variable} ${oswald.variable} ${outfit.variable}`}
     >
-      <body className="bg-white font-sans text-[#1c1917] antialiased selection:bg-[#3f6e15]/15 selection:text-[#3f6e15] min-h-screen flex flex-col">
+      <body className="bg-white font-sans text-[#102019] antialiased selection:bg-[#d48817]/20 selection:text-[#0f2e21] min-h-screen flex flex-col">
         <JsonLd data={buildOrganizationJsonLd(settings)} />
         <JsonLd data={buildWebSiteJsonLd(settings)} />
         <Suspense fallback={null}>
@@ -109,9 +113,6 @@ export default async function RootLayout({
           />
         </Suspense>
         <Suspense fallback={null}>
-          <ExpeditionLoader />
-        </Suspense>
-        <Suspense fallback={null}>
           <RouteLoadingIndicator />
         </Suspense>
         <Suspense fallback={null}>
@@ -119,14 +120,13 @@ export default async function RootLayout({
             navTrips={navTrips}
             taxonomy={taxonomy}
             contactPhone={settings.contactPhone}
+            contactEmail={settings.contactEmail}
+            officeAddress={settings.officeAddress}
           />
         </Suspense>
         <main className="w-full flex-1">{children}</main>
         <Suspense fallback={null}>
           <Footer settings={settings} />
-        </Suspense>
-        <Suspense fallback={null}>
-          <BackgroundAudio />
         </Suspense>
       </body>
     </html>

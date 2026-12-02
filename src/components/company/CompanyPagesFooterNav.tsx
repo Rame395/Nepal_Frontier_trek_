@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 const ALL_COMPANY_LINKS = [
@@ -5,7 +6,7 @@ const ALL_COMPANY_LINKS = [
   { label: "Our Team", href: "/our-team" },
   { label: "Our Vision", href: "/our-vision" },
   { label: "Legal Documents", href: "/legal-documents" },
-  { label: "Why Brothers Holidays", href: "/why-brothers-holidays" },
+  { label: "Why Nepal Frontier Trek", href: "/why-nepal-frontier-trek" },
   { label: "Responsible Travel", href: "/responsible-travel" },
   { label: "Terms and Conditions", href: "/terms-and-conditions" },
   { label: "Payment Procedure", href: "/payment-procedure" },
@@ -21,12 +22,18 @@ export function CompanyPagesFooterNav({
 }) {
   return (
     <div
-      className={`rounded-[14px] border border-[#e7e3dc] bg-white/95 p-5 sm:p-6 space-y-3 shadow-2xs ${className}`}
+      className={`rounded-[16px] bg-[#091e15] text-white p-6 sm:p-8 space-y-4 ${className}`}
     >
-      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#3f6e15]">
-        Explore Company
-      </p>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="space-y-1">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f7841e]">
+          Nepal Frontier Trek · Company
+        </p>
+        <h2 className="font-heading text-xl sm:text-2xl font-bold text-white">
+          Explore More About Us
+        </h2>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
         {ALL_COMPANY_LINKS.map((item) => {
           const isCurrent = item.href === currentPath;
           return (
@@ -34,13 +41,14 @@ export function CompanyPagesFooterNav({
               key={item.href}
               href={item.href}
               aria-current={isCurrent ? "page" : undefined}
-              className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+              className={`flex items-center justify-between rounded-[8px] px-3.5 py-2.5 text-xs font-semibold transition-colors ${
                 isCurrent
-                  ? "bg-[#3f6e15] text-white"
-                  : "border border-[#e7e3dc] bg-[#faf9f6] text-[#111827] hover:border-[#3f6e15] hover:text-[#3f6e15]"
+                  ? "bg-[#f7841e] text-white"
+                  : "border border-white/12 bg-white/5 text-white/85 hover:border-[#f7841e] hover:bg-white/10 hover:text-white"
               }`}
             >
-              {item.label}
+              <span>{item.label}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-75" />
             </Link>
           );
         })}

@@ -32,7 +32,7 @@ export default function LatestJournalSection({
   return (
     <section
       aria-label="Latest From the Himalayas"
-      className="relative w-full bg-white py-14 sm:py-16 border-t border-[#e7e3dc]"
+      className="relative w-full bg-white py-12 sm:py-14 lg:py-16 border-t border-[#e7e3dc]"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         {/* Centered Header Matching Homepage Sibling Sections */}

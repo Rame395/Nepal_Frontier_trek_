@@ -6,7 +6,7 @@ import { AuthActorType } from "@prisma/client";
 import prisma from "@/lib/prisma";
 import { hmacHex, timingSafeEqualHex } from "./crypto";
 
-const TOTP_ISSUER = "BROTHERS Holidays Adventure";
+const TOTP_ISSUER = "Nepal Frontier Trek";
 
 export async function createTotpSetup(
   email: string,

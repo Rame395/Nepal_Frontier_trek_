@@ -83,7 +83,7 @@ export async function POST(request: Request) {
         category,
         tags: d.tags ?? [],
         authorId: auth.admin.id,
-        authorName: (d.authorName ?? "").trim() || "Brothers Field Team",
+        authorName: (d.authorName ?? "").trim() || "Nepal Frontier Field Team",
         authorRole: (d.authorRole ?? "").trim() || "Senior Alpine Lead",
         badge: (d.badge ?? "").trim() || category,
         dispatchNo: (d.dispatchNo ?? "").trim() || "JOURNAL",

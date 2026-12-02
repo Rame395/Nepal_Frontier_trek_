@@ -61,7 +61,7 @@ export default function RegionSeoScoreMeter({
 
   const previewTitle =
     metaTitle.trim() ||
-    `${name || "Region"} Treks & Guided Routes | BROTHERS Holidays Adventure`;
+    `${name || "Region"} Treks & Guided Routes | Nepal Frontier Trek`;
   const previewDesc =
     metaDescription.trim() ||
     "Add a Meta Description to control how this region guide appears in Google search results.";

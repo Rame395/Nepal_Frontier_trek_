@@ -21,7 +21,7 @@ const FEATURED_SLUGS = [
 
 function buildTripMetaTitle(name: string, days: number, country: string): string {
   const countryCap = country.charAt(0).toUpperCase() + country.slice(1);
-  return `${name} (${days} ${days === 1 ? "Day" : "Days"}) | ${countryCap} — BROTHERS Holidays Adventure`;
+  return `${name} (${days} ${days === 1 ? "Day" : "Days"}) | ${countryCap} — Nepal Frontier Trek`;
 }
 
 function buildTripMetaDescription(tagline: string, overview: string, maxAltitude: number): string {
@@ -42,7 +42,7 @@ function buildTripKeywords(
     `${name} cost`,
     area,
     `${country} trekking`,
-    "BROTHERS Holidays Adventure",
+    "Nepal Frontier Trek",
     ...categories,
   ]);
   if (region) kws.add(`${region} region trek`);
@@ -53,7 +53,7 @@ const PAGE_SEO_DEFAULTS = [
   {
     routePath: "/",
     pageLabel: "Homepage",
-    metaTitle: "BROTHERS Holidays Adventure — Himalayan Field Journal & Premium Expeditions",
+    metaTitle: "Nepal Frontier Trek — Himalayan Field Journal & Premium Expeditions",
     metaDescription:
       "An alpine editorial journal and luxury trekking outfitter in Kathmandu, Nepal. Explore Everest, Annapurna, Manaslu, Langtang, Tibet, and Bhutan with certified Sherpa leads.",
     metaKeywords: [
@@ -61,7 +61,7 @@ const PAGE_SEO_DEFAULTS = [
       "Nepal expeditions",
       "Everest Base Camp Trek",
       "Manaslu Circuit",
-      "BROTHERS Holidays Adventure",
+      "Nepal Frontier Trek",
     ],
     ogImage: "/images/trips/hero-ama-dablam.jpg",
   },
@@ -125,11 +125,11 @@ const PAGE_SEO_DEFAULTS = [
   {
     routePath: "/about",
     pageLabel: "About Us",
-    metaTitle: "About BROTHERS Holidays Adventure — Kathmandu Mountain Guides",
+    metaTitle: "About Nepal Frontier Trek — Kathmandu Mountain Guides",
     metaDescription:
       "Founded in Thamel, Kathmandu by Himalayan mountain guides. Certified by NTB, TAAN, and NMA with strict 1:6 guide ratios and ethical Sherpa crew standards.",
     metaKeywords: [
-      "BROTHERS Holidays Adventure",
+      "Nepal Frontier Trek",
       "Kathmandu trekking agency",
       "Certified Sherpa guides",
       "TAAN registered Nepal trekking",
@@ -141,7 +141,7 @@ const PAGE_SEO_DEFAULTS = [
     pageLabel: "Our Expedition Process",
     metaTitle: "Our 5-Stage Expedition Methodology & Safety Protocol",
     metaDescription:
-      "How BROTHERS Holidays Adventure plans permits, acclimatization schedules, pulse-oximetry monitoring, satellite communications, and helicopter rescue underwriting.",
+      "How Nepal Frontier Trek plans permits, acclimatization schedules, pulse-oximetry monitoring, satellite communications, and helicopter rescue underwriting.",
     metaKeywords: [
       "Himalayan trekking safety",
       "Nepal trekking permits process",
@@ -169,7 +169,7 @@ const PAGE_SEO_DEFAULTS = [
     metaDescription:
       "Speak directly with our Kathmandu expedition planners for custom itineraries, restricted area permits, private guiding, and real-time trail conditions.",
     metaKeywords: [
-      "Contact BROTHERS Holidays Adventure",
+      "Contact Nepal Frontier Trek",
       "Kathmandu trekking office",
       "Custom Nepal trek quote",
     ],
@@ -517,7 +517,7 @@ async function main() {
         peakY: t.elevationPoints.peakCoords.y,
         sortOrder: i + 1,
         isPublished: true,
-        metaTitle: `${t.name} (${t.duration} Days) | Route Survey — BROTHERS Holidays`,
+        metaTitle: `${t.name} (${t.duration} Days) | Route Survey — Nepal Frontier Trek`,
         metaDescription: t.description,
       },
     });
@@ -635,9 +635,9 @@ async function main() {
         readingTimeMin: 6,
         isPublished: true,
         isFeatured: i === 0,
-        metaTitle: `${story.title} | Alpine Field Journal — BROTHERS Holidays Adventure`,
+        metaTitle: `${story.title} | Alpine Field Journal — Nepal Frontier Trek`,
         metaDescription: story.description,
-        metaKeywords: [story.title, story.badge, "Nepal Field Dispatch", "BROTHERS Holidays Adventure"],
+        metaKeywords: [story.title, story.badge, "Nepal Field Dispatch", "Nepal Frontier Trek"],
         ogImage: story.image,
       },
     });
@@ -684,7 +684,7 @@ async function main() {
     update: {},
     create: {
       id: "default",
-      siteName: "BROTHERS Holidays Adventure",
+      siteName: "Nepal Frontier Trek",
       tagline: "Himalayan Field Journal & Premium Expeditions",
       contactEmail: "info@brothersholidays.com",
       contactPhone: "+977-1-4700000",
@@ -694,7 +694,7 @@ async function main() {
       defaultCurrency: "USD",
       usdExchangeRate: 135.0,
       announcementActive: false,
-      defaultMetaTitle: "BROTHERS Holidays Adventure — Himalayan Field Journal & Premium Expeditions",
+      defaultMetaTitle: "Nepal Frontier Trek — Himalayan Field Journal & Premium Expeditions",
       defaultMetaDescription:
         "An alpine editorial journal of routes across Nepal, mapped with absolute elevation, topographic precision, and zero commercial filler.",
       defaultOgImage: "/images/trips/hero-ama-dablam.jpg",

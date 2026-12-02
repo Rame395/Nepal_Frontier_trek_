@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { CompanyPageHero } from "@/components/company/CompanyPageHero";
-import { CompanyPagesFooterNav } from "@/components/company/CompanyPagesFooterNav";
-import { RidgeTrekkerWatermark } from "@/components/company/RidgeTrekkerWatermark";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Terms and Conditions",
   description:
-    "Booking contract terms, deposits, cancellations, domestic mountain flight delays, travel insurance requirements, and trekker responsibilities with Brothers Holidays Adventure.",
+    "Booking contract terms, deposits, cancellations, domestic mountain flight delays, travel insurance requirements, and trekker responsibilities with Nepal Frontier Trek.",
 };
 
 const SECTIONS = [
@@ -18,7 +14,7 @@ const SECTIONS = [
     id: "booking-contract",
     title: "1. Booking & Advance Deposit",
     paragraphs: [
-      "A booking with Brothers Holidays Adventure Pvt. Ltd. is confirmed once we receive a completed reservation request alongside a 20% advance deposit per traveller (or higher advance where third-party airline tickets, Bhutan/Tibet permits, or helicopter charters require upfront settlement).",
+      "A booking with Nepal Frontier Trek Pvt. Ltd. is confirmed once we receive a completed reservation request alongside a 20% advance deposit per traveller (or higher advance where third-party airline tickets, Bhutan/Tibet permits, or helicopter charters require upfront settlement).",
       "Upon confirmation, we reserve trekking permits, Kathmandu accommodation, domestic mountain flights, and licensed crew allocations on your selected departure dates.",
     ],
   },
@@ -74,7 +70,7 @@ const SECTIONS = [
     id: "governing-law",
     title: "8. Governing Law",
     paragraphs: [
-      "All services operated by Brothers Holidays Adventure Pvt. Ltd. (Govt. Regd. 58177/068/069, Thamel, Kathmandu) are governed by the tourism and civil laws of Nepal.",
+      "All services operated by Nepal Frontier Trek Pvt. Ltd. (Govt. Regd. 58177/068/069, Thamel, Kathmandu) are governed by the tourism and civil laws of Nepal.",
     ],
   },
 ];
@@ -90,85 +86,58 @@ export default function TermsAndConditionsPage() {
         ])}
       />
 
-      <main className="min-h-screen bg-white text-[#111827]">
+      <main className="min-h-screen bg-[#fcfbf9] text-[#102019]">
         <CompanyPageHero
           eyebrow="Company · Booking Agreement"
           title="Terms and Conditions"
-          subtitle="Clear, plain-language booking terms for all treks, tours, and mountaineering departures operated by Brothers Holidays Adventure Pvt. Ltd. in Nepal, Tibet, and Bhutan."
+          subtitle="Clear, plain-language booking terms for all treks, tours, and mountaineering departures operated by Nepal Frontier Trek Pvt. Ltd. in Nepal, Tibet, and Bhutan."
           imageSrc="/images/trips/gokyo.jpg"
           imageAlt="Turquoise Gokyo lakes and glacial ridges in the Everest region"
-          metaNote="Last updated: November 2026 · Brothers Holidays Adventure Pvt. Ltd., Thamel, Kathmandu"
+          metaNote="Last updated: November 2026 · Nepal Frontier Trek Pvt. Ltd., Thamel, Kathmandu"
         />
 
-        <div className="relative w-full overflow-hidden bg-white py-12 sm:py-16">
-          <RidgeTrekkerWatermark />
-
-          <section className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Desktop Sticky Quick Jump */}
-            <aside className="hidden lg:block lg:col-span-4 sticky top-24 rounded-[14px] border border-[#e7e3dc] bg-white p-5 space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#3f6e15]">
-                Sections
-              </p>
-              <nav aria-label="Terms sections" className="space-y-1.5">
-                {SECTIONS.map((sec) => (
-                  <a
-                    key={sec.id}
-                    href={`#${sec.id}`}
-                    className="block rounded-[8px] px-2.5 py-1.5 text-[13px] font-medium text-[#374151] hover:bg-[#faf9f6] hover:text-[#111827] transition-colors"
-                  >
-                    {sec.title}
-                  </a>
-                ))}
-              </nav>
-            </aside>
-
-            {/* Legal Sections */}
-            <div className="lg:col-span-8 space-y-5">
-              {SECTIONS.map((sec) => (
-                <section
-                  key={sec.id}
-                  id={sec.id}
-                  className="scroll-mt-24 rounded-[14px] border border-[#e7e3dc] bg-white p-6 sm:p-7 space-y-3"
-                >
-                  <h2 className="font-sans text-lg sm:text-xl font-bold text-[#111827]">
-                    {sec.title}
-                  </h2>
-                  <div className="space-y-2.5 text-sm sm:text-[15px] text-[#374151] leading-relaxed">
-                    {sec.paragraphs.map((p, idx) => (
-                      <p key={idx}>{p}</p>
-                    ))}
-                  </div>
-                </section>
-              ))}
-
-              <div className="rounded-[14px] border border-[#e7e3dc] bg-white p-6 flex flex-wrap items-center justify-between gap-4">
-                <p className="text-sm font-medium text-[#374151]">
-                  Questions about a specific route policy or permit rule?
+        <div className="w-full py-12 sm:py-16 px-5 sm:px-8">
+          <section className="max-w-5xl mx-auto space-y-10">
+            <div className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-8 items-start">
+              {/* Desktop Sticky Table of Contents */}
+              <aside className="hidden lg:block lg:sticky lg:top-24 self-start rounded-[12px] border border-[#e7e3dc] bg-white p-5 space-y-3">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f7841e]">
+                  Sections
                 </p>
-                <div className="flex flex-wrap items-center gap-3">
-                  <Link
-                    href="/booking-policy"
-                    className="text-sm font-semibold text-[#3f6e15] hover:underline"
+                <nav aria-label="Terms sections" className="space-y-1">
+                  {SECTIONS.map((sec) => (
+                    <a
+                      key={sec.id}
+                      href={`#${sec.id}`}
+                      className="block rounded-[8px] px-2.5 py-1.5 text-[13px] font-medium text-[#57534e] hover:bg-[#faf8f4] hover:text-[#f7841e] transition-colors"
+                    >
+                      {sec.title}
+                    </a>
+                  ))}
+                </nav>
+              </aside>
+
+              {/* Legal Sections */}
+              <div className="space-y-5">
+                {SECTIONS.map((sec) => (
+                  <section
+                    key={sec.id}
+                    id={sec.id}
+                    className="scroll-mt-24 rounded-[12px] border border-[#e7e3dc] bg-white p-6 sm:p-7 space-y-3"
                   >
-                    Risk-Free Booking Policy
-                  </Link>
-                  <Link
-                    href="/contact"
-                    className="group inline-flex items-center gap-2 rounded-full border border-[#3f6e15]/25 bg-white pl-4 pr-1.5 py-1.5 text-xs font-semibold text-[#111827] hover:border-[#3f6e15] hover:bg-[#3f6e15] hover:text-white transition-colors"
-                  >
-                    <span>Contact Kathmandu Desk</span>
-                    <span className="grid h-6 w-6 place-items-center rounded-full bg-[#3f6e15]/10 text-[#3f6e15] group-hover:bg-white/20 group-hover:text-white">
-                      <ArrowRight className="w-3 h-3" />
-                    </span>
-                  </Link>
-                </div>
+                    <h2 className="font-heading text-xl font-bold text-[#102019]">
+                      {sec.title}
+                    </h2>
+                    <div className="space-y-2.5 text-sm sm:text-[15px] text-[#57534e] leading-relaxed">
+                      {sec.paragraphs.map((p, idx) => (
+                        <p key={idx}>{p}</p>
+                      ))}
+                    </div>
+                  </section>
+                ))}
               </div>
             </div>
-          </div>
-
-          <CompanyPagesFooterNav currentPath="/terms-and-conditions" />
-        </section>
+          </section>
         </div>
       </main>
     </>

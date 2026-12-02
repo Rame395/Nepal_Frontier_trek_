@@ -90,14 +90,14 @@ export function ElevationProfile({
       >
         <defs>
           <linearGradient id={`fill-${gid}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#558b1f" stopOpacity="0.22" />
-            <stop offset="65%" stopColor="#3f6e15" stopOpacity="0.08" />
-            <stop offset="100%" stopColor="#3f6e15" stopOpacity="0" />
+            <stop offset="0%" stopColor="#f7841e" stopOpacity="0.22" />
+            <stop offset="65%" stopColor="#f7841e" stopOpacity="0.08" />
+            <stop offset="100%" stopColor="#f7841e" stopOpacity="0" />
           </linearGradient>
           <linearGradient id={`stroke-${gid}`} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#558b1f" />
-            <stop offset="52%" stopColor="#315710" />
-            <stop offset="100%" stopColor="#3f6e15" />
+            <stop offset="0%" stopColor="#f7841e" />
+            <stop offset="52%" stopColor="#de7110" />
+            <stop offset="100%" stopColor="#f7841e" />
           </linearGradient>
         </defs>
 
@@ -108,7 +108,7 @@ export function ElevationProfile({
             x2={W}
             y1={padTop + f * (H - padTop - padBottom)}
             y2={padTop + f * (H - padTop - padBottom)}
-            stroke="#e7e3dc"
+            stroke="#e3ddd3"
             strokeDasharray="4 6"
             vectorEffect="non-scaling-stroke"
           />
@@ -130,8 +130,8 @@ export function ElevationProfile({
             x2={coords[hover]!.x}
             y1={0}
             y2={H}
-            stroke="#3f6e15"
-            strokeOpacity="0.32"
+            stroke="#f7841e"
+            strokeOpacity="0.35"
             strokeDasharray="3 3"
             vectorEffect="non-scaling-stroke"
           />
@@ -166,24 +166,24 @@ export function ElevationProfile({
             <span
               className={`block rounded-full border-2 border-white transition-transform ${
                 isPeak
-                  ? "h-4 w-4 bg-[#315710] shadow-[0_0_12px_rgba(63,110,21,0.45)]"
+                  ? "h-4 w-4 bg-[#f7841e] shadow-[0_0_12px_rgba(247,132,30,0.45)]"
                   : isHovered
-                  ? "h-3.5 w-3.5 scale-110 bg-[#3f6e15] shadow-sm"
-                  : "h-2.5 w-2.5 bg-[#558b1f]"
+                  ? "h-3.5 w-3.5 scale-110 bg-[#f7841e] shadow-sm"
+                  : "h-2.5 w-2.5 bg-[#de7110]"
               }`}
             />
             {show && (
               <div
                 className={`absolute bottom-full mb-2.5 ${alignClass} whitespace-nowrap text-center transition-all ${
                   isDarkTooltip
-                    ? "z-20 rounded-xl border border-white/15 bg-[#0f172a]/95 backdrop-blur-md px-3 py-2 text-white shadow-xl"
-                    : "z-10 rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-[#111827] shadow-md"
+                    ? "z-20 rounded-[10px] border border-white/15 bg-[#102019]/95 backdrop-blur-md px-3 py-2 text-white shadow-xl"
+                    : "z-10 rounded-[10px] border border-[#e3ddd3] bg-white px-2.5 py-1 text-[#102019] shadow-md"
                 }`}
               >
                 {(points[i]!.sub || isPeak) && (
                   <div
                     className={`font-mono text-[9px] font-bold uppercase tracking-widest ${
-                      isDarkTooltip ? "text-[#a3cf75]" : "text-[#3f6e15]"
+                      isDarkTooltip ? "text-[#f7841e]" : "text-[#de7110]"
                     }`}
                   >
                     {isPeak ? "PEAK · " : ""}
@@ -192,14 +192,14 @@ export function ElevationProfile({
                 )}
                 <div
                   className={`text-xs font-bold tabular-nums ${
-                    isDarkTooltip ? "text-white" : "text-[#111827]"
+                    isDarkTooltip ? "text-white" : "text-[#102019]"
                   }`}
                 >
                   {points[i]!.altitude.toLocaleString("en-US")} m
                 </div>
                 <div
                   className={`max-w-[170px] truncate text-[11px] ${
-                    isDarkTooltip ? "text-slate-300" : "text-[#374151]"
+                    isDarkTooltip ? "text-white/75" : "text-[#57534e]"
                   }`}
                 >
                   {points[i]!.label}

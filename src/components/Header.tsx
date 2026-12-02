@@ -9,10 +9,14 @@ export default function Header({
   navTrips,
   taxonomy,
   contactPhone,
+  contactEmail,
+  officeAddress,
 }: {
   navTrips?: NavTripDTO[];
   taxonomy?: DestinationTaxonomyDTO;
   contactPhone?: string;
+  contactEmail?: string;
+  officeAddress?: string;
 }) {
   const pathname = usePathname();
 
@@ -20,20 +24,7 @@ export default function Header({
     return null;
   }
 
-  // Pages that already have a full-bleed dark hero canvas starting at top-0
-  const isHeroPage =
-    pathname === "/" ||
-    pathname === "/about" ||
-    pathname === "/our-team" ||
-    pathname === "/our-vision" ||
-    pathname === "/legal-documents" ||
-    pathname === "/why-brothers-holidays" ||
-    pathname === "/responsible-travel" ||
-    pathname === "/terms-and-conditions" ||
-    pathname === "/payment-procedure" ||
-    pathname === "/privacy-policy" ||
-    pathname.startsWith("/destinations") ||
-    pathname.startsWith("/route");
+  const isHomePage = pathname === "/";
 
   return (
     <>
@@ -42,11 +33,12 @@ export default function Header({
           navTrips={navTrips}
           taxonomy={taxonomy}
           contactPhone={contactPhone}
+          contactEmail={contactEmail}
+          officeAddress={officeAddress}
         />
       </Suspense>
-      {/* Spacer for non-hero content pages so fixed navbar never overlaps top headings */}
-      {!isHeroPage && (
-        <div className="h-[70px] sm:h-[74px] w-full shrink-0" aria-hidden="true" />
+      {!isHomePage && (
+        <div className="h-[72px] lg:h-[78px] w-full shrink-0" aria-hidden="true" />
       )}
     </>
   );

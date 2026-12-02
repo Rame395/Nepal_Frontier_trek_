@@ -65,16 +65,16 @@ async function DestinationDetailContent({
 
   if (!trip) {
     return (
-      <div className="min-h-[70vh] bg-[#f8fafc] flex flex-col items-center justify-center px-5 text-center">
-        <h1 className="font-serif text-4xl sm:text-5xl text-[#1c1917]">
+      <div className="min-h-[70vh] bg-[#faf8f4] flex flex-col items-center justify-center px-5 text-center">
+        <h1 className="font-heading text-4xl sm:text-5xl font-bold text-[#102019]">
           Route Not Found
         </h1>
-        <p className="mt-3 text-sm text-[#57534d]">
+        <p className="mt-3 text-sm text-[#57534e]">
           That Himalayan journey could not be located in our expedition ledger.
         </p>
         <Link
           href="/destinations"
-          className="mt-6 rounded-full bg-[#3f6e15] px-6 py-2.5 font-mono text-xs uppercase tracking-widest font-semibold text-white hover:bg-[#315710]"
+          className="mt-6 rounded-[10px] bg-[#f7841e] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#de7110] transition-colors"
         >
           Browse All Destinations
         </Link>
@@ -139,7 +139,7 @@ export default function DestinationDetailPage({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#f8fafc] flex items-center justify-center font-mono text-sm text-[#3f6e15]">
+        <div className="min-h-screen bg-[#faf8f4] flex items-center justify-center font-mono text-sm text-[#f7841e]">
           Loading Expedition Dossier…
         </div>
       }

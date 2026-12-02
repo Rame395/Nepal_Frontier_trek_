@@ -422,7 +422,7 @@ model JournalPost {
   content          String     @db.Text @default("")
   image            String     @default("")
   authorId         String?
-  authorName       String     @default("Brothers Field Team")
+  authorName       String     @default("Nepal Frontier Field Team")
   authorRole       String     @default("Senior Alpine Lead")
   category         String     @default("Field Dispatch")
   tags             String[]   @default([])
@@ -629,7 +629,7 @@ model NewsletterSubscriber {
 
 model SiteSetting {
   id                     String   @id @default("default")
-  siteName               String   @default("BROTHERS Holidays Adventure")
+  siteName               String   @default("Nepal Frontier Trek")
   tagline                String   @default("Himalayan Field Journal & Premium Expeditions")
   contactEmail           String   @default("info@brothersholidays.com")
   contactPhone           String   @default("+977-1-4700000")
@@ -658,7 +658,7 @@ model SiteSetting {
   facebookPixelId        String?
 
   // Default Global SEO
-  defaultMetaTitle       String   @default("BROTHERS Holidays Adventure — Himalayan Field Journal & Premium Expeditions")
+  defaultMetaTitle       String   @default("Nepal Frontier Trek — Himalayan Field Journal & Premium Expeditions")
   defaultMetaDescription String   @default("An alpine editorial journal of routes across Nepal, mapped with absolute elevation, topographic precision, and zero commercial filler.") @db.Text
   defaultOgImage         String   @default("/images/trips/hero-ama-dablam.jpg")
 

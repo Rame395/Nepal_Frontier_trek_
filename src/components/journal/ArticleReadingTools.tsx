@@ -44,7 +44,7 @@ export function ArticleReadingProgress() {
       className="fixed top-0 left-0 right-0 z-50 h-[3px] pointer-events-none bg-transparent"
     >
       <div
-        className="h-full w-full origin-left bg-gradient-to-r from-[#3f6e15] via-[#558b1f] to-[#8bc34a] transition-transform duration-75 ease-out"
+        className="h-full w-full origin-left bg-[#f7841e] transition-transform duration-75 ease-out"
         style={{ transform: `scaleX(${progress})` }}
       />
     </div>
@@ -80,12 +80,12 @@ export function ShareArticleButton({ title }: { title: string }) {
     <button
       type="button"
       onClick={handleShare}
-      className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white hover:border-[#3f6e15]/40 hover:text-[#3f6e15] px-3.5 py-1.5 text-xs font-semibold text-[#1c1917] transition-colors cursor-pointer"
+      className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#e3ddd3] bg-white hover:border-[#f7841e] hover:text-[#f7841e] px-3.5 py-1.5 text-xs font-semibold text-[#102019] transition-colors cursor-pointer"
     >
       {copied ? (
         <>
-          <Check className="h-3.5 w-3.5 text-[#3f6e15]" aria-hidden="true" />
-          <span className="text-[#3f6e15]">Link Copied</span>
+          <Check className="h-3.5 w-3.5 text-[#f7841e]" aria-hidden="true" />
+          <span className="text-[#f7841e]">Link Copied</span>
         </>
       ) : (
         <>

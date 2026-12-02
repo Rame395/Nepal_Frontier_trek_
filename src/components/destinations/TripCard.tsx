@@ -39,11 +39,11 @@ export function TripCard({ trip }: { trip: TripDTO; index?: number }) {
         </h3>
         <div className="mt-2.5 flex items-center gap-4 text-xs text-white/85 tabular-nums">
           <span className="flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5 text-[#a3cf75]" /> {trip.days}{" "}
+            <Clock className="h-3.5 w-3.5 text-[#f7841e]" /> {trip.days}{" "}
             {trip.days === 1 ? "day" : "days"}
           </span>
           <span className="flex items-center gap-1.5">
-            <Mountain className="h-3.5 w-3.5 text-[#a3cf75]" />{" "}
+            <Mountain className="h-3.5 w-3.5 text-[#f7841e]" />{" "}
             {trip.maxAltitude.toLocaleString("en-US")} m
           </span>
         </div>
@@ -54,7 +54,7 @@ export function TripCard({ trip }: { trip: TripDTO; index?: number }) {
           <span className="text-[11px] uppercase tracking-wider text-white/60">
             From / person
           </span>
-          <span className="font-serif text-lg font-bold text-[#a3cf75]">
+          <span className="font-serif text-lg font-bold text-[#f7841e]">
             {formatPriceUsd(trip.price, trip.priceUsd)}
           </span>
         </div>

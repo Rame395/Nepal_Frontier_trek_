@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
-  ArrowRight,
   Building2,
   FileCheck2,
   Landmark,
   Mountain,
-  Phone,
   ShieldCheck,
 } from "lucide-react";
 import { CompanyPageHero } from "@/components/company/CompanyPageHero";
-import { CompanyPagesFooterNav } from "@/components/company/CompanyPagesFooterNav";
-import { RidgeTrekkerWatermark } from "@/components/company/RidgeTrekkerWatermark";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { LegalDocumentsGallery } from "@/components/legal/LegalDocumentsGallery";
 import { getPublishedLegalDocuments } from "@/lib/data";
@@ -28,7 +23,7 @@ const LEGAL_CREDENTIALS = [
     ministry: "Government of Nepal · Ministry of Industry",
     title: "Company Registration Certificate",
     summary:
-      "Registered private limited adventure and trekking operator incorporated in Kathmandu, Nepal under Brothers Holidays Adventure Pvt. Ltd.",
+      "Registered private limited adventure and trekking operator incorporated in Kathmandu, Nepal under Nepal Frontier Trek Pvt. Ltd.",
     icon: Building2,
   },
   {
@@ -88,13 +83,13 @@ export default async function LegalDocumentsPage() {
           { name: "Home", path: "/" },
           { name: "Company", path: "/about" },
           {
-            name: "Legal Documents – Brothers Holidays Adventure Pvt. Ltd.",
+            name: "Legal Documents – Nepal Frontier Trek Pvt. Ltd.",
             path: "/legal-documents",
           },
         ])}
       />
 
-      <main className="min-h-screen bg-white text-[#111827]">
+      <main className="min-h-screen bg-[#fcfbf9] text-[#102019]">
         <CompanyPageHero
           eyebrow="Government Authorized · Nepal"
           title="Legal Documents & Official Accreditations"
@@ -103,99 +98,61 @@ export default async function LegalDocumentsPage() {
           imageAlt="Kathmandu valley heritage temples and Himalayan foothill skyline"
         />
 
-        {/* Uploaded Certificate Scans + Statutory Credentials */}
-        <div className="relative w-full overflow-hidden bg-white py-12 sm:py-16">
-          <RidgeTrekkerWatermark flip />
+        <div className="w-full py-12 sm:py-16 px-5 sm:px-8">
+          <section className="max-w-6xl mx-auto space-y-12">
+            <LegalDocumentsGallery documents={documents} />
 
-          <section className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
-          <LegalDocumentsGallery documents={documents} />
+            <div className="space-y-6">
+              <div className="space-y-1.5 border-b border-[#e7e3dc] pb-4">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f7841e]">
+                  Statutory Licenses
+                </p>
+                <h2 className="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#102019]">
+                  Registrations &amp; Memberships
+                </h2>
+              </div>
 
-          <div className="space-y-5">
-            <div className="space-y-1">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#3f6e15]">
-                Statutory Licenses
-              </p>
-              <h2 className="font-serif text-2xl sm:text-3xl font-semibold uppercase tracking-wide text-[#111827]">
-                Registrations &amp; Memberships
-              </h2>
-            </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {LEGAL_CREDENTIALS.map((doc) => {
+                  const Icon = doc.icon;
+                  return (
+                    <article
+                      key={doc.title}
+                      className="rounded-[12px] border border-[#e7e3dc] bg-white p-6 flex flex-col justify-between space-y-5"
+                    >
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between gap-3">
+                          <div className="w-10 h-10 rounded-[8px] bg-[#fdf4ec] text-[#f7841e] flex items-center justify-center shrink-0">
+                            <Icon className="w-5 h-5" />
+                          </div>
+                          <span className="inline-flex items-center rounded-[6px] bg-[#faf8f4] border border-[#e7e3dc] px-2.5 py-1 text-[11px] font-semibold text-[#de7110]">
+                            {doc.code}
+                          </span>
+                        </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {LEGAL_CREDENTIALS.map((doc) => {
-              const Icon = doc.icon;
-              return (
-                <article
-                  key={doc.title}
-                  className="rounded-2xl border border-stone-200/90 bg-white p-6 shadow-xs hover:border-[#3f6e15]/40 transition-colors flex flex-col justify-between space-y-5"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#3f6e15]/10 text-[#3f6e15] flex items-center justify-center shrink-0">
-                        <Icon className="w-5 h-5" />
+                        <div>
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#f7841e]">
+                            {doc.authority}
+                          </p>
+                          <h3 className="font-heading text-xl font-bold text-[#102019] mt-1">
+                            {doc.title}
+                          </h3>
+                        </div>
+
+                        <p className="text-xs sm:text-sm text-[#57534e] leading-relaxed">
+                          {doc.summary}
+                        </p>
                       </div>
-                      <span className="inline-flex items-center rounded-full bg-[#faf9f7] border border-stone-200 px-3 py-1 text-[11px] font-bold text-[#3f6e15]">
-                        {doc.code}
-                      </span>
-                    </div>
 
-                    <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#3f6e15]">
-                        {doc.authority}
-                      </p>
-                      <h2 className="font-heading text-xl font-bold text-[#111827] mt-1">
-                        {doc.title}
-                      </h2>
-                    </div>
-
-                    <p className="text-xs sm:text-sm text-[#374151] leading-relaxed">
-                      {doc.summary}
-                    </p>
-                  </div>
-
-                  <div className="pt-3 border-t border-stone-100 text-[11px] font-medium text-[#374151]">
-                    {doc.ministry}
-                  </div>
-                </article>
-              );
-            })}
+                      <div className="pt-3 border-t border-[#efece6] text-[11px] font-medium text-[#6b665f]">
+                        {doc.ministry}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-
-          {/* Direct Verification CTA */}
-          <div className="rounded-2xl border border-[#3f6e15]/20 bg-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs">
-            <div className="space-y-2 max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#3f6e15]">
-                Verified Peace of Mind
-              </p>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#111827]">
-                Need scanned copies before confirming your deposit?
-              </h2>
-              <p className="text-xs sm:text-sm text-[#374151] leading-relaxed">
-                Our Kathmandu desk can email PDF copies of our Company
-                Registrar certificate, TAAN membership, NMA license, and guide
-                credentials immediately upon request.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-[#3f6e15] hover:bg-[#315710] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors"
-              >
-                <span>Request Document Copies</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/booking-policy"
-                className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 hover:border-[#3f6e15] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#111827] hover:text-[#3f6e15] transition-colors"
-              >
-                <Phone className="w-3.5 h-3.5 text-[#3f6e15]" />
-                <span>Booking Policy</span>
-              </Link>
-            </div>
-          </div>
-
-          <CompanyPagesFooterNav currentPath="/legal-documents" />
-        </section>
+          </section>
         </div>
       </main>
     </>

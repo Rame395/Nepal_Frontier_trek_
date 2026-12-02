@@ -153,13 +153,13 @@ export default function AdminLoginPage() {
           <div className="mx-auto inline-flex items-center justify-center rounded-xl bg-[#071526] px-4 py-2.5 shadow-md">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/brothers_logo_navbar.png"
-              alt="BROTHERS Holidays Adventure"
+              src="/images/nepal-frontier-trek-logo-light.png"
+              alt="Nepal Frontier Trek"
               className="h-8 w-auto object-contain"
             />
           </div>
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#3f6e15]">
-            BROTHERS Holidays · Operations
+            Nepal Frontier Trek · Operations
           </p>
           <h1 className="font-heading font-bold text-3xl text-[#1c1917] tracking-tight">
             Administrator Sign In

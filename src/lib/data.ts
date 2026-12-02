@@ -24,7 +24,7 @@ import type {
 
 const DEFAULT_SITE_SETTINGS: SiteSettingDTO = {
   id: "default",
-  siteName: "BROTHERS Holidays Adventure",
+  siteName: "Nepal Frontier Trek",
   tagline: "Himalayan Field Journal & Premium Expeditions",
   contactEmail: "info@brothersholidays.com",
   contactPhone: "+977-1-4700000",
@@ -51,7 +51,7 @@ const DEFAULT_SITE_SETTINGS: SiteSettingDTO = {
   bingSiteVerification: null,
   facebookPixelId: null,
   defaultMetaTitle:
-    "Nepal Trekking & Himalayan Expeditions | Everest, Annapurna & Manaslu — BROTHERS Holidays Adventure",
+    "Nepal Trekking & Himalayan Expeditions | Everest, Annapurna & Manaslu — Nepal Frontier Trek",
   defaultMetaDescription:
     "Licensed Kathmandu Sherpa guides leading Everest Base Camp, Annapurna Circuit, Manaslu, Langtang, Tibet & Bhutan treks. Transparent pricing, acclimatization-first itineraries, and 24/7 mountain safety.",
   defaultOgImage: "/images/trips/hero-ama-dablam.jpg",

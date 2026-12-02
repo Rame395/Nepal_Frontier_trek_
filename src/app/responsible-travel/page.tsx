@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, HeartHandshake, Leaf, Mountain, Users } from "lucide-react";
+import { HeartHandshake, Leaf, Mountain, Users } from "lucide-react";
 import { CompanyPageHero } from "@/components/company/CompanyPageHero";
-import { CompanyPagesFooterNav } from "@/components/company/CompanyPagesFooterNav";
-import { RidgeTrekkerWatermark } from "@/components/company/RidgeTrekkerWatermark";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Responsible Travel",
   description:
-    "Ethical porter welfare, Leave No Trace trail stewardship, 20 kg load limits, and community-owned Himalayan teahouse partnerships at Brothers Holidays Adventure.",
+    "Ethical porter welfare, Leave No Trace trail stewardship, 20 kg load limits, and community-owned Himalayan teahouse partnerships at Nepal Frontier Trek.",
 };
 
 const COMMITMENTS = [
@@ -58,7 +55,7 @@ export default function ResponsibleTravelPage() {
         ])}
       />
 
-      <main className="min-h-screen bg-white text-[#111827]">
+      <main className="min-h-screen bg-[#fcfbf9] text-[#102019]">
         <CompanyPageHero
           eyebrow="Stewardship & Ethics · Nepal Himalaya"
           title="Responsible Travel"
@@ -67,32 +64,29 @@ export default function ResponsibleTravelPage() {
           imageAlt="Ancient stone stupas along the peaceful Manaslu trekking trail in Nepal"
         />
 
-        {/* Editorial Content with Signature Ridge & Trekker Watermark */}
-        <section className="relative w-full overflow-hidden bg-white py-16 sm:py-20">
-          <RidgeTrekkerWatermark flip />
-
-          <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
+        <section className="w-full py-14 sm:py-20 px-5 sm:px-8">
+          <div className="max-w-6xl mx-auto space-y-10">
             {/* 4 Key Commitments */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {COMMITMENTS.map((item) => {
                 const Icon = item.icon;
                 return (
                   <article
                     key={item.title}
-                    className="rounded-2xl border border-[#e7e3dc] bg-white/95 p-6 sm:p-7 space-y-3.5 shadow-2xs"
+                    className="rounded-[12px] border border-[#e7e3dc] bg-white p-6 sm:p-7 space-y-3.5"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="h-10 w-10 rounded-xl bg-[#3f6e15]/10 text-[#3f6e15] flex items-center justify-center">
+                      <span className="h-10 w-10 rounded-[8px] bg-[#fdf4ec] text-[#f7841e] flex items-center justify-center">
                         <Icon className="w-5 h-5" />
                       </span>
-                      <span className="rounded-full bg-[#faf9f6] border border-[#e7e3dc] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#3f6e15]">
+                      <span className="rounded-[6px] bg-[#fdf4ec] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#de7110]">
                         {item.code}
                       </span>
                     </div>
-                    <h2 className="font-heading text-xl font-bold text-[#111827]">
+                    <h2 className="font-heading text-xl font-bold text-[#102019]">
                       {item.title}
                     </h2>
-                    <p className="text-sm text-[#374151] leading-relaxed">
+                    <p className="text-sm text-[#57534e] leading-relaxed">
                       {item.desc}
                     </p>
                   </article>
@@ -100,40 +94,22 @@ export default function ResponsibleTravelPage() {
               })}
             </div>
 
-            {/* Compact Impact Metrics */}
-            <div className="rounded-2xl border border-[#e7e3dc] bg-white/95 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 shadow-2xs">
+            {/* Dark Impact Metrics Band */}
+            <div className="rounded-[14px] bg-[#091e15] text-white p-7 sm:p-9 grid grid-cols-2 md:grid-cols-4 gap-6">
               {IMPACT_STATS.map((stat) => (
-                <div key={stat.label} className="space-y-1">
-                  <p className="font-serif text-3xl sm:text-4xl font-bold text-[#3f6e15]">
+                <div
+                  key={stat.label}
+                  className="border-l-2 border-[#f7841e]/75 pl-4 space-y-1"
+                >
+                  <p className="font-heading text-3xl sm:text-4xl font-bold text-[#f7841e] tabular-nums">
                     {stat.value}
                   </p>
-                  <p className="text-xs sm:text-sm font-medium text-[#374151]">
+                  <p className="text-xs sm:text-sm font-medium text-white/80">
                     {stat.label}
                   </p>
                 </div>
               ))}
             </div>
-
-            {/* Bottom Callout */}
-            <div className="rounded-2xl border border-[#e7e3dc] bg-white/95 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="space-y-1 max-w-2xl">
-                <p className="font-heading text-xl font-bold text-[#111827]">
-                  Travel responsibly with our Kathmandu &amp; Khumbu team
-                </p>
-                <p className="text-sm text-[#374151]">
-                  Every departure includes pre-trip reusable water filtration guidance and direct porter welfare compliance.
-                </p>
-              </div>
-              <Link
-                href="/destinations"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#3f6e15] hover:bg-[#315710] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors shrink-0"
-              >
-                <span>Explore Responsible Treks</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            <CompanyPagesFooterNav currentPath="/responsible-travel" />
           </div>
         </section>
       </main>

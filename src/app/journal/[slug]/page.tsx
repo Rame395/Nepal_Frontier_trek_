@@ -29,7 +29,7 @@ import {
 
 function getAuthorInitials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "BH";
+  if (parts.length === 0) return "NFT";
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
@@ -73,7 +73,7 @@ function renderArticleBlocks(content: string) {
       return (
         <h2
           key={idx}
-          className="font-heading text-2xl sm:text-3xl font-bold text-[#1c1917] pt-5 pb-2 border-b border-stone-200"
+          className="font-heading text-2xl sm:text-3xl font-bold text-[#102019] pt-5 pb-2 border-b border-[#e7e3dc]"
         >
           {trimmed.replace(/^##\s+/, "")}
         </h2>
@@ -83,7 +83,7 @@ function renderArticleBlocks(content: string) {
       return (
         <h3
           key={idx}
-          className="font-heading text-xl text-[#3f6e15] pt-3 font-semibold"
+          className="font-heading text-xl text-[#f7841e] pt-3 font-semibold"
         >
           {trimmed.replace(/^###\s+/, "")}
         </h3>
@@ -96,11 +96,11 @@ function renderArticleBlocks(content: string) {
       return (
         <ul
           key={idx}
-          className="space-y-2 rounded-2xl border border-stone-200 bg-[#f8fafc] p-5 sm:p-6 text-sm sm:text-base text-[#44403c]"
+          className="space-y-2 rounded-[12px] border border-[#e7e3dc] bg-[#faf8f4] p-5 sm:p-6 text-sm sm:text-base text-[#57534e]"
         >
           {items.map((item, i) => (
             <li key={i} className="flex items-start gap-2.5">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#3f6e15] shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#f7841e] shrink-0" />
               <span>{item.replace(/\*\*/g, "")}</span>
             </li>
           ))}
@@ -111,14 +111,14 @@ function renderArticleBlocks(content: string) {
       return (
         <p
           key={idx}
-          className="border-l-4 border-[#3f6e15] bg-[#faf9f7] px-5 py-3.5 rounded-r-xl text-base sm:text-lg italic text-[#1c1917] leading-relaxed"
+          className="border-l-4 border-[#f7841e] bg-[#faf8f4] px-5 py-3.5 rounded-r-[10px] text-base sm:text-lg italic text-[#102019] leading-relaxed"
         >
           {trimmed.slice(1, -1)}
         </p>
       );
     }
     return (
-      <p key={idx} className="text-base text-[#44403c] leading-relaxed">
+      <p key={idx} className="text-base text-[#57534e] leading-relaxed">
         {trimmed}
       </p>
     );
@@ -139,18 +139,18 @@ async function JournalArticleContent({
 
   if (!post) {
     return (
-      <div className="min-h-[70vh] bg-[#faf9f7] flex flex-col items-center justify-center px-6 text-center">
-        <h1 className="font-heading text-4xl font-bold text-[#1c1917]">
+      <div className="min-h-[70vh] bg-[#fcfbf9] flex flex-col items-center justify-center px-6 text-center pt-24">
+        <h1 className="font-heading text-4xl font-bold text-[#102019]">
           Article Not Found
         </h1>
-        <p className="mt-3 text-sm text-[#57534d]">
+        <p className="mt-3 text-sm text-[#57534e]">
           This field journal article could not be located.
         </p>
         <Link
           href="/journal"
-          className="mt-6 rounded-full bg-[#3f6e15] hover:bg-[#315710] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors"
+          className="mt-6 rounded-[8px] bg-[#f7841e] hover:bg-[#de7110] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors"
         >
-          Back to Field Journal
+          Back to Blog
         </Link>
       </div>
     );
@@ -169,34 +169,34 @@ async function JournalArticleContent({
   const hasRichHtml = /<[a-z][\s\S]*>/i.test(post.content);
 
   return (
-    <div className="min-h-screen bg-[#faf9f7] text-[#1c1917] pb-20">
+    <div className="min-h-screen bg-[#fcfbf9] text-[#102019] pb-20">
       <ArticleReadingProgress />
       <JsonLd data={buildArticleJsonLd(post, settings)} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Field Journal", path: "/journal" },
+          { name: "Blog", path: "/journal" },
           { name: post.title, path: `/journal/${post.slug}` },
         ])}
       />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 space-y-10">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 space-y-10">
         {/* Top Navigation Row */}
         <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/journal"
-            className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white hover:border-[#3f6e15]/40 px-4 py-1.5 text-xs font-semibold text-[#3f6e15] transition-colors shadow-2xs"
+            className="inline-flex items-center gap-2 rounded-[8px] border border-[#e3ddd3] bg-white hover:border-[#f7841e] hover:text-[#f7841e] px-4 py-1.5 text-xs font-semibold text-[#102019] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Back to Field Journal</span>
+            <span>Back to Blog</span>
           </Link>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-[#3f6e15]/10 border border-[#3f6e15]/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#3f6e15]">
+            <span className="rounded-[6px] bg-[#fdf4ec] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#de7110]">
               {post.category}
             </span>
             {post.isFeatured && (
-              <span className="rounded-full bg-[#3f6e15]/10 border border-[#3f6e15]/25 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#3f6e15]">
+              <span className="rounded-[6px] bg-[#102019] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
                 Featured
               </span>
             )}
@@ -205,41 +205,41 @@ async function JournalArticleContent({
 
         {/* Article Header */}
         <header className="max-w-4xl mx-auto space-y-5 animate-blog-fade-up">
-          <h1 className="font-heading text-3xl sm:text-5xl font-bold text-[#1c1917] leading-[1.08] tracking-tight">
+          <h1 className="font-heading text-3xl sm:text-5xl font-bold text-[#102019] leading-[1.08] tracking-tight">
             {post.title}
           </h1>
 
           {post.subtitle && (
-            <p className="text-lg sm:text-xl text-[#57534d] leading-relaxed">
+            <p className="text-lg sm:text-xl text-[#57534e] leading-relaxed">
               {post.subtitle}
             </p>
           )}
 
           {/* Author & Reading Meta Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-y border-stone-200/90 py-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-y border-[#e7e3dc] py-4">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 shrink-0 rounded-full bg-[#3f6e15]/12 text-[#3f6e15] font-heading font-bold grid place-items-center">
+              <div className="h-10 w-10 shrink-0 rounded-full bg-[#fdf4ec] text-[#f7841e] font-heading font-bold grid place-items-center">
                 {getAuthorInitials(post.authorName)}
               </div>
               <div>
-                <p className="text-sm font-bold text-[#1c1917]">
+                <p className="text-sm font-bold text-[#102019]">
                   {post.authorName}
                 </p>
-                <p className="text-xs text-[#57534d]">{post.authorRole}</p>
+                <p className="text-xs text-[#6b665f]">{post.authorRole}</p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[#57534d]">
+            <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[#6b665f]">
               <span className="inline-flex items-center gap-1.5">
                 <Calendar
-                  className="h-3.5 w-3.5 text-[#3f6e15]"
+                  className="h-3.5 w-3.5 text-[#f7841e]"
                   aria-hidden="true"
                 />
                 {publishedDisplay}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Clock
-                  className="h-3.5 w-3.5 text-[#3f6e15]"
+                  className="h-3.5 w-3.5 text-[#f7841e]"
                   aria-hidden="true"
                 />
                 {post.readingTimeMin} min read
@@ -251,7 +251,7 @@ async function JournalArticleContent({
 
         {/* Optional Cover Image */}
         {post.image?.trim() && (
-          <div className="max-w-5xl mx-auto overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-lg animate-blog-fade-up">
+          <div className="max-w-5xl mx-auto overflow-hidden rounded-[14px] border border-[#e7e3dc] bg-white shadow-[0_8px_28px_rgba(16,32,25,0.08)] animate-blog-fade-up">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={post.image}
@@ -262,9 +262,9 @@ async function JournalArticleContent({
         )}
 
         {/* Paper Editorial Article Body */}
-        <article className="max-w-4xl mx-auto rounded-2xl border border-stone-200/85 bg-white p-6 sm:p-10 lg:p-12 shadow-[0_2px_20px_-6px_rgba(28,25,23,0.06)] space-y-8">
+        <article className="max-w-4xl mx-auto rounded-[14px] border border-[#e7e3dc] bg-white p-6 sm:p-10 lg:p-12 shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-8">
           {post.telemetryWarning && (
-            <div className="rounded-xl border border-amber-500/30 bg-amber-50/70 px-5 py-4 flex items-center gap-3.5">
+            <div className="rounded-[10px] border border-amber-500/30 bg-amber-50/70 px-5 py-4 flex items-center gap-3.5">
               <FieldIcon
                 name={post.telemetryIcon}
                 fallback="warning"
@@ -274,7 +274,7 @@ async function JournalArticleContent({
                 <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-amber-800 block">
                   Trail Advisory
                 </span>
-                <span className="text-sm text-[#1c1917] font-medium">
+                <span className="text-sm text-[#102019] font-medium">
                   {post.telemetryWarning}
                 </span>
               </div>
@@ -295,12 +295,12 @@ async function JournalArticleContent({
           </div>
 
           {post.tags.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2 pt-6 border-t border-stone-200/80">
-              <Tag className="h-4 w-4 text-[#3f6e15]" aria-hidden="true" />
+            <div className="flex flex-wrap items-center gap-2 pt-6 border-t border-[#e7e3dc]">
+              <Tag className="h-4 w-4 text-[#f7841e]" aria-hidden="true" />
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full bg-[#f1f5f9] px-3 py-1 text-xs font-medium text-[#475569]"
+                  className="rounded-[6px] bg-[#faf8f4] border border-[#e3ddd3] px-2.5 py-1 text-xs font-medium text-[#57534e]"
                 >
                   #{tag}
                 </span>
@@ -311,19 +311,19 @@ async function JournalArticleContent({
 
         {/* Related Stories */}
         {relatedPosts.length > 0 && (
-          <section className="max-w-5xl mx-auto pt-8 border-t border-stone-200/90 space-y-6">
+          <section className="max-w-5xl mx-auto pt-8 border-t border-[#e7e3dc] space-y-6">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#3f6e15]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f7841e]">
                   Continue Reading
                 </span>
-                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1c1917]">
+                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#102019]">
                   More Stories from the Journal
                 </h2>
               </div>
               <Link
                 href="/journal"
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#3f6e15] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#f7841e] hover:text-[#de7110]"
               >
                 <span>All Articles</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -335,10 +335,10 @@ async function JournalArticleContent({
                 <Link
                   key={rel.slug}
                   href={`/journal/${rel.slug}`}
-                  className="group rounded-2xl border border-stone-200/85 bg-white overflow-hidden shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                  className="group rounded-[12px] border border-[#e7e3dc] bg-white overflow-hidden hover:border-[#f7841e]/50 transition-colors flex flex-col justify-between"
                 >
                   <div>
-                    <div className="aspect-[16/10] w-full overflow-hidden bg-stone-100">
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-[#f4f0e8]">
                       {rel.image?.trim() ? (
                         /* eslint-disable-next-line @next/next/no-img-element */
                         <img
@@ -348,29 +348,29 @@ async function JournalArticleContent({
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       ) : (
-                        <div className="h-full w-full bg-gradient-to-br from-[#1b3209] to-[#0f172a] grid place-items-center p-4">
-                          <Mountain className="h-7 w-7 text-white/30" />
+                        <div className="h-full w-full bg-gradient-to-br from-[#091e15] to-[#102019] grid place-items-center p-4">
+                          <Mountain className="h-7 w-7 text-[#f7841e]/55" />
                         </div>
                       )}
                     </div>
 
                     <div className="p-5 space-y-2">
                       <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
-                        <span className="text-[#3f6e15]">{rel.category}</span>
-                        <span className="text-[#57534d]">
+                        <span className="text-[#f7841e]">{rel.category}</span>
+                        <span className="text-[#6b665f] tabular-nums">
                           {rel.readingTimeMin} min
                         </span>
                       </div>
-                      <h3 className="font-heading text-lg font-bold text-[#1c1917] group-hover:text-[#3f6e15] transition-colors leading-snug line-clamp-2">
+                      <h3 className="font-heading text-lg font-bold text-[#102019] group-hover:text-[#f7841e] transition-colors leading-snug line-clamp-2">
                         {rel.title}
                       </h3>
-                      <p className="text-xs text-[#57534d] line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-[#57534e] line-clamp-2 leading-relaxed">
                         {rel.excerpt}
                       </p>
                     </div>
                   </div>
 
-                  <div className="px-5 pb-4 pt-1 flex items-center gap-1 text-xs font-bold text-[#3f6e15]">
+                  <div className="px-5 pb-4 pt-1 flex items-center gap-1 text-xs font-semibold text-[#f7841e]">
                     <span>Read Article</span>
                     <ArrowRight
                       className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
@@ -395,7 +395,7 @@ export default function JournalArticlePage({
   return (
     <Suspense
       fallback={
-        <div className="min-h-[60vh] bg-[#faf9f7] flex items-center justify-center text-sm font-medium text-[#3f6e15]">
+        <div className="min-h-[60vh] bg-[#fcfbf9] flex items-center justify-center text-sm font-medium text-[#f7841e]">
           Loading article...
         </div>
       }

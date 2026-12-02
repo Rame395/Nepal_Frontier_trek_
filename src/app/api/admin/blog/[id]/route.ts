@@ -97,7 +97,7 @@ export async function PATCH(
           : {}),
         ...(d.tags !== undefined ? { tags: d.tags } : {}),
         ...(d.authorName !== undefined
-          ? { authorName: d.authorName.trim() || "Brothers Field Team" }
+          ? { authorName: d.authorName.trim() || "Nepal Frontier Field Team" }
           : {}),
         ...(d.authorRole !== undefined
           ? { authorRole: d.authorRole.trim() || "Senior Alpine Lead" }

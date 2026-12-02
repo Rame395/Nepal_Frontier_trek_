@@ -70,7 +70,7 @@ function formatStageLabel(day: string, unit: string): string {
 export async function downloadTripPdf(trip: TripDTO): Promise<void> {
   const [{ jsPDF: JsPdfCtor }, logoAsset] = await Promise.all([
     import("jspdf"),
-    loadLogoDataUrl("/images/brothers_logo_navbar.png"),
+    loadLogoDataUrl("/images/nepal-frontier-trek-logo-light.png"),
   ]);
 
   const doc: jsPDF = new JsPdfCtor({
@@ -180,7 +180,7 @@ export async function downloadTripPdf(trip: TripDTO): Promise<void> {
     doc.setFont("helvetica", "bold");
     doc.setFontSize(13);
     doc.setTextColor(255, 255, 255);
-    doc.text("BROTHERS HOLIDAYS ADVENTURE", marginX, 13);
+    doc.text("NEPAL FRONTIER TREK", marginX, 13);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8.5);
     doc.setTextColor(255, 169, 130);
@@ -405,7 +405,7 @@ export async function downloadTripPdf(trip: TripDTO): Promise<void> {
     doc.setFontSize(7.8);
     doc.setTextColor(120, 113, 108);
     doc.text(
-      "Brothers Holidays Adventure | Thamel, Kathmandu, Nepal | info@brothersholidays.com",
+      "Nepal Frontier Trek | Thamel, Kathmandu, Nepal | info@brothersholidays.com",
       marginX,
       pageHeight - 8.5
     );

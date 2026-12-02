@@ -2,64 +2,67 @@
 
 @theme {
   --color-on-error: #ffffff;
-  --color-on-background: #111827;
-  --color-tertiary-fixed: #e9f5dc;
-  --color-surface-container-low: #f8f7f4;
-  --color-tertiary-container: #315710;
-  --color-primary-fixed: #e9f5dc;
-  --color-surface-variant: #ebe8e0;
-  --color-secondary-container: #ebe8e0;
-  --color-on-surface: #111827;
+  --color-on-background: #102019;
+  --color-tertiary-fixed: #e9f4f9;
+  --color-surface-container-low: #f7f6f2;
+  --color-tertiary-container: #1a5c78;
+  --color-primary-fixed: #eaf1ed;
+  --color-surface-variant: #eae6dd;
+  --color-secondary-container: #eae6dd;
+  --color-on-surface: #102019;
   --color-error-container: #ffdad6;
-  --color-outline: #57534d;
-  --color-surface-container-highest: #e2ddd3;
-  --color-on-primary-fixed-variant: #3f6e15;
+  --color-outline: #4e5e56;
+  --color-surface-container-highest: #dfd9cc;
+  --color-on-primary-fixed-variant: #113224;
   --color-surface-container-lowest: #ffffff;
-  --color-primary: #3f6e15;
-  --color-primary-light: #558b1f;
-  --color-primary-dark: #315710;
-  --color-primary-muted: #3f6e1526;
+  --color-primary: #113224;
+  --color-primary-light: #1d4d38;
+  --color-primary-dark: #0a2117;
+  --color-primary-muted: #11322426;
   --color-on-tertiary: #ffffff;
-  --color-on-surface-variant: #374151;
-  --color-outline-variant: #e7e3dc;
+  --color-on-surface-variant: #4e5e56;
+  --color-outline-variant: #e2dfd7;
   --color-surface-bright: #ffffff;
-  --color-inverse-on-surface: #faf9f6;
-  --color-surface-container: #f3f1eb;
-  --color-on-tertiary-fixed-variant: #315710;
-  --color-surface-tint: #3f6e15;
-  --color-secondary-fixed-dim: #d6d0c4;
-  --color-primary-container: #315710;
-  --color-on-secondary-container: #374151;
-  --color-on-primary-fixed: #1b3209;
-  --color-on-secondary-fixed-variant: #374151;
-  --color-primary-fixed-dim: #a3cf75;
-  --color-accent: #3f6e15;
-  --color-accent-hover: #315710;
-  --color-accent-soft: #558b1f;
-  --color-tertiary: #3f6e15;
-  --color-on-tertiary-container: #e9f5dc;
-  --color-on-secondary-fixed: #111827;
-  --color-surface-dim: #ebe8e0;
-  --color-secondary-fixed: #ebe8e0;
-  --color-secondary: #374151;
+  --color-inverse-on-surface: #f7f6f2;
+  --color-surface-container: #f2efe9;
+  --color-on-tertiary-fixed-variant: #1a5c78;
+  --color-surface-tint: #113224;
+  --color-secondary-fixed-dim: #d2cec4;
+  --color-primary-container: #0f2e21;
+  --color-on-secondary-container: #37463e;
+  --color-on-primary-fixed: #0a2117;
+  --color-on-secondary-fixed-variant: #37463e;
+  --color-primary-fixed-dim: #9ab8a9;
+  --color-accent: #f7841e;
+  --color-accent-hover: #de7110;
+  --color-accent-soft: #d4660c;
+  --color-river: #1f6e91;
+  --color-river-light: #52a6cc;
+  --color-river-soft: #eef5f8;
+  --color-tertiary: #1f6e91;
+  --color-on-tertiary-container: #eef5f8;
+  --color-on-secondary-fixed: #0f2e21;
+  --color-surface-dim: #eae6dd;
+  --color-secondary-fixed: #eae6dd;
+  --color-secondary: #3c4d45;
   --color-surface: #ffffff;
-  --color-on-tertiary-fixed: #1b3209;
-  --color-tertiary-fixed-dim: #a3cf75;
-  --color-inverse-surface: #071526;
-  --color-on-primary-container: #e9f5dc;
+  --color-on-tertiary-fixed: #0d3547;
+  --color-tertiary-fixed-dim: #8dc5df;
+  --color-inverse-surface: #091e15;
+  --color-on-primary-container: #eaf1ed;
   --color-on-secondary: #ffffff;
   --color-on-error-container: #93000a;
-  --color-surface-container-high: #ebe8e0;
-  --color-inverse-primary: #8bc34a;
+  --color-surface-container-high: #eae6dd;
+  --color-inverse-primary: #e68122;
   --color-background: #ffffff;
   --color-error: #ba1a1a;
   --color-on-primary: #ffffff;
-  --color-gold: #3f6e15;
-  --color-gold-soft: #558b1f;
+  --color-gold: #f7841e;
+  --color-gold-soft: #d4660c;
   --color-paper: #ffffff;
-  --color-paper-foreground: #111827;
-  --color-paper-muted: #374151;
-  --color-ink: #111827;
+  --color-paper-foreground: #102019;
+  --color-paper-muted: #4e5e56;
+  --color-ink: #102019;
 
   --spacing-margin: 2.5rem;
   --spacing-margin-mobile: 1.25rem;
@@ -76,10 +79,10 @@
   --radius-xl: 3rem;
   --radius-full: 9999px;
 
-  --font-heading: var(--font-heading), "Oswald", "Bebas Neue", "DIN Condensed", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: var(--font-heading), "Oswald", "Bebas Neue", "DIN Condensed", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: var(--font-heading), "Oswald", "Bebas Neue", "DIN Condensed", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: var(--font-sans), "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: var(--font-heading), "Oswald", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-heading), "Oswald", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: var(--font-heading), "Oswald", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: var(--font-sans), "Inter", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -91,13 +94,13 @@
   body {
     overscroll-behavior: none;
     background-color: #ffffff;
-    color: #1c1917;
-    font-family: var(--font-sans), "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #102019;
+    font-family: var(--font-sans), "Inter", Arial, sans-serif;
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading), "Oswald", "Bebas Neue", "DIN Condensed", -apple-system, sans-serif;
+    font-family: var(--font-heading), "Oswald", -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 600;
-    letter-spacing: 0.02em;
+    letter-spacing: -0.01em;
   }
   main > :first-child {
     margin-top: 0 !important;
@@ -204,9 +207,14 @@
 .font-headline-md,
 .font-headline-sm,
 .font-heading,
+.font-editorial,
 .font-serif {
-  font-family: var(--font-heading), "Oswald", "Bebas Neue", "DIN Condensed", -apple-system, sans-serif;
-  letter-spacing: 0.02em;
+  font-family: var(--font-heading), "Oswald", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.font-hero {
+  font-family: var(--font-hero), "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .font-body-lg,
@@ -216,7 +224,7 @@
 .font-label-md,
 .font-label-sm,
 .font-body {
-  font-family: var(--font-sans), "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-sans), "Inter", Arial, sans-serif;
 }
 
 /* Animations */
@@ -257,6 +265,9 @@
   .animate-scroll-line,
   .animate-cloud-drift-left,
   .animate-cloud-drift-right,
+  .hero-cloud-track-1,
+  .hero-cloud-track-2,
+  .hero-cloud-track-low,
   .animate-mountain-breathe,
   .animate-ken-burns,
   .animate-blog-fade-up,
@@ -272,14 +283,14 @@
 
 /* ────────── Himalayan Flight Design Utilities & Animations ────────── */
 .text-gold-gradient {
-  background-image: linear-gradient(120deg, #3f6e15, #558b1f 50%, #315710);
+  background-image: linear-gradient(120deg, #de7110, #f7841e 50%, #e68122);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .bg-gold-gradient {
-  background-image: linear-gradient(120deg, #3f6e15, #558b1f 55%, #315710);
+  background-image: linear-gradient(120deg, #113224, #1d4d38 55%, #0a2117);
 }
 
 @keyframes rise {
@@ -346,8 +357,8 @@
 }
 
 .font-display {
-  font-family: var(--font-heading), "Oswald", "Bebas Neue", "DIN Condensed", -apple-system, sans-serif;
-  letter-spacing: 0.02em;
+  font-family: var(--font-heading), "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.01em;
 }
 
 /* ────────── Alpine Atmosphere & Misty Edge Blending ────────── */
@@ -397,6 +408,45 @@
 .animate-cloud-drift-right {
   animation: cloudDriftRight 24s linear infinite;
   will-change: transform;
+}
+
+/* ────────── Hero Photorealistic Continuous Cloud Drift Layers ────────── */
+@keyframes heroCloudLoopLeft {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes heroCloudLoopRight {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.hero-cloud-track-1 {
+  animation: heroCloudLoopLeft 48s linear infinite;
+  will-change: transform;
+}
+
+.hero-cloud-track-2 {
+  animation: heroCloudLoopRight 72s linear infinite;
+  will-change: transform;
+}
+
+.hero-cloud-track-low {
+  animation: heroCloudLoopLeft 58s linear infinite;
+  will-change: transform;
+}
+
+.hero-cloud-plate {
+  -webkit-mask-image: radial-gradient(
+    ellipse 50% 48% at 50% 55%,
+    black 48%,
+    transparent 98%
+  );
+  mask-image: radial-gradient(
+    ellipse 50% 48% at 50% 55%,
+    black 48%,
+    transparent 98%
+  );
 }
 
 .animate-mountain-breathe {

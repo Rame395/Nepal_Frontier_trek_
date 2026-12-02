@@ -95,7 +95,7 @@ export async function POST(
         featuredOrder: 0,
         metaTitle: existing.metaTitle
           ? `${existing.metaTitle} (Copy)`.slice(0, 160)
-          : `${nextName} | BROTHERS Holidays Adventure`.slice(0, 160),
+          : `${nextName} | Nepal Frontier Trek`.slice(0, 160),
         metaDescription: existing.metaDescription,
         ogImage: existing.image,
         itinerary:

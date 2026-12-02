@@ -76,7 +76,7 @@ export async function checkBreachedPassword(password: string): Promise<{
     const res = await fetch(`https://api.pwnedpasswords.com/range/${prefix}`, {
       headers: {
         "Add-Padding": "true",
-        "User-Agent": "BrothersHolidaysAuthCheck/1.0",
+        "User-Agent": "NepalFrontierAuthCheck/1.0",
       },
       signal: AbortSignal.timeout(2500),
       cache: "no-store",

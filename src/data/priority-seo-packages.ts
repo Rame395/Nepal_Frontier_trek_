@@ -126,7 +126,7 @@ function toPriorityPackage(spec: PackageSpec): PrioritySeoPackage {
   const customSections: TripCustomSectionDTO[] = [
     {
       id: "sec-why-choose",
-      title: `Why Choose ${spec.name} with BROTHERS Holidays Adventure?`,
+      title: `Why Choose ${spec.name} with Nepal Frontier Trek?`,
       content: spec.whyChoose,
       style: "callout",
       placement: "overview",
@@ -227,7 +227,7 @@ const RAW_SPECS: PackageSpec[] = [
     slug: "everest-base-camp-trek",
     name: "Everest Base Camp Trek",
     badge: "#1 Classic Khumbu",
-    metaTitle: "Everest Base Camp Trek 14 Days | BROTHERS Holidays Adventure",
+    metaTitle: "Everest Base Camp Trek 14 Days | Nepal Frontier Trek",
     metaDescription:
       "Join our 14-day Everest Base Camp Trek from Kathmandu to 5,644m Kala Patthar with certified Sherpa guides, Lukla flights, permits, and safe acclimatization.",
     focusKeyword: "Everest Base Camp Trek",
@@ -237,7 +237,7 @@ const RAW_SPECS: PackageSpec[] = [
       "EBC Trek cost",
       "Everest Base Camp itinerary",
       "Kala Patthar trek",
-      "BROTHERS Holidays Adventure",
+      "Nepal Frontier Trek",
     ],
     accommodationSummary: "Kathmandu 3-Star Hotel & Khumbu Mountain Lodges",
     mealsSummary: "Daily Breakfast, Lunch & Dinner on Trail",
@@ -245,7 +245,7 @@ const RAW_SPECS: PackageSpec[] = [
     tagline:
       "The 14-day classic Himalayan journey to Everest Base Camp (5,364 m) and Kala Patthar (5,644 m).",
     overview:
-      "Walking from the cliffside runway at Lukla into the heart of the Solukhumbu, the 14-day Everest Base Camp Trek links vibrant Sherpa market towns, suspended prayer-flag bridges, and ancient monasteries before emerging onto the lateral moraine of the Khumbu Glacier.\n\nOperated directly from our Thamel headquarters by **BROTHERS Holidays Adventure**, this itinerary builds in two essential acclimatisation days at Namche Bazaar (3,440 m) and Dingboche (4,410 m) so you reach both Everest Base Camp (5,364 m) and the sunrise summit ridge of Kala Patthar (5,644 m) feeling strong and steady.",
+      "Walking from the cliffside runway at Lukla into the heart of the Solukhumbu, the 14-day Everest Base Camp Trek links vibrant Sherpa market towns, suspended prayer-flag bridges, and ancient monasteries before emerging onto the lateral moraine of the Khumbu Glacier.\n\nOperated directly from our Thamel headquarters by **Nepal Frontier Trek**, this itinerary builds in two essential acclimatisation days at Namche Bazaar (3,440 m) and Dingboche (4,410 m) so you reach both Everest Base Camp (5,364 m) and the sunrise summit ridge of Kala Patthar (5,644 m) feeling strong and steady.",
     itineraryIntro:
       "This 14-day Khumbu schedule maintains a conservative altitude gain above 3,000 m with two scheduled acclimatisation days at Namche Bazaar and Dingboche.",
     highlights: [
@@ -268,7 +268,7 @@ const RAW_SPECS: PackageSpec[] = [
       "24/7 Thamel operations desk, pulse oximeter monitoring & rescue underwriting",
     ],
     whyChoose:
-      "BROTHERS Holidays Adventure runs Everest Base Camp departures directly with senior Khumbu Sherpa guides who know every lodge owner, weather shift, and side-ridge acclimatisation walk along the Dudh Koshi.\n\n- **Two Proven Acclimatisation Days:** Zero rushed scheduling between Lukla and Gorak Shep.\n- **Flight-Delay Priority Desk:** Active coordination for Kathmandu/Manthali–Lukla departures.\n- **All Khumbu Permits Covered:** Both Sagarmatha National Park and Khumbu Rural Municipality fees included upfront.\n- **Private & Small-Group Departures:** Capped at 8 trekkers with 1:2 porter support.",
+      "Nepal Frontier Trek runs Everest Base Camp departures directly with senior Khumbu Sherpa guides who know every lodge owner, weather shift, and side-ridge acclimatisation walk along the Dudh Koshi.\n\n- **Two Proven Acclimatisation Days:** Zero rushed scheduling between Lukla and Gorak Shep.\n- **Flight-Delay Priority Desk:** Active coordination for Kathmandu/Manthali–Lukla departures.\n- **All Khumbu Permits Covered:** Both Sagarmatha National Park and Khumbu Rural Municipality fees included upfront.\n- **Private & Small-Group Departures:** Capped at 8 trekkers with 1:2 porter support.",
     difficulty:
       "Graded **Challenging** due to high elevation above 5,000 m rather than technical climbing. Daily stages average **5 to 7 hours** on well-defined stone steps, suspension bridges, and uneven glacial moraine.\n\n## Conditioning Advice\n\n- Focus 6–8 weeks prior on uphill stair climbing, brisk cardio, and back-to-back weekend hikes carrying a 5–6 kg daypack.",
     bestTime:
@@ -280,7 +280,7 @@ const RAW_SPECS: PackageSpec[] = [
     transportation:
       "Most trekkers fly 30–35 minutes into Tenzing-Hillary Airport, Lukla.\n\n- During peak spring and autumn windows (Mar–May & Oct–Nov), civil aviation often shifts Lukla flights to **Manthali (Ramechhap)** — our team provides private early-morning road transfers (4–5 hrs) seamlessly.\n- Keep 1–2 buffer days in Kathmandu before your international return flight.",
     permits:
-      "Two regional permits are mandatory for Everest Base Camp and fully arranged by BROTHERS Holidays Adventure:\n\n- **Sagarmatha National Park Entry Permit** (NPR 3,000 per person)\n- **Khumbu Pasang Lhamu Rural Municipality Permit** (NPR 2,000–3,000 per person)\n\nNo paper TIMS card is required alongside the Khumbu local trek card.",
+      "Two regional permits are mandatory for Everest Base Camp and fully arranged by Nepal Frontier Trek:\n\n- **Sagarmatha National Park Entry Permit** (NPR 3,000 per person)\n- **Khumbu Pasang Lhamu Rural Municipality Permit** (NPR 2,000–3,000 per person)\n\nNo paper TIMS card is required alongside the Khumbu local trek card.",
     altitudeSickness:
       "Gorak Shep sits at 5,164 m and Kala Patthar rises to 5,644 m, where atmospheric oxygen drops to half of sea-level values.\n\n- Rest days at **Namche Bazaar** and **Dingboche** let red blood cells adapt gradually.\n- Drink 3–4 litres daily, eat warm soups, climb slowly, and descend promptly if persistent AMS symptoms develop.",
     safety:
@@ -304,7 +304,7 @@ const RAW_SPECS: PackageSpec[] = [
       {
         question: "What permits are needed for the Everest Base Camp Trek?",
         answer:
-          "You need the Khumbu Pasang Lhamu Rural Municipality Entrance Permit and the Sagarmatha National Park Entry Permit. BROTHERS Holidays Adventure arranges all permits for you prior to departure.",
+          "You need the Khumbu Pasang Lhamu Rural Municipality Entrance Permit and the Sagarmatha National Park Entry Permit. Nepal Frontier Trek arranges all permits for you prior to departure.",
       },
       {
         question: "Is altitude sickness common on Everest Base Camp?",
@@ -314,7 +314,7 @@ const RAW_SPECS: PackageSpec[] = [
       {
         question: "Are solo trekkers allowed or can I book a private trip?",
         answer:
-          "Yes! With BROTHERS Holidays Adventure you can join a small scheduled group departure or book a private customizable departure on any date with your own dedicated Sherpa guide.",
+          "Yes! With Nepal Frontier Trek you can join a small scheduled group departure or book a private customizable departure on any date with your own dedicated Sherpa guide.",
       },
     ],
   },
@@ -325,7 +325,7 @@ const RAW_SPECS: PackageSpec[] = [
     slug: "annapurna-base-camp-trek",
     name: "Annapurna Base Camp Trek",
     badge: "#2 Sanctuary Classic",
-    metaTitle: "Annapurna Base Camp Trek 10 Days | BROTHERS Holidays Adventure",
+    metaTitle: "Annapurna Base Camp Trek 10 Days | Nepal Frontier Trek",
     metaDescription:
       "10-day Annapurna Base Camp Trek into the glacial Annapurna Sanctuary (4,130 m) from Pokhara, with Ghandruk culture, Jhinu hot springs, permits, and guide.",
     focusKeyword: "Annapurna Base Camp Trek",
@@ -335,7 +335,7 @@ const RAW_SPECS: PackageSpec[] = [
       "Annapurna Sanctuary Trek",
       "Annapurna Base Camp cost",
       "Pokhara to ABC trek",
-      "BROTHERS Holidays Adventure",
+      "Nepal Frontier Trek",
     ],
     accommodationSummary: "Pokhara / Kathmandu Hotels & Sanctuary Teahouses",
     mealsSummary: "3 Fresh Hot Meals Daily on Trail",
@@ -381,7 +381,7 @@ const RAW_SPECS: PackageSpec[] = [
     altitudeSickness:
       "Though lower than Everest Base Camp, sleeping at 3,700 m (MBC) and 4,130 m (ABC) requires disciplined hydration and steady pacing.\n\n- We break the ascent sensibly at Bamboo (2,310 m) and Deurali (3,230 m).\n- Guides check oxygen levels each evening and watch closely for avalanche-zone weather advisories between Deurali and MBC in winter/early spring.",
     safety:
-      "Licensed BROTHERS Holidays Adventure guides carry calibrated pulse oximeters, first-aid kits, and maintain direct communication with our Pokhara and Kathmandu desks.\n\n- Avalanche bypass trail monitoring between Deurali and MBC.\n- Emergency helicopter rescue coordination supported up to 5,000 m with your travel insurance.",
+      "Licensed Nepal Frontier Trek guides carry calibrated pulse oximeters, first-aid kits, and maintain direct communication with our Pokhara and Kathmandu desks.\n\n- Avalanche bypass trail monitoring between Deurali and MBC.\n- Emergency helicopter rescue coordination supported up to 5,000 m with your travel insurance.",
     faqs: [
       {
         question: "How long does the Annapurna Base Camp Trek take from Pokhara?",
@@ -401,7 +401,7 @@ const RAW_SPECS: PackageSpec[] = [
       {
         question: "What permits do I need for Annapurna Base Camp?",
         answer:
-          "You need an Annapurna Conservation Area Permit (ACAP) and a TIMS card. Both are pre-arranged and included in your BROTHERS Holidays Adventure package.",
+          "You need an Annapurna Conservation Area Permit (ACAP) and a TIMS card. Both are pre-arranged and included in your Nepal Frontier Trek package.",
       },
       {
         question: "Are there hot showers and charging at Annapurna Base Camp?",
@@ -422,7 +422,7 @@ const RAW_SPECS: PackageSpec[] = [
     slug: "annapurna-circuit-trek",
     name: "Annapurna Circuit Trek",
     badge: "#3 Thorong La Pass",
-    metaTitle: "Annapurna Circuit Trek 15 Days | BROTHERS Holidays Adventure",
+    metaTitle: "Annapurna Circuit Trek 15 Days | Nepal Frontier Trek",
     metaDescription:
       "15-day Annapurna Circuit Trek over Thorong La Pass (5,416 m) via Manang, Muktinath, and Poon Hill sunrise. Complete permits, 4WD transfers, and guide.",
     focusKeyword: "Annapurna Circuit Trek",
@@ -432,7 +432,7 @@ const RAW_SPECS: PackageSpec[] = [
       "Annapurna Circuit 15 Days",
       "Manang to Muktinath trek",
       "Annapurna Circuit cost",
-      "BROTHERS Holidays Adventure",
+      "Nepal Frontier Trek",
     ],
     accommodationSummary: "Kathmandu/Pokhara Hotels & Circuit Teahouses",
     mealsSummary: "Daily Breakfast, Lunch & Dinner on Trail",
@@ -461,7 +461,7 @@ const RAW_SPECS: PackageSpec[] = [
       "TIMS card registration and full Thamel operations support",
     ],
     whyChoose:
-      "Many budget itineraries rush from Chame to Manang along dusty jeep tracks. BROTHERS Holidays Adventure routes your walk along quiet high-ridge NATT trails via Upper Pisang and Ngawal with dedicated acclimatisation at Manang.\n\n- **Scenic High-Trail Routing:** Avoid road sections using marked Natural Annapurna Trekking Trails.\n- **Ice Lake Preparation Day:** Crucial pre-pass acclimatisation above 4,500 m.\n- **Two Distinct Cultures in One Loop:** Gurung & Tibetan Manangi east meets Thakali Mustang west.\n- **Includes Poon Hill Panorama Finale:** A dramatic ending before returning to Pokhara.",
+      "Many budget itineraries rush from Chame to Manang along dusty jeep tracks. Nepal Frontier Trek routes your walk along quiet high-ridge NATT trails via Upper Pisang and Ngawal with dedicated acclimatisation at Manang.\n\n- **Scenic High-Trail Routing:** Avoid road sections using marked Natural Annapurna Trekking Trails.\n- **Ice Lake Preparation Day:** Crucial pre-pass acclimatisation above 4,500 m.\n- **Two Distinct Cultures in One Loop:** Gurung & Tibetan Manangi east meets Thakali Mustang west.\n- **Includes Poon Hill Panorama Finale:** A dramatic ending before returning to Pokhara.",
     difficulty:
       "Rated **Challenging**, highlighted by the pre-dawn **Thorong La Pass crossing (5,416 m)** on Day 8.\n\n- Regular stages run **5 to 7 hours**, while pass day demands **8 to 9 hours** from Thorong Phedi (4,450 m) over the pass down to Muktinath (3,800 m).",
     bestTime:
@@ -518,7 +518,7 @@ const RAW_SPECS: PackageSpec[] = [
     slug: "manaslu-circuit-trek",
     name: "Manaslu Circuit Trek",
     badge: "#4 Restricted Classic",
-    metaTitle: "Manaslu Circuit Trek 16 Days | BROTHERS Holidays Adventure",
+    metaTitle: "Manaslu Circuit Trek 16 Days | Nepal Frontier Trek",
     metaDescription:
       "16-day Manaslu Circuit Trek circling Mt. Manaslu (8,163 m) over Larkya La Pass (5,106 m). Restricted area permits, Samagaon acclimatization, and Sherpa guides.",
     focusKeyword: "Manaslu Circuit Trek",
@@ -528,7 +528,7 @@ const RAW_SPECS: PackageSpec[] = [
       "Larkya La Pass",
       "Manaslu Restricted Area Permit",
       "Manaslu Circuit cost",
-      "BROTHERS Holidays Adventure",
+      "Nepal Frontier Trek",
     ],
     accommodationSummary: "Kathmandu Hotel & Budhi Gandaki Teahouses",
     mealsSummary: "Daily Breakfast, Lunch & Dinner on Trail",
@@ -570,7 +570,7 @@ const RAW_SPECS: PackageSpec[] = [
     transportation:
       "No domestic flights involved.\n\n- Direct 7–8 hour scenic overland drive from Kathmandu through Arughat to **Machha Khola**, and return drive from Tilije/Dharapani via Besisahar.",
     permits:
-      "Manaslu requires three official permits arranged exclusively through a registered agency like BROTHERS Holidays Adventure:\n\n- **Manaslu Restricted Area Permit (RAP)** (minimum 2 trekkers + licensed guide required by Nepal Immigration)\n- **Manaslu Conservation Area Permit (MCAP)**\n- **Annapurna Conservation Area Permit (ACAP)**",
+      "Manaslu requires three official permits arranged exclusively through a registered agency like Nepal Frontier Trek:\n\n- **Manaslu Restricted Area Permit (RAP)** (minimum 2 trekkers + licensed guide required by Nepal Immigration)\n- **Manaslu Conservation Area Permit (MCAP)**\n- **Annapurna Conservation Area Permit (ACAP)**",
     altitudeSickness:
       "Steady ascent through Namrung (2,630 m), Lho (3,180 m), and Samagaon (3,530 m) builds natural resilience.\n\n- Rest day at Samagaon plus a short overnight stop at Samdo (3,875 m) prepares trekkers safely for Dharamsala (4,460 m) and Larkya La (5,106 m).",
     safety:
@@ -615,7 +615,7 @@ const RAW_SPECS: PackageSpec[] = [
     slug: "upper-mustang-trek",
     name: "Upper Mustang Trek",
     badge: "#5 Forbidden Kingdom",
-    metaTitle: "Upper Mustang Trek 14 Days | BROTHERS Holidays Adventure",
+    metaTitle: "Upper Mustang Trek 14 Days | Nepal Frontier Trek",
     metaDescription:
       "14-day Upper Mustang Trek to the walled city of Lo Manthang (3,840 m). Ideal monsoon & spring/autumn trek with US$500 Restricted Area Permit & Jomsom flights.",
     focusKeyword: "Upper Mustang Trek",
@@ -625,7 +625,7 @@ const RAW_SPECS: PackageSpec[] = [
       "Upper Mustang permit cost",
       "Monsoon trek Nepal",
       "Upper Mustang 14 Days",
-      "BROTHERS Holidays Adventure",
+      "Nepal Frontier Trek",
     ],
     accommodationSummary: "Kathmandu/Pokhara Hotels & Mustang Courtyard Lodges",
     mealsSummary: "Daily Breakfast, Lunch & Dinner on Trail",
@@ -696,7 +696,7 @@ const RAW_SPECS: PackageSpec[] = [
       {
         question: "When is the Tiji Festival in Lo Manthang?",
         answer:
-          "Tiji takes place every year in May according to the Tibetan lunar calendar—contact BROTHERS Holidays Adventure early to lock in festival lodge rooms.",
+          "Tiji takes place every year in May according to the Tibetan lunar calendar—contact Nepal Frontier Trek early to lock in festival lodge rooms.",
       },
       {
         question: "Is there road access if flights to Jomsom are cancelled?",
@@ -712,7 +712,7 @@ const RAW_SPECS: PackageSpec[] = [
     slug: "mardi-himal-trek",
     name: "Mardi Himal Trek",
     badge: "#6 Short Ridge Gem",
-    metaTitle: "Mardi Himal Trek 7 Days | BROTHERS Holidays Adventure",
+    metaTitle: "Mardi Himal Trek 7 Days | Nepal Frontier Trek",
     metaDescription:
       "7-day Mardi Himal Trek from Pokhara to 4,500m Base Camp right beneath Machapuchare (Fishtail). Ridge walking, cozy lodges, ACAP/TIMS permits & guide.",
     focusKeyword: "Mardi Himal Trek",
@@ -722,7 +722,7 @@ const RAW_SPECS: PackageSpec[] = [
       "Mardi Himal Base Camp",
       "Short trek Pokhara",
       "Machapuchare ridge trek",
-      "BROTHERS Holidays Adventure",
+      "Nepal Frontier Trek",
     ],
     accommodationSummary: "Pokhara Comfort Hotel & Ridge Teahouses",
     mealsSummary: "Daily Breakfast, Lunch & Dinner on Trail",
@@ -762,7 +762,7 @@ const RAW_SPECS: PackageSpec[] = [
     transportation:
       "Zero mountain flights required: travel overland or fly to Pokhara, then take a scenic 1-hour private ride to Kande to begin walking immediately.",
     permits:
-      "Requires **ACAP (Annapurna Conservation Area Permit)** and **TIMS Card**, both arranged in full by BROTHERS Holidays Adventure.",
+      "Requires **ACAP (Annapurna Conservation Area Permit)** and **TIMS Card**, both arranged in full by Nepal Frontier Trek.",
     altitudeSickness:
       "High Camp sleeps at 3,580 m—only one night above 3,500 m—with an early climb to 4,500 m followed by rapid descent to Low Camp (2,980 m) the same day, keeping AMS risk low when hydrated.",
     safety:
@@ -807,7 +807,7 @@ const RAW_SPECS: PackageSpec[] = [
     slug: "ghorepani-poon-hill-trek",
     name: "Ghorepani Poon Hill Trek",
     badge: "#7 Best Short Trek",
-    metaTitle: "Poon Hill Trek 5 Days | Ghorepani | BROTHERS Holidays Adventure",
+    metaTitle: "Poon Hill Trek 5 Days | Ghorepani | Nepal Frontier Trek",
     metaDescription:
       "5-day Ghorepani Poon Hill Trek from Pokhara. Witness sunrise over Dhaulagiri and Annapurna (3,210 m), walk through Ghandruk Gurung villages & rhododendrons.",
     focusKeyword: "Poon Hill Trek",
@@ -817,7 +817,7 @@ const RAW_SPECS: PackageSpec[] = [
       "Annapurna Sunrise Trek",
       "5 day trek Nepal",
       "Best beginner trek Nepal",
-      "BROTHERS Holidays Adventure",
+      "Nepal Frontier Trek",
     ],
     accommodationSummary: "Comfort Mountain Teahouses (En-Suite Options)",
     mealsSummary: "Daily Breakfast, Lunch & Dinner Included",
@@ -842,7 +842,7 @@ const RAW_SPECS: PackageSpec[] = [
     ],
     permitIncludes: [
       "Annapurna Conservation Area Permit (ACAP) & TIMS Card included",
-      "Licensed English-speaking guide & porters from BROTHERS Holidays Adventure",
+      "Licensed English-speaking guide & porters from Nepal Frontier Trek",
     ],
     whyChoose:
       "The perfect introduction to Himalayan teahouse trekking—short enough for tight schedules yet genuinely breathtaking.\n\n- **Private & Family Friendly:** Flexible daily walking speeds ideal for all ages.\n- **Warm En-Suite Lodge Rooms Available:** Best accommodation comfort across all Nepal trails.\n- **Zero Domestic Flights Needed:** Effortless Pokhara pickup and drop-off.",
@@ -902,7 +902,7 @@ const RAW_SPECS: PackageSpec[] = [
     slug: "langtang-valley-trek",
     name: "Langtang Valley Trek",
     badge: "#8 Close to Kathmandu",
-    metaTitle: "Langtang Valley Trek 8 Days | BROTHERS Holidays Adventure",
+    metaTitle: "Langtang Valley Trek 8 Days | Nepal Frontier Trek",
     metaDescription:
       "8-day Langtang Valley Trek from Kathmandu—no flights needed. Walk through Tamang villages to Kyanjin Gompa & Tserko Ri (4,984 m) with Langtang NP permits.",
     focusKeyword: "Langtang Valley Trek",
@@ -912,7 +912,7 @@ const RAW_SPECS: PackageSpec[] = [
       "Kyanjin Gompa trek",
       "Tserko Ri 4984m",
       "Langtang National Park trek",
-      "BROTHERS Holidays Adventure",
+      "Nepal Frontier Trek",
     ],
     accommodationSummary: "Mountain Teahouses in Langtang & Kyanjin Gompa",
     mealsSummary: "Daily Breakfast, Lunch & Dinner on Trail",
@@ -937,7 +937,7 @@ const RAW_SPECS: PackageSpec[] = [
     ],
     permitIncludes: [
       "Langtang National Park Entry Permit fee included",
-      "TIMS Card & licensed BROTHERS Holidays Adventure guide/porter crew",
+      "TIMS Card & licensed Nepal Frontier Trek guide/porter crew",
     ],
     whyChoose:
       "Langtang is the fastest way from Kathmandu to stand beside 7,000-metre ice walls without risking mountain flight cancellations.\n\n- **No Flight Weather Delays:** 100% overland trailhead reliability.\n- **Community-Rooted Hospitality:** Stay in locally rebuilt Tamang teahouses around Kyanjin Gompa.\n- **Big Views in Just 8 Days:** Ideal for time-pressed adventurers seeking genuine high-altitude panoramas.",
@@ -986,7 +986,7 @@ const RAW_SPECS: PackageSpec[] = [
       {
         question: "What permits are needed for Langtang Valley?",
         answer:
-          "A Langtang National Park Entry Permit and TIMS card are required and included in your BROTHERS Holidays Adventure package.",
+          "A Langtang National Park Entry Permit and TIMS card are required and included in your Nepal Frontier Trek package.",
       },
     ],
   },
@@ -997,7 +997,7 @@ const RAW_SPECS: PackageSpec[] = [
     slug: "gokyo-valley-trek",
     name: "Gokyo Lakes Trek",
     badge: "#9 Quiet Turquoise Khumbu",
-    metaTitle: "Gokyo Lakes Trek 13 Days | Gokyo Ri | BROTHERS Holidays Adventure",
+    metaTitle: "Gokyo Lakes Trek 13 Days | Gokyo Ri | Nepal Frontier Trek",
     metaDescription:
       "13-day Gokyo Lakes Trek in the Everest region. Summit Gokyo Ri (5,357 m) for views of Everest, Cho Oyu, Makalu & Lhotse across turquoise lakes & Ngozumpa Glacier.",
     focusKeyword: "Gokyo Lakes Trek",
@@ -1007,7 +1007,7 @@ const RAW_SPECS: PackageSpec[] = [
       "Gokyo Ri 5357m",
       "Ngozumpa Glacier",
       "Everest alternative trek",
-      "BROTHERS Holidays Adventure",
+      "Nepal Frontier Trek",
     ],
     accommodationSummary: "Kathmandu Hotel & Lakeshore Khumbu Teahouses",
     mealsSummary: "Daily Breakfast, Lunch & Dinner on Trail",
@@ -1076,7 +1076,7 @@ const RAW_SPECS: PackageSpec[] = [
       {
         question: "What permits are needed for Gokyo Lakes Trek?",
         answer:
-          "You need the Sagarmatha National Park Permit and Khumbu Pasang Lhamu Rural Municipality Fee, both arranged and included by BROTHERS Holidays Adventure.",
+          "You need the Sagarmatha National Park Permit and Khumbu Pasang Lhamu Rural Municipality Fee, both arranged and included by Nepal Frontier Trek.",
       },
       {
         question: "Is Porter Support Service (Machhermo hospital) open?",
@@ -1092,7 +1092,7 @@ const RAW_SPECS: PackageSpec[] = [
     slug: "everest-three-high-passes-trek",
     name: "Everest Three Passes Trek",
     badge: "#10 Ultimate Khumbu",
-    metaTitle: "Everest Three Passes Trek 19 Days | BROTHERS Holidays Adventure",
+    metaTitle: "Everest Three Passes Trek 19 Days | Nepal Frontier Trek",
     metaDescription:
       "Conquer the 19-day Everest Three Passes Trek over Kongma La, Cho La & Renjo La plus Everest Base Camp, Kala Patthar & Gokyo Ri with senior Sherpa guides.",
     focusKeyword: "Everest Three Passes Trek",
@@ -1102,7 +1102,7 @@ const RAW_SPECS: PackageSpec[] = [
       "Kongma La Cho La Renjo La",
       "Everest Base Camp Gokyo circuit",
       "19 day Everest trek",
-      "BROTHERS Holidays Adventure",
+      "Nepal Frontier Trek",
     ],
     accommodationSummary: "Kathmandu Hotel & High-Khumbu Circuit Lodges",
     mealsSummary: "Daily Breakfast, Lunch & Dinner Included",
@@ -1190,7 +1190,7 @@ const RAW_SPECS: PackageSpec[] = [
     slug: "everest-base-camp-via-gokyo-trek",
     name: "Everest Base Camp via Gokyo Trek",
     badge: "#11 Gokyo + Cho La + EBC",
-    metaTitle: "Everest Base Camp via Gokyo Trek 17 Days | BROTHERS Holidays",
+    metaTitle: "Everest Base Camp via Gokyo Trek 17 Days | Nepal Frontier Trek",
     metaDescription:
       "17-day Everest Base Camp via Gokyo Lakes & Cho La Pass (5,420 m) circuit. Combines Gokyo Ri, EBC & Kala Patthar with zero backtracking. Permits & Lukla flights incl.",
     focusKeyword: "Everest Base Camp via Gokyo",
@@ -1199,7 +1199,7 @@ const RAW_SPECS: PackageSpec[] = [
       "EBC via Gokyo and Cho La Pass",
       "Gokyo Cho La EBC Trek 17 Days",
       "Cho La Pass Trek",
-      "BROTHERS Holidays Adventure",
+      "Nepal Frontier Trek",
     ],
     accommodationSummary: "Kathmandu Hotel & Khumbu Teahouses",
     mealsSummary: "Daily Breakfast, Lunch & Dinner Included",
@@ -1287,7 +1287,7 @@ const RAW_SPECS: PackageSpec[] = [
     slug: "tilicho-lake-trek",
     name: "Tilicho Lake Trek",
     badge: "#12 World's Highest Lake Trail",
-    metaTitle: "Tilicho Lake Trek 14 Days | Manang | BROTHERS Holidays Adventure",
+    metaTitle: "Tilicho Lake Trek 14 Days | Manang | Nepal Frontier Trek",
     metaDescription:
       "14-day Tilicho Lake Trek in Annapurna's Manang Valley up to 4,919m glacial Tilicho Lake. Includes ACAP & TIMS permits, overland 4WD, and Sherpa guide.",
     focusKeyword: "Tilicho Lake Trek",
@@ -1297,7 +1297,7 @@ const RAW_SPECS: PackageSpec[] = [
       "Tilicho Base Camp trek",
       "Manang valley trek",
       "Highest lake trek Nepal",
-      "BROTHERS Holidays Adventure",
+      "Nepal Frontier Trek",
     ],
     accommodationSummary: "Kathmandu Hotel, Manang & Tilicho Base Camp Lodges",
     mealsSummary: "Daily Breakfast, Lunch & Dinner Included",
@@ -1371,7 +1371,7 @@ const RAW_SPECS: PackageSpec[] = [
       {
         question: "Do I need a sleeping bag for Tilicho Base Camp?",
         answer:
-          "Yes! Nights at Tilicho Base Camp (4,150 m) drop well below freezing, and BROTHERS Holidays Adventure provides a warm -15°C down sleeping bag on loan.",
+          "Yes! Nights at Tilicho Base Camp (4,150 m) drop well below freezing, and Nepal Frontier Trek provides a warm -15°C down sleeping bag on loan.",
       },
     ],
   },
@@ -1382,7 +1382,7 @@ const RAW_SPECS: PackageSpec[] = [
     slug: "tsum-valley-trek",
     name: "Tsum Valley Trek",
     badge: "#13 Hidden Buddhist Sanctuary",
-    metaTitle: "Tsum Valley Trek 16 Days | Mu Gompa | BROTHERS Holidays Adventure",
+    metaTitle: "Tsum Valley Trek 16 Days | Mu Gompa | Nepal Frontier Trek",
     metaDescription:
       "16-day Tsum Valley Trek to Mu Gompa (3,700 m) and Rachen Nunnery. Discover Nepal's sacred non-violence Buddhist valley with Restricted Area Permits included.",
     focusKeyword: "Tsum Valley Trek",
@@ -1392,7 +1392,7 @@ const RAW_SPECS: PackageSpec[] = [
       "Tsum Valley Restricted Permit",
       "Buddhist pilgrimage trek Nepal",
       "Gorkha trekking",
-      "BROTHERS Holidays Adventure",
+      "Nepal Frontier Trek",
     ],
     accommodationSummary: "Kathmandu Hotel & Tsum Homestays / Teahouses",
     mealsSummary: "Daily Breakfast, Lunch & Dinner Included",
@@ -1445,7 +1445,7 @@ const RAW_SPECS: PackageSpec[] = [
       {
         question: "Do I need a Restricted Permit for Tsum Valley?",
         answer:
-          "Yes, Tsum Valley requires a special Restricted Area Permit (RAP) plus MCAP and a licensed Nepali guide for at least two trekkers—all arranged by BROTHERS Holidays Adventure.",
+          "Yes, Tsum Valley requires a special Restricted Area Permit (RAP) plus MCAP and a licensed Nepali guide for at least two trekkers—all arranged by Nepal Frontier Trek.",
       },
       {
         question: "Why is meat not served in Upper Tsum Valley?",
@@ -1476,7 +1476,7 @@ const RAW_SPECS: PackageSpec[] = [
     slug: "kanchenjunga-base-camp-trek",
     name: "Kanchenjunga Base Camp Trek",
     badge: "#14 Far-East Wilderness",
-    metaTitle: "Kanchenjunga Base Camp Trek 22 Days | BROTHERS Holidays",
+    metaTitle: "Kanchenjunga Base Camp Trek 22 Days | Nepal Frontier Trek",
     metaDescription:
       "22-day Kanchenjunga Base Camp Trek reaching North Pangpema (5,143 m) & South Oktang viewpoints of Earth's 3rd highest peak. Full RAP/KCAP permits & Sherpa crew.",
     focusKeyword: "Kanchenjunga Base Camp Trek",
@@ -1486,7 +1486,7 @@ const RAW_SPECS: PackageSpec[] = [
       "Oktang South Base Camp",
       "Kanchenjunga 22 days",
       "Restricted trek Nepal",
-      "BROTHERS Holidays Adventure",
+      "Nepal Frontier Trek",
     ],
     accommodationSummary: "Kathmandu/Ilam Hotels & Remote Alpine Teahouses",
     mealsSummary: "Daily Breakfast, Lunch & Dinner on Trail",
@@ -1574,7 +1574,7 @@ const RAW_SPECS: PackageSpec[] = [
     slug: "everest-view-trek",
     name: "Everest View Trek",
     badge: "#15 7-Day Short Everest",
-    metaTitle: "Everest View Trek 7 Days | Short EBC | BROTHERS Holidays Adventure",
+    metaTitle: "Everest View Trek 7 Days | Short EBC | Nepal Frontier Trek",
     metaDescription:
       "7-day Everest View Trek from Kathmandu via Lukla & Namche Bazaar to 3,880m Everest View Hotel. Iconic Everest & Ama Dablam vistas without extreme altitude.",
     focusKeyword: "Everest View Trek",
@@ -1584,7 +1584,7 @@ const RAW_SPECS: PackageSpec[] = [
       "Short Everest Trek",
       "Namche Bazaar trek",
       "Everest View Hotel trek",
-      "BROTHERS Holidays Adventure",
+      "Nepal Frontier Trek",
     ],
     accommodationSummary: "Kathmandu Hotel & Comfort Khumbu Lodges",
     mealsSummary: "Daily Breakfast, Lunch & Dinner Included",

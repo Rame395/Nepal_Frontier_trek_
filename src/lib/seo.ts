@@ -31,7 +31,7 @@ export interface PageSeoFallback {
 
 function formatNextTitle(title: string, siteName: string): Metadata["title"] {
   if (
-    /brothers\s+holidays/i.test(title) ||
+    /nepal\s+frontier/i.test(title) ||
     title.toLowerCase().includes(siteName.toLowerCase())
   ) {
     return { absolute: title };
@@ -63,7 +63,7 @@ export async function buildPageMetadata(
       : fallback?.keywords || [
           "Himalayan trekking",
           "Nepal expeditions",
-          "BROTHERS Holidays Adventure",
+          "Nepal Frontier Trek",
         ];
   const ogImage = absoluteUrl(
     seo?.ogImage || fallback?.ogImage || settings.defaultOgImage
@@ -252,7 +252,7 @@ export function buildOrganizationJsonLd(settings: SiteSettingDTO) {
     name: settings.siteName,
     description: settings.defaultMetaDescription,
     url: getSiteUrl(),
-    logo: absoluteUrl("/images/brothers_holidays_adventure_logo_8k.png"),
+    logo: absoluteUrl("/images/nepal-frontier-trek-logo.png"),
     image: absoluteUrl(settings.defaultOgImage),
     telephone: settings.contactPhone,
     email: settings.contactEmail,
@@ -480,7 +480,7 @@ export function buildArticleJsonLd(
       name: settings.siteName,
       logo: {
         "@type": "ImageObject",
-        url: absoluteUrl("/images/brothers_holidays_adventure_logo_8k.png"),
+        url: absoluteUrl("/images/nepal-frontier-trek-logo.png"),
       },
     },
   };

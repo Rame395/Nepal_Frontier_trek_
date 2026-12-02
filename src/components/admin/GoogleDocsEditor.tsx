@@ -296,7 +296,7 @@ export default function GoogleDocsEditor({
         <div className="flex flex-wrap items-center gap-3 text-xs">
           <span className="inline-flex items-center gap-2 font-heading font-bold uppercase tracking-[0.14em] text-[#3f6e15]">
             <span className="h-2 w-2 rounded-full bg-[#3f6e15]" />
-            <span>BROTHERS DOCS</span>
+            <span>FRONTIER DOCS</span>
           </span>
 
           <span className="hidden sm:inline-block h-4 w-px bg-slate-200" />
@@ -731,7 +731,7 @@ export default function GoogleDocsEditor({
           <span className="hidden md:inline">| 6</span>
           <span className="hidden md:inline">| 7</span>
         </div>
-        <span>Brothers Editorial Canvas</span>
+        <span>Nepal Frontier Editorial Canvas</span>
       </div>
 
       {/* Document Sheet Area */}

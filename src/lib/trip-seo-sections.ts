@@ -119,12 +119,12 @@ function buildFallbackGuideContent(
     case "transportation":
       return {
         title: "Transportation & Trailhead Logistics",
-        content: `${transportLabel}.\n\n- BROTHERS Holidays Adventure coordinates every airport pickup, domestic flight check-in, and private overland transfer directly from our Thamel operations desk.\n- Keeping 1–2 buffer days in Kathmandu is advised whenever mountain airstrip flights are involved.`,
+        content: `${transportLabel}.\n\n- Nepal Frontier Trek coordinates every airport pickup, domestic flight check-in, and private overland transfer directly from our Thamel operations desk.\n- Keeping 1–2 buffer days in Kathmandu is advised whenever mountain airstrip flights are involved.`,
       };
     case "permits":
       return {
         title: "Trekking Permits & Entry Fees",
-        content: `All required conservation area, national park, rural municipality, and restricted-area permits for **${trip.area}** are pre-arranged by BROTHERS Holidays Adventure.\n\n- Bring a valid passport (minimum 6 months validity), a valid Nepal tourist visa, and 2 passport-sized photographs.\n- All standard government permit fees and official documentation are transparently included in your package price.`,
+        content: `All required conservation area, national park, rural municipality, and restricted-area permits for **${trip.area}** are pre-arranged by Nepal Frontier Trek.\n\n- Bring a valid passport (minimum 6 months validity), a valid Nepal tourist visa, and 2 passport-sized photographs.\n- All standard government permit fees and official documentation are transparently included in your package price.`,
       };
     case "altitude-sickness":
       return {
@@ -134,7 +134,7 @@ function buildFallbackGuideContent(
     case "safety":
       return {
         title: "Safety, Guides & Emergency Support",
-        content: `Every ${trip.name} departure is led by government-licensed, English-speaking BROTHERS Holidays Adventure mountain guides trained in wilderness first aid.\n\n- Twice-daily **pulse oximeter** oxygen saturation checks and comprehensive medical kits on every trek.\n- 24/7 Thamel operations coordination and rapid **helicopter evacuation dispatch** in coordination with your mandatory high-altitude travel insurance.`,
+        content: `Every ${trip.name} departure is led by government-licensed, English-speaking Nepal Frontier Trek mountain guides trained in wilderness first aid.\n\n- Twice-daily **pulse oximeter** oxygen saturation checks and comprehensive medical kits on every trek.\n- 24/7 Thamel operations coordination and rapid **helicopter evacuation dispatch** in coordination with your mandatory high-altitude travel insurance.`,
       };
   }
 }
@@ -213,7 +213,7 @@ export function extractWhyChooseSection(trip: TripDTO): {
 
   const fallbackSection: TripCustomSectionDTO = {
     id: "auto-why-choose",
-    title: `Why Choose ${trip.name} with BROTHERS Holidays Adventure?`,
+    title: `Why Choose ${trip.name} with Nepal Frontier Trek?`,
     style: "callout",
     placement: "overview",
     content: `Designed by Kathmandu mountain specialists, our ${trip.days}-day ${trip.name} blends scenic trail pacing ${altNote} with direct local Sherpa leadership.\n\n- **Certified Local Mountain Team:** Led by government-licensed Sherpa and alpine guides with fair porter welfare standards.\n- **Acclimatization-First Pacing:** Unhurried daily stages, pulse-oximetry monitoring, and flexible rest stops built for safety.\n- **All-Inclusive Permit & Logistics Transparency:** Permits, TIMS, teahouse meals, and airport-to-trail transfers handled end-to-end with small groups capped at ${trip.groupMax} guests.\n- **24/7 Thamel Operations Support:** Real-time weather routing and emergency rescue coordination from booking to safe return.`,

@@ -132,7 +132,7 @@ export const DEFAULT_INCLUDE_GROUPS_TEMPLATE: TripServiceGroupDTO[] = [
     items: [
       "Complimentary water-resistant trekking duffel bag",
       "Warm down jacket and sleeping bag provided on loan for the trek",
-      "Route map and BROTHERS Holidays Adventure souvenir",
+      "Route map and Nepal Frontier Trek souvenir",
     ],
   },
   {
@@ -203,7 +203,7 @@ export const WHY_CHOOSE_PRESET: {
   style: "callout",
   placement: "overview",
   content:
-    "Led directly from our Kathmandu operations desk, BROTHERS Holidays Adventure delivers high-altitude treks built around safety, authentic hospitality, and transparent local pricing.\n\n- **Licensed Sherpa & Alpine Leaders:** Government-certified English-speaking guides with deep regional route mastery.\n- **Acclimatization-First Scheduling:** Built-in rest days, steady daily pacing, and twice-daily pulse-oximeter checks.\n- **Transparent All-Inclusive Permits & Logistics:** Every national park fee, conservation permit, flight/transfer, and teahouse meal handled with zero hidden costs.\n- **Small Groups & Custom Flexibility:** Guaranteed small-group departures capped for personal attention, plus private dates tailored to your calendar.",
+    "Led directly from our Kathmandu operations desk, Nepal Frontier Trek delivers high-altitude treks built around safety, authentic hospitality, and transparent local pricing.\n\n- **Licensed Sherpa & Alpine Leaders:** Government-certified English-speaking guides with deep regional route mastery.\n- **Acclimatization-First Scheduling:** Built-in rest days, steady daily pacing, and twice-daily pulse-oximeter checks.\n- **Transparent All-Inclusive Permits & Logistics:** Every national park fee, conservation permit, flight/transfer, and teahouse meal handled with zero hidden costs.\n- **Small Groups & Custom Flexibility:** Guaranteed small-group departures capped for personal attention, plus private dates tailored to your calendar.",
 };
 
 export const KNOW_BEFORE_YOU_GO_PRESETS: {
@@ -245,7 +245,7 @@ export const KNOW_BEFORE_YOU_GO_PRESETS: {
     label: "Transportation",
     title: "Transportation & Trailhead Logistics",
     content:
-      "BROTHERS Holidays Adventure coordinates every airport transfer, scenic domestic mountain flight, and private trailhead drive.\n\n## Arrival & Trailhead Transfers\n\n- Private vehicle pick-up and drop-off at Tribhuvan International Airport, Kathmandu\n- Scheduled domestic flights (Kathmandu/Manthali–Lukla or Pokhara–Jomsom) or private 4WD/tourist vehicles depending on the route\n\nWe recommend keeping **1 to 2 flexible buffer days** in Kathmandu for mountain-flight itineraries.",
+      "Nepal Frontier Trek coordinates every airport transfer, scenic domestic mountain flight, and private trailhead drive.\n\n## Arrival & Trailhead Transfers\n\n- Private vehicle pick-up and drop-off at Tribhuvan International Airport, Kathmandu\n- Scheduled domestic flights (Kathmandu/Manthali–Lukla or Pokhara–Jomsom) or private 4WD/tourist vehicles depending on the route\n\nWe recommend keeping **1 to 2 flexible buffer days** in Kathmandu for mountain-flight itineraries.",
   },
   {
     topicKey: "permits",

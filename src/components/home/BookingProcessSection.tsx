@@ -187,7 +187,7 @@ export default function BookingProcessSection() {
     <section
       ref={sectionRef}
       id="booking-process"
-      className="w-full relative py-20 sm:py-28 lg:py-36 bg-[#f8f7f4] text-[#111827] border-t border-[#e7e3dc] overflow-hidden content-auto"
+      className="w-full relative py-12 sm:py-14 lg:py-16 bg-[#f8f7f4] text-[#111827] border-t border-[#e7e3dc] overflow-hidden content-auto"
     >
       {/* Subtle topographic contour pattern */}
       <div

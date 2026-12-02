@@ -951,7 +951,7 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
             </h2>
           </div>
           <p className="font-body-md text-body-md text-on-surface-variant max-w-md">
-            BROTHERS Holidays Adventure operates on total fee transparency. No hidden tea house
+            Nepal Frontier Trek operates on total fee transparency. No hidden tea house
             surcharges, undisclosed permit fees, or surprise porter levies along
             the trail.
           </p>

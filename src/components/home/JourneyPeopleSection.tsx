@@ -21,7 +21,7 @@ export default function JourneyPeopleSection({
   return (
     <section
       aria-label="The People Behind Your Journey"
-      className="relative w-full bg-white py-12 sm:py-16 border-b border-[#e7e3dc] overflow-hidden"
+      className="relative w-full bg-white py-12 sm:py-14 lg:py-16 border-b border-[#e7e3dc] overflow-hidden"
     >
       <div className="max-w-4xl mx-auto px-6 text-center">
         <ScrollReveal direction="up" distance={24}>

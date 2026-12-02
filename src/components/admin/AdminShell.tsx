@@ -160,8 +160,8 @@ export default function AdminShell({
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/brothers_logo_navbar.png"
-            alt="BROTHERS Holidays Adventure"
+            src="/images/nepal-frontier-trek-logo-light.png"
+            alt="Nepal Frontier Trek"
             className="h-8 w-auto max-w-[165px] object-contain"
           />
           <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7dd3fc]">
@@ -244,8 +244,8 @@ export default function AdminShell({
         <div className="flex items-center gap-3 min-w-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/brothers_logo_navbar.png"
-            alt="BROTHERS Holidays Adventure"
+            src="/images/nepal-frontier-trek-logo-light.png"
+            alt="Nepal Frontier Trek"
             className="h-7 w-auto object-contain shrink-0"
           />
           <span className="font-heading font-bold text-base text-white truncate">

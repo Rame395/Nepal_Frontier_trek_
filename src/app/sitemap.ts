@@ -57,7 +57,7 @@ async function getSitemapEntries(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/our-team`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/our-vision`, changeFrequency: "monthly", priority: 0.65 },
     { url: `${base}/legal-documents`, changeFrequency: "monthly", priority: 0.65 },
-    { url: `${base}/why-brothers-holidays`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/why-nepal-frontier-trek`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/responsible-travel`, changeFrequency: "monthly", priority: 0.65 },
     { url: `${base}/terms-and-conditions`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/payment-procedure`, changeFrequency: "monthly", priority: 0.55 },

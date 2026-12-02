@@ -1,116 +1,55 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { useRef } from "react";
+import type { FormEvent } from "react";
+import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  ArrowRight,
   ArrowUp,
   Clock,
   Mail,
   MapPin,
   Phone,
-  ShieldCheck,
 } from "lucide-react";
 import type { SiteSettingDTO } from "@/lib/types";
-import { ScrollReveal } from "@/components/motion/ScrollReveal";
-import FooterAlpineParallax from "@/components/site/FooterAlpineParallax";
 
-function FacebookColorLogo() {
-  return (
-    <span className="h-9 w-9 rounded-full bg-[#1877F2] text-white shadow-md flex items-center justify-center">
-      <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 fill-current" aria-hidden="true">
-        <path d="M13.5 21.5v-8.2h2.75l.41-3.2H13.5V8.05c0-.93.26-1.56 1.59-1.56h1.7V3.63c-.29-.04-1.3-.13-2.48-.13-2.45 0-4.13 1.5-4.13 4.25v2.35H7.4v3.2h2.78v8.2h3.32Z" />
-      </svg>
-    </span>
-  );
-}
+const TREK_LINKS = [
+  { name: "Everest Base Camp", href: "/destinations/everest-base-camp-trek" },
+  { name: "Annapurna Circuit", href: "/destinations/annapurna-circuit-trek" },
+  { name: "Langtang Valley", href: "/destinations/langtang-valley-trek" },
+  { name: "Manaslu Circuit", href: "/destinations/manaslu-circuit-trek" },
+  { name: "Upper Mustang", href: "/destinations/upper-mustang-trek" },
+  { name: "All Destinations", href: "/destinations" },
+];
 
-function InstagramColorLogo() {
-  return (
-    <span
-      className="h-9 w-9 rounded-full text-white shadow-md flex items-center justify-center"
-      style={{
-        background:
-          "radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)",
-      }}
-    >
-      <svg
-        viewBox="0 0 24 24"
-        className="w-4.5 h-4.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <rect x="3" y="3" width="18" height="18" rx="5" />
-        <circle cx="12" cy="12" r="4" />
-        <circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none" />
-      </svg>
-    </span>
-  );
-}
-
-function TikTokColorLogo() {
-  return (
-    <span className="h-9 w-9 rounded-full bg-[#0f0f10] ring-1 ring-white/20 shadow-md flex items-center justify-center">
-      <svg viewBox="0 0 24 24" className="w-4.5 h-4.5" aria-hidden="true">
-        <path
-          fill="#25F4EE"
-          d="M18.7 6.3a4.6 4.6 0 0 1-3.5-4h-3.1v13a2.7 2.7 0 0 1-2.7 2.4 2.7 2.7 0 0 1-2.7-2.7 2.7 2.7 0 0 1 2.7-2.7c.26 0 .5.04.74.1V9.1a5.9 5.9 0 0 0-.74-.05 6 6 0 0 0-6 6 6 6 0 0 0 6 6 6 6 0 0 0 6-6V8a7.8 7.8 0 0 0 4.5 1.4V6.2c-.34 0-.68.03-.9.1Z"
-          transform="translate(-0.7, -0.5)"
-        />
-        <path
-          fill="#FE2C55"
-          d="M18.7 6.3a4.6 4.6 0 0 1-3.5-4h-3.1v13a2.7 2.7 0 0 1-2.7 2.4 2.7 2.7 0 0 1-2.7-2.7 2.7 2.7 0 0 1 2.7-2.7c.26 0 .5.04.74.1V9.1a5.9 5.9 0 0 0-.74-.05 6 6 0 0 0-6 6 6 6 0 0 0 6 6 6 6 0 0 0 6-6V8a7.8 7.8 0 0 0 4.5 1.4V6.2c-.34 0-.68.03-.9.1Z"
-          transform="translate(0.7, 0.5)"
-        />
-        <path
-          fill="#FFFFFF"
-          d="M18.7 6.3a4.6 4.6 0 0 1-3.5-4h-3.1v13a2.7 2.7 0 0 1-2.7 2.4 2.7 2.7 0 0 1-2.7-2.7 2.7 2.7 0 0 1 2.7-2.7c.26 0 .5.04.74.1V9.1a5.9 5.9 0 0 0-.74-.05 6 6 0 0 0-6 6 6 6 0 0 0 6 6 6 6 0 0 0 6-6V8a7.8 7.8 0 0 0 4.5 1.4V6.2c-.34 0-.68.03-.9.1Z"
-        />
-      </svg>
-    </span>
-  );
-}
-
-function WhatsAppColorLogo() {
-  return (
-    <span className="h-9 w-9 rounded-full bg-[#25D366] text-white shadow-md flex items-center justify-center">
-      <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 fill-current" aria-hidden="true">
-        <path d="M12.04 2.2a9.8 9.8 0 0 0-8.43 14.81L2.1 21.8l4.94-1.3a9.8 9.8 0 1 0 5-18.3Zm0 17.9a8.08 8.08 0 0 1-4.12-1.13l-.3-.17-2.93.77.78-2.86-.19-.3a8.08 8.08 0 1 1 6.76 3.69Zm4.43-6.05c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.53.06a6.62 6.62 0 0 1-1.95-1.2 7.36 7.36 0 0 1-1.35-1.68c-.14-.24-.01-.37.11-.5.11-.11.24-.28.36-.42.12-.14.16-.24.24-.41.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.8-.2-.47-.4-.4-.55-.41h-.47c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28Z" />
-      </svg>
-    </span>
-  );
-}
-
-function YouTubeColorLogo() {
-  return (
-    <span className="h-9 w-9 rounded-full bg-[#FF0000] text-white shadow-md flex items-center justify-center">
-      <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 fill-current" aria-hidden="true">
-        <path d="M21.8 7.2a2.6 2.6 0 0 0-1.83-1.84C18.36 4.92 12 4.92 12 4.92s-6.36 0-7.97.44A2.6 2.6 0 0 0 2.2 7.2C1.76 8.83 1.76 12 1.76 12s0 3.17.44 4.8a2.6 2.6 0 0 0 1.83 1.84c1.61.44 7.97.44 7.97.44s6.36 0 7.97-.44a2.6 2.6 0 0 0 1.83-1.84c.44-1.63.44-4.8.44-4.8s0-3.17-.44-4.8ZM9.9 15V9l5.3 3-5.3 3Z" />
-      </svg>
-    </span>
-  );
-}
-
-function TripAdvisorColorLogo() {
-  return (
-    <span className="h-9 w-9 rounded-full bg-[#34E0A1] text-[#000000] shadow-md flex items-center justify-center">
-      <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 fill-current" aria-hidden="true">
-        <path d="M12 6.8c-2.5 0-4.9.6-6.9 1.6L3.4 6.8h2.7A11.8 11.8 0 0 1 12 5.4c2.2 0 4.3.5 5.9 1.4h2.7l-1.7 1.6c-2-1-4.4-1.6-6.9-1.6Zm-4.7 2.9a4.4 4.4 0 1 0 0 8.8 4.4 4.4 0 0 0 0-8.8Zm0 6.8a2.4 2.4 0 1 1 0-4.8 2.4 2.4 0 0 1 0 4.8Zm0-3.5a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Zm9.4-3.3a4.4 4.4 0 1 0 0 8.8 4.4 4.4 0 0 0 0-8.8Zm0 6.8a2.4 2.4 0 1 1 0-4.8 2.4 2.4 0 0 1 0 4.8Zm0-3.5a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2ZM12 15.2l-1.8 2.5h3.6L12 15.2Z" />
-      </svg>
-    </span>
-  );
-}
+const COMPANY_GUIDE_LINKS = [
+  { name: "About Us", href: "/about" },
+  { name: "Safety Charter", href: "/why-nepal-frontier-trek" },
+  { name: "Travel Guides", href: "/guides" },
+  { name: "Field Journal", href: "/journal" },
+  { name: "Booking Policy", href: "/booking-policy" },
+  { name: "Payment Methods", href: "/payment-procedure" },
+  { name: "Legal Documents", href: "/legal-documents" },
+  { name: "Terms", href: "/terms-and-conditions" },
+  { name: "Privacy", href: "/privacy-policy" },
+  { name: "Contact", href: "/contact" },
+];
 
 export default function Footer({ settings }: { settings?: SiteSettingDTO }) {
   const pathname = usePathname();
-  const footerRef = useRef<HTMLElement>(null);
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [newsletterState, setNewsletterState] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle");
+  const [newsletterMsg, setNewsletterMsg] = useState<string>("");
 
-  const contactEmail = settings?.contactEmail || "info@brothersholidays.com";
+  const rawEmail = settings?.contactEmail?.trim();
+  const contactEmail =
+    rawEmail && !rawEmail.toLowerCase().includes("brothersholidays")
+      ? rawEmail
+      : "info@nepalfrontiertrek.com";
   const contactPhone = settings?.contactPhone || "+977-1-4700000";
   const whatsappNumber = settings?.whatsappNumber || "+9779800000000";
   const whatsappDigits = whatsappNumber.replace(/[^\d]/g, "");
@@ -123,34 +62,51 @@ export default function Footer({ settings }: { settings?: SiteSettingDTO }) {
     "Kathmandu-based trekking and mountaineering outfitter leading small groups across Nepal, Tibet, and Bhutan with local Sherpa leadership.";
   const registrationNo =
     settings?.registrationNo || "Govt. Regd. 58177/068/069 · TAAN · NMA · NTB";
+
   const facebookUrl = settings?.facebookUrl?.trim() || "https://facebook.com";
   const instagramUrl = settings?.instagramUrl?.trim() || "https://instagram.com";
-  const tiktokUrl = settings?.tiktokUrl?.trim() || "https://tiktok.com";
   const youtubeUrl = settings?.youtubeUrl?.trim() || "https://youtube.com";
-  const tripadvisorUrl = settings?.tripadvisorUrl?.trim() || "";
 
-  const socialLinks: Array<{
-    label: string;
-    href: string;
-    logo: ReactNode;
-  }> = [
-    { label: "Facebook", href: facebookUrl, logo: <FacebookColorLogo /> },
-    { label: "Instagram", href: instagramUrl, logo: <InstagramColorLogo /> },
-    { label: "TikTok", href: tiktokUrl, logo: <TikTokColorLogo /> },
-    ...(whatsappUrl
-      ? [{ label: "WhatsApp", href: whatsappUrl, logo: <WhatsAppColorLogo /> }]
-      : []),
-    { label: "YouTube", href: youtubeUrl, logo: <YouTubeColorLogo /> },
-    ...(tripadvisorUrl
-      ? [
-          {
-            label: "TripAdvisor",
-            href: tripadvisorUrl,
-            logo: <TripAdvisorColorLogo />,
-          },
-        ]
-      : []),
-  ];
+  const handleSubscribe = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!newsletterEmail.trim().includes("@")) {
+      setNewsletterState("error");
+      setNewsletterMsg("Please enter a valid email address.");
+      return;
+    }
+    setNewsletterState("loading");
+    setNewsletterMsg("");
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: newsletterEmail.trim(),
+          source: "footer",
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        alreadySubscribed?: boolean;
+        error?: string;
+      };
+      if (!res.ok || !data.ok) {
+        setNewsletterState("error");
+        setNewsletterMsg(data.error || "Unable to subscribe right now.");
+      } else {
+        setNewsletterState("success");
+        setNewsletterMsg(
+          data.alreadySubscribed
+            ? "You are already subscribed to trail updates."
+            : "Subscribed to seasonal trail updates."
+        );
+        setNewsletterEmail("");
+      }
+    } catch {
+      setNewsletterState("error");
+      setNewsletterMsg("Network error. Please try again.");
+    }
+  };
 
   const scrollToTop = () => {
     if (typeof window !== "undefined") {
@@ -163,190 +119,276 @@ export default function Footer({ settings }: { settings?: SiteSettingDTO }) {
   }
 
   return (
-    <footer
-      ref={footerRef}
-      className="relative w-full overflow-hidden bg-[#142136] text-white text-sm"
-    >
-      {/* Animated Himalayan Trekkers Panoramic Divider */}
-      <FooterAlpineParallax containerRef={footerRef} />
+    <footer className="w-full text-white text-sm">
+      {/* Hand-Painted Watercolor Himalayan Horizon */}
+      <div
+        aria-hidden="true"
+        className="relative w-full bg-[#faf8f4] overflow-hidden leading-none select-none pointer-events-none"
+      >
+        <Image
+          src="/images/footer-himalaya-watercolor.jpg"
+          alt=""
+          width={1376}
+          height={600}
+          sizes="100vw"
+          className="w-full h-auto block mix-blend-multiply"
+        />
+        <div className="absolute inset-x-0 bottom-0 h-12 sm:h-24 lg:h-32 bg-gradient-to-b from-transparent via-[#091e15]/75 to-[#091e15]" />
+      </div>
 
-      {/* 1. Balanced 4-Column Footer Grid */}
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-7 sm:pt-8 pb-8 sm:pb-9">
-        <ScrollReveal distance={22}>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-7">
-            {/* Col 1: Brand & Colorful Official Social Media Icons */}
-            <div className="sm:col-span-2 lg:col-span-4 space-y-3.5 lg:pr-6">
+      {/* Calm Dark-Pine Footer Body */}
+      <div className="relative z-10 -mt-px bg-[#091e15] text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 sm:pb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-x-10 gap-y-10">
+            {/* Col 1 (4 cols): Brand & Kathmandu Contact */}
+            <div className="lg:col-span-4 space-y-5">
               <Link
                 href="/"
                 className="inline-block"
-                aria-label="BROTHERS Holidays Adventure Home"
+                aria-label="Nepal Frontier Trek Home"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/brothers_logo_navbar.png"
-                  alt="BROTHERS Holidays Adventure"
-                  className="h-11 w-auto object-contain"
+                  src="/images/nepal-frontier-trek-logo-light.png"
+                  alt="Nepal Frontier Trek"
+                  className="h-9 w-auto object-contain"
                 />
               </Link>
-              <p className="text-slate-300 text-[13px] leading-relaxed max-w-sm">
+
+              <p className="text-white/75 text-[13px] leading-relaxed max-w-sm">
                 {footerDescription}
               </p>
-              <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
-                {socialLinks.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.label}
-                    title={s.label}
-                    className="inline-flex rounded-full transition-transform duration-200 hover:-translate-y-1 hover:scale-110 active:scale-95"
-                  >
-                    {s.logo}
-                  </a>
-                ))}
-              </div>
-            </div>
 
-            {/* Col 2: Kathmandu Office */}
-            <div className="lg:col-span-3 lg:border-l lg:border-white/10 lg:pl-7 space-y-2.5">
-              <div className="flex items-center gap-2 text-white">
-                <MapPin className="w-4 h-4 text-[#a3cf75]" aria-hidden="true" />
-                <h4 className="text-xs font-bold uppercase tracking-[0.16em]">
-                  Kathmandu Office
-                </h4>
-              </div>
-              <div className="space-y-2 text-slate-300 text-[13px]">
-                <p className="leading-snug font-medium text-white">
-                  {officeAddress}
+              <div className="space-y-2.5 text-[13px] text-white/80">
+                <p className="flex items-center gap-2.5">
+                  <MapPin
+                    className="w-4 h-4 text-[#f7841e] shrink-0"
+                    strokeWidth={1.7}
+                  />
+                  <span>{officeAddress}</span>
                 </p>
+
                 <p className="tabular-nums">
                   <a
                     href={`tel:${contactPhone.replace(/[^+\d]/g, "")}`}
-                    className="inline-flex items-center gap-2 hover:text-[#a3cf75] transition-colors"
+                    className="inline-flex items-center gap-2.5 hover:text-[#f7841e] transition-colors"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#34E0A1]" aria-hidden="true" />
+                    <Phone
+                      className="w-4 h-4 text-white/70 shrink-0"
+                      strokeWidth={1.7}
+                    />
                     <span>{contactPhone}</span>
                   </a>
                 </p>
+
                 <p>
                   <a
                     href={`mailto:${contactEmail}`}
-                    className="inline-flex items-center gap-2 hover:text-[#a3cf75] transition-colors"
+                    className="inline-flex items-center gap-2.5 hover:text-[#f7841e] transition-colors"
                   >
-                    <Mail className="w-3.5 h-3.5 text-[#34E0A1]" aria-hidden="true" />
+                    <Mail
+                      className="w-4 h-4 text-white/70 shrink-0"
+                      strokeWidth={1.7}
+                    />
                     <span>{contactEmail}</span>
                   </a>
                 </p>
-                <p className="inline-flex items-center gap-2 text-xs text-slate-400">
-                  <Clock className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+
+                <p className="flex items-center gap-2.5 text-xs text-white/60">
+                  <Clock className="w-3.5 h-3.5 shrink-0" strokeWidth={1.6} />
                   <span>{officeHours}</span>
                 </p>
               </div>
+
+              <div className="flex items-center gap-3 pt-1">
+                <a
+                  href={facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="w-9 h-9 rounded-[10px] bg-[#1877F2] text-white flex items-center justify-center hover:-translate-y-0.5 hover:brightness-110 transition-transform"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-5 h-5 fill-current"
+                    aria-hidden="true"
+                  >
+                    <path d="M13.6 21v-8.1h2.72l.41-3.16H13.6V7.72c0-.91.25-1.54 1.57-1.54h1.68V3.36A22.5 22.5 0 0 0 14.4 3c-2.42 0-4.08 1.48-4.08 4.2v2.34H7.58v3.16h2.74V21h3.28Z" />
+                  </svg>
+                </a>
+
+                <a
+                  href={instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  style={{
+                    background:
+                      "radial-gradient(circle at 30% 107%, #f9ce34 0%, #f9ce34 5%, #ee2a7b 45%, #6228d7 90%)",
+                  }}
+                  className="w-9 h-9 rounded-[10px] text-white flex items-center justify-center hover:-translate-y-0.5 hover:brightness-110 transition-transform"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle
+                      cx="17.3"
+                      cy="6.7"
+                      r="1.1"
+                      fill="currentColor"
+                      stroke="none"
+                    />
+                  </svg>
+                </a>
+
+                {whatsappUrl && (
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp"
+                    className="w-9 h-9 rounded-[10px] bg-[#25D366] text-white flex items-center justify-center hover:-translate-y-0.5 hover:brightness-110 transition-transform"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="w-5 h-5 fill-current"
+                      aria-hidden="true"
+                    >
+                      <path d="M12.04 2a9.9 9.9 0 0 0-8.57 14.87L2 22l5.3-1.39A9.93 9.93 0 1 0 12.04 2Zm0 18.08a8.18 8.18 0 0 1-4.17-1.14l-.3-.18-3.14.82.84-3.06-.2-.31a8.18 8.18 0 1 1 6.97 3.87Zm4.49-6.13c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.17.25-.63.8-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05s.88 2.38 1.01 2.54c.12.17 1.74 2.66 4.22 3.73.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.29Z" />
+                    </svg>
+                  </a>
+                )}
+
+                <a
+                  href={youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="YouTube"
+                  className="w-9 h-9 rounded-[10px] bg-[#FF0000] text-white flex items-center justify-center hover:-translate-y-0.5 hover:brightness-110 transition-transform"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-5 h-5 fill-current"
+                    aria-hidden="true"
+                  >
+                    <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 0 0 2.42 7.19C1.96 8.91 1.96 12 1.96 12s0 3.09.46 4.81a2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95c.46-1.72.46-4.81.46-4.81s0-3.09-.46-4.81ZM10 15.1V8.9L15.45 12 10 15.1Z" />
+                  </svg>
+                </a>
+              </div>
             </div>
 
-            {/* Col 3: Popular Treks */}
-            <div className="lg:col-span-2 lg:border-l lg:border-white/10 lg:pl-7 space-y-2.5">
-              <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-white">
-                Popular Treks
+            {/* Col 2 (2 cols): TREKS */}
+            <div className="lg:col-span-2 space-y-3.5">
+              <h4 className="text-[11px] font-semibold tracking-[0.14em] uppercase text-white/50">
+                Treks
               </h4>
-              <ul className="space-y-2 text-slate-300 text-[13px]">
-                {[
-                  {
-                    name: "Everest Base Camp",
-                    href: "/destinations/everest-base-camp-trek",
-                  },
-                  {
-                    name: "Annapurna Circuit",
-                    href: "/destinations/annapurna-circuit-trek",
-                  },
-                  {
-                    name: "Langtang Valley",
-                    href: "/destinations/langtang-valley-trek",
-                  },
-                  {
-                    name: "Manaslu Circuit",
-                    href: "/destinations/manaslu-circuit-trek",
-                  },
-                  {
-                    name: "EBC Heli Return",
-                    href: "/destinations/everest-base-camp-trek-helicopter-return",
-                  },
-                ].map((trek) => (
+              <ul className="space-y-2 text-[13px] text-white/80">
+                {TREK_LINKS.map((trek) => (
                   <li key={trek.href}>
                     <Link
                       href={trek.href}
-                      className="group inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                      className="hover:text-[#f7841e] transition-colors"
                     >
-                      <span className="h-1 w-1 rounded-full bg-[#a3cf75] opacity-0 group-hover:opacity-100 transition-opacity" />
-                      <span className="transition-transform duration-200 group-hover:translate-x-0.5">
-                        {trek.name}
-                      </span>
+                      {trek.name}
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Col 4: Explore (Clean 2-Column Sub-Grid) */}
-            <div className="lg:col-span-3 lg:border-l lg:border-white/10 lg:pl-7 space-y-2.5">
-              <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-white">
-                Explore
+            {/* Col 3 (3 cols): COMPANY & GUIDES */}
+            <div className="lg:col-span-3 space-y-3.5">
+              <h4 className="text-[11px] font-semibold tracking-[0.14em] uppercase text-white/50">
+                Company &amp; guides
               </h4>
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-slate-300 text-[13px]">
-                {[
-                  { name: "About Us", href: "/about" },
-                  { name: "All Destinations", href: "/destinations" },
-                  { name: "Travel Guides", href: "/guides" },
-                  { name: "Field Journal", href: "/journal" },
-                  { name: "Booking Policy", href: "/booking-policy" },
-                  { name: "Legal Documents", href: "/legal-documents" },
-                  { name: "Contact Us", href: "/contact" },
-                ].map((link) => (
+              <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-[13px] text-white/80">
+                {COMPANY_GUIDE_LINKS.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="group inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                      className="hover:text-[#f7841e] transition-colors"
                     >
-                      <span className="h-1 w-1 rounded-full bg-[#34E0A1] opacity-0 group-hover:opacity-100 transition-opacity" />
-                      <span className="transition-transform duration-200 group-hover:translate-x-0.5">
-                        {link.name}
-                      </span>
+                      {link.name}
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
-          </div>
-        </ScrollReveal>
-      </div>
 
-      {/* 2. Crisp Bottom Licensing & Back-to-Top Strip */}
-      <div className="relative z-10 border-t border-white/10 bg-[#0f1a2c]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-3.5 pb-16 sm:py-3.5 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left text-xs text-slate-300">
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#34E0A1]/15 border border-[#34E0A1]/30 px-3 py-1 text-[11px] font-semibold text-[#34E0A1]">
-              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-              Licensed Nepal Operator
-            </span>
-            <span className="hidden sm:inline text-white/25">·</span>
-            <span>TAAN · NMA · NTB Registered · Direct Booking</span>
+            {/* Col 4 (3 cols): SEASON DISPATCHES */}
+            <div className="lg:col-span-3 space-y-3.5">
+              <h4 className="text-[11px] font-semibold tracking-[0.14em] uppercase text-white/50">
+                Season dispatches
+              </h4>
+              <p className="text-[13px] text-white/70 leading-relaxed">
+                Spring &amp; Autumn trail conditions and open Kathmandu group
+                dates.
+              </p>
+
+              <form onSubmit={handleSubscribe} className="space-y-2.5">
+                <input
+                  type="email"
+                  required
+                  value={newsletterEmail}
+                  onChange={(e) => setNewsletterEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  aria-label="Email address for newsletter"
+                  className="w-full rounded-[8px] border border-white/15 bg-white/5 px-3.5 py-2 text-sm text-white placeholder:text-white/45 focus:outline-none focus:border-[#f7841e]"
+                />
+                <button
+                  type="submit"
+                  disabled={newsletterState === "loading"}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-[8px] bg-[#f7841e] hover:bg-[#de7110] disabled:opacity-60 px-4 py-2 text-sm font-semibold text-white transition-colors cursor-pointer"
+                >
+                  <span>
+                    {newsletterState === "loading" ? "Saving..." : "Subscribe"}
+                  </span>
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.85} />
+                </button>
+              </form>
+
+              {newsletterMsg && (
+                <p
+                  className={`text-xs ${
+                    newsletterState === "error"
+                      ? "text-[#ffb4ab]"
+                      : "text-[#f7841e]"
+                  }`}
+                >
+                  {newsletterMsg}
+                </p>
+              )}
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <p>
-              © 2026 {settings?.siteName || "BROTHERS Holidays Adventure"} ·{" "}
+          {/* Minimal Bottom Bar */}
+          <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+            <p className="text-center sm:text-left">
+              © 2026 {settings?.siteName || "Nepal Frontier Trek"} ·{" "}
               {registrationNo}
             </p>
-            <button
-              type="button"
-              onClick={scrollToTop}
-              aria-label="Back to top"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 hover:bg-[#3f6e15] hover:border-[#3f6e15] text-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition-all cursor-pointer"
-            >
-              <span>Top</span>
-              <ArrowUp className="w-3 h-3" aria-hidden="true" />
-            </button>
+
+            <div className="flex items-center gap-4">
+              <span>Visa · Mastercard · Bank Wire</span>
+              <button
+                type="button"
+                onClick={scrollToTop}
+                aria-label="Back to top"
+                className="inline-flex items-center gap-1 text-white/75 hover:text-[#f7841e] transition-colors cursor-pointer"
+              >
+                <span>Top</span>
+                <ArrowUp className="w-3.5 h-3.5" strokeWidth={1.75} />
+              </button>
+            </div>
           </div>
         </div>
       </div>
