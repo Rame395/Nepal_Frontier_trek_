@@ -85,10 +85,10 @@ export default function CustomerSignupClient() {
   if (sentMessage) {
     return (
       <div className="space-y-4 text-center py-4">
-        <MailCheck className="h-10 w-10 text-emerald-600 mx-auto" />
-        <h2 className="font-heading text-2xl font-bold text-[#1c1917]">Check Your Inbox</h2>
-        <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">{sentMessage}</p>
-        <p className="text-[11px] text-stone-400">
+        <MailCheck className="h-10 w-10 text-[#f7841e] mx-auto" />
+        <h2 className="font-heading text-2xl font-bold text-[#102019]">Check Your Inbox</h2>
+        <p className="text-xs sm:text-sm text-[#57534e] leading-relaxed">{sentMessage}</p>
+        <p className="text-[11px] text-[#6b665f]">
           (In local development without SMTP, open the terminal console to copy the verification URL.)
         </p>
       </div>
@@ -100,7 +100,7 @@ export default function CustomerSignupClient() {
       {error && (
         <div
           role="alert"
-          className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800"
+          className="rounded-[8px] border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800"
         >
           {error}
         </div>
@@ -110,7 +110,7 @@ export default function CustomerSignupClient() {
         <>
           <a
             href="/api/auth/google"
-            className="w-full h-12 inline-flex items-center justify-center gap-3 rounded-xl border border-stone-200 bg-white px-4 text-xs font-semibold text-stone-800 hover:bg-stone-50 hover:border-stone-300 transition-colors shadow-xs"
+            className="w-full h-12 inline-flex items-center justify-center gap-3 rounded-[8px] border border-[#e3ddd3] bg-white px-4 text-xs font-semibold text-[#102019] hover:bg-[#faf8f4] hover:border-[#d8d0c3] transition-colors"
           >
             <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -132,10 +132,10 @@ export default function CustomerSignupClient() {
             </svg>
             <span>Continue with Google</span>
           </a>
-          <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-wider text-stone-400">
-            <span className="h-px flex-1 bg-stone-200" />
+          <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-wider text-[#6b665f]">
+            <span className="h-px flex-1 bg-[#e3ddd3]" />
             <span>or create password</span>
-            <span className="h-px flex-1 bg-stone-200" />
+            <span className="h-px flex-1 bg-[#e3ddd3]" />
           </div>
         </>
       )}
@@ -144,7 +144,7 @@ export default function CustomerSignupClient() {
         <div className="space-y-1.5">
           <label
             htmlFor="signup-name"
-            className="block text-xs font-semibold uppercase tracking-[0.14em] text-stone-700"
+            className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#57534e]"
           >
             Full Name
           </label>
@@ -156,14 +156,14 @@ export default function CustomerSignupClient() {
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Pemba Sherpa"
-            className="w-full h-11 rounded-xl bg-[#faf9f7] border border-stone-200 px-4 text-sm text-[#1c1917] placeholder:text-stone-400 focus:bg-white focus:border-[#3f6e15] focus:ring-2 focus:ring-[#3f6e15]/20 focus:outline-none transition-all duration-200"
+            className="w-full h-11 rounded-[8px] bg-[#faf8f4] border border-[#e3ddd3] px-4 text-sm text-[#102019] placeholder:text-[#6b665f] focus:bg-white focus:border-[#f7841e] focus:ring-2 focus:ring-[#f7841e]/20 focus:outline-none transition-all duration-200"
           />
         </div>
 
         <div className="space-y-1.5">
           <label
             htmlFor="signup-email"
-            className="block text-xs font-semibold uppercase tracking-[0.14em] text-stone-700"
+            className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#57534e]"
           >
             Email Address
           </label>
@@ -175,7 +175,7 @@ export default function CustomerSignupClient() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full h-11 rounded-xl bg-[#faf9f7] border border-stone-200 px-4 text-sm text-[#1c1917] placeholder:text-stone-400 focus:bg-white focus:border-[#3f6e15] focus:ring-2 focus:ring-[#3f6e15]/20 focus:outline-none transition-all duration-200"
+            className="w-full h-11 rounded-[8px] bg-[#faf8f4] border border-[#e3ddd3] px-4 text-sm text-[#102019] placeholder:text-[#6b665f] focus:bg-white focus:border-[#f7841e] focus:ring-2 focus:ring-[#f7841e]/20 focus:outline-none transition-all duration-200"
           />
         </div>
 
@@ -183,7 +183,7 @@ export default function CustomerSignupClient() {
           <div className="space-y-1.5">
             <label
               htmlFor="signup-phone"
-              className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone-600"
+              className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#57534e]"
             >
               Phone (Optional)
             </label>
@@ -194,13 +194,13 @@ export default function CustomerSignupClient() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+977 98..."
-              className="w-full h-10 rounded-xl bg-[#faf9f7] border border-stone-200 px-3 text-xs text-[#1c1917] placeholder:text-stone-400 focus:bg-white focus:border-[#3f6e15] focus:ring-2 focus:ring-[#3f6e15]/20 focus:outline-none transition-all duration-200"
+              className="w-full h-10 rounded-[8px] bg-[#faf8f4] border border-[#e3ddd3] px-3 text-xs text-[#102019] placeholder:text-[#6b665f] focus:bg-white focus:border-[#f7841e] focus:ring-2 focus:ring-[#f7841e]/20 focus:outline-none transition-all duration-200"
             />
           </div>
           <div className="space-y-1.5">
             <label
               htmlFor="signup-country"
-              className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone-600"
+              className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#57534e]"
             >
               Country (Optional)
             </label>
@@ -211,7 +211,7 @@ export default function CustomerSignupClient() {
               value={country}
               onChange={(e) => setCountry(e.target.value)}
               placeholder="Nepal / Australia / USA"
-              className="w-full h-10 rounded-xl bg-[#faf9f7] border border-stone-200 px-3 text-xs text-[#1c1917] placeholder:text-stone-400 focus:bg-white focus:border-[#3f6e15] focus:ring-2 focus:ring-[#3f6e15]/20 focus:outline-none transition-all duration-200"
+              className="w-full h-10 rounded-[8px] bg-[#faf8f4] border border-[#e3ddd3] px-3 text-xs text-[#102019] placeholder:text-[#6b665f] focus:bg-white focus:border-[#f7841e] focus:ring-2 focus:ring-[#f7841e]/20 focus:outline-none transition-all duration-200"
             />
           </div>
         </div>
@@ -219,7 +219,7 @@ export default function CustomerSignupClient() {
         <div className="space-y-1.5">
           <label
             htmlFor="signup-password"
-            className="block text-xs font-semibold uppercase tracking-[0.14em] text-stone-700"
+            className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#57534e]"
           >
             Password (Min. 12 Characters)
           </label>
@@ -233,13 +233,13 @@ export default function CustomerSignupClient() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Use a memorable 12+ character password"
-              className="w-full h-11 rounded-xl bg-[#faf9f7] border border-stone-200 px-4 pr-11 text-sm text-[#1c1917] placeholder:text-stone-400 focus:bg-white focus:border-[#3f6e15] focus:ring-2 focus:ring-[#3f6e15]/20 focus:outline-none transition-all duration-200"
+              className="w-full h-11 rounded-[8px] bg-[#faf8f4] border border-[#e3ddd3] px-4 pr-11 text-sm text-[#102019] placeholder:text-[#6b665f] focus:bg-white focus:border-[#f7841e] focus:ring-2 focus:ring-[#f7841e]/20 focus:outline-none transition-all duration-200"
             />
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-[#1c1917] cursor-pointer p-1"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6b665f] hover:text-[#102019] cursor-pointer p-1"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" />
@@ -249,7 +249,7 @@ export default function CustomerSignupClient() {
             </button>
           </div>
           <div className="pt-1 space-y-1">
-            <div className="h-1.5 w-full rounded-full bg-stone-200 overflow-hidden">
+            <div className="h-1.5 w-full rounded-full bg-[#e3ddd3] overflow-hidden">
               <div
                 className={`h-full transition-all duration-300 ${
                   strength.score >= 3
@@ -261,14 +261,14 @@ export default function CustomerSignupClient() {
                 style={{ width: `${strength.score * 25}%` }}
               />
             </div>
-            <p className="text-[11px] text-stone-500 font-medium">{strength.label}</p>
+            <p className="text-[11px] text-[#6b665f] font-medium">{strength.label}</p>
           </div>
         </div>
 
         <div className="space-y-1.5">
           <label
             htmlFor="signup-confirm"
-            className="block text-xs font-semibold uppercase tracking-[0.14em] text-stone-700"
+            className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#57534e]"
           >
             Confirm Password
           </label>
@@ -281,7 +281,7 @@ export default function CustomerSignupClient() {
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             placeholder="Repeat your password"
-            className="w-full h-11 rounded-xl bg-[#faf9f7] border border-stone-200 px-4 text-sm text-[#1c1917] placeholder:text-stone-400 focus:bg-white focus:border-[#3f6e15] focus:ring-2 focus:ring-[#3f6e15]/20 focus:outline-none transition-all duration-200"
+            className="w-full h-11 rounded-[8px] bg-[#faf8f4] border border-[#e3ddd3] px-4 text-sm text-[#102019] placeholder:text-[#6b665f] focus:bg-white focus:border-[#f7841e] focus:ring-2 focus:ring-[#f7841e]/20 focus:outline-none transition-all duration-200"
           />
         </div>
 
@@ -294,7 +294,7 @@ export default function CustomerSignupClient() {
         <button
           type="submit"
           disabled={submitting || !strength.meetsMinLength}
-          className="w-full h-12 flex items-center justify-center gap-2 rounded-xl bg-[#3f6e15] hover:bg-[#315710] text-white text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-200 shadow-md shadow-[#3f6e15]/15 hover:shadow-[#3f6e15]/25 disabled:opacity-60 cursor-pointer active:scale-[0.99]"
+          className="w-full h-12 flex items-center justify-center gap-2 rounded-[8px] bg-[#f7841e] hover:bg-[#de7110] text-white text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-200 disabled:opacity-60 cursor-pointer active:scale-[0.99]"
         >
           <UserPlus className="h-4 w-4" />
           <span>{submitting ? "Creating Account..." : "Create Traveler Account"}</span>

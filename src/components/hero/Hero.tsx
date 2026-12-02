@@ -41,8 +41,42 @@ export function Hero({ slides = HERO_SLIDES }: { slides?: HeroSlide[] }) {
   return (
     <section
       aria-label="Explore the Nepal Frontier"
-      className="relative w-full h-screen min-h-[620px] max-h-[960px] overflow-hidden bg-[#d4dbe0]"
+      className="sticky top-0 z-0 w-full h-screen min-h-[620px] max-h-[960px] overflow-hidden bg-[#d4dbe0]"
     >
+      <style>{`
+        @keyframes nft-hero-eyebrow {
+          from { opacity: 0; transform: translateY(12px); letter-spacing: 0.34em; }
+          to { opacity: 1; transform: translateY(0); letter-spacing: 0.26em; }
+        }
+        @keyframes nft-hero-line {
+          from { opacity: 0; transform: translateY(105%); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes nft-hero-float {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-5px); }
+        }
+        .nft-hero-eyebrow {
+          animation: nft-hero-eyebrow 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .nft-hero-line-1 {
+          animation: nft-hero-line 950ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+        }
+        .nft-hero-line-2 {
+          animation: nft-hero-line 950ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+        }
+        .nft-hero-headline-float {
+          animation: nft-hero-float 7s ease-in-out 1.2s infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .nft-hero-eyebrow,
+          .nft-hero-line-1,
+          .nft-hero-line-2,
+          .nft-hero-headline-float {
+            animation: none !important;
+          }
+        }
+      `}</style>
       {/* Layer 1: Auto-Crossfading Clear-Sky Himalayan Photography */}
       <div className="absolute inset-0 z-0">
         {slides.map((slide, idx) => {
@@ -83,7 +117,7 @@ export function Hero({ slides = HERO_SLIDES }: { slides?: HeroSlide[] }) {
       {/* Layer 2: Giant Editorial Sky Headline */}
       <div className="relative z-10 pt-[102px] sm:pt-[116px] lg:pt-[126px] px-4 text-center pointer-events-none select-none">
         <div
-          className={`mb-3 inline-flex items-center gap-3 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.26em] transition-colors duration-[1400ms] ${
+          className={`nft-hero-eyebrow mb-3 inline-flex items-center gap-3 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.26em] transition-colors duration-[1400ms] ${
             isDarkSky ? "text-white/85" : "text-[#0b2419]/80"
           }`}
         >
@@ -102,22 +136,28 @@ export function Hero({ slides = HERO_SLIDES }: { slides?: HeroSlide[] }) {
           />
         </div>
 
-        <h1 className="font-hero font-extrabold uppercase tracking-[0.015em] leading-[0.95]">
-          <span
-            className={`block text-[clamp(2.4rem,7vw,6.6rem)] transition-colors duration-[1400ms] ${
-              isDarkSky
-                ? "text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]"
-                : "text-[#0b2419] drop-shadow-[0_2px_18px_rgba(255,255,255,0.45)]"
-            }`}
-          >
-            EXPLORE THE <span className={orangeGradientClass}>NEPAL</span>
-          </span>
-          <span
-            className={`block text-[clamp(2.7rem,7.8vw,7.4rem)] ${orangeGradientClass}`}
-          >
-            FRONTIER
-          </span>
-        </h1>
+        <div className="nft-hero-headline-float">
+          <h1 className="font-hero font-extrabold uppercase tracking-[0.015em] leading-[0.95]">
+            <span className="block overflow-hidden pb-1">
+              <span
+                className={`nft-hero-line-1 block text-[clamp(2.4rem,7vw,6.6rem)] transition-colors duration-[1400ms] ${
+                  isDarkSky
+                    ? "text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]"
+                    : "text-[#0b2419] drop-shadow-[0_2px_18px_rgba(255,255,255,0.45)]"
+                }`}
+              >
+                EXPLORE THE <span className={orangeGradientClass}>NEPAL</span>
+              </span>
+            </span>
+            <span className="block overflow-hidden pt-0.5 pb-2">
+              <span
+                className={`nft-hero-line-2 block text-[clamp(2.7rem,7.8vw,7.4rem)] ${orangeGradientClass}`}
+              >
+                FRONTIER
+              </span>
+            </span>
+          </h1>
+        </div>
       </div>
 
       {/* Layer 3: Re-Balanced Transparent White Drifting Cloud Layers */}

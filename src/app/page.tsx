@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/hero/Hero";
-import HomeValueStrip from "@/components/home/HomeValueStrip";
 import FeaturedRegionsAndPackages from "@/components/home/FeaturedRegionsAndPackages";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import BestSellingPackagesSection from "@/components/home/BestSellingPackagesSection";
@@ -28,30 +27,31 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-col w-full relative">
-      {/* 1. Hero Section & Value Proposition */}
+      {/* 1. Hero Section */}
       <Hero />
-      <HomeValueStrip />
 
-      {/* 2. Featured Trekking Regions & Packages */}
-      <FeaturedRegionsAndPackages
-        trips={allTrips}
-        regions={taxonomy.regions}
-      />
+      <div className="relative z-20 bg-[#fcfbf9] shadow-[0_-12px_40px_rgba(9,30,21,0.22)]">
+        {/* 2. Featured Trekking Regions & Packages */}
+        <FeaturedRegionsAndPackages
+          trips={allTrips}
+          regions={taxonomy.regions}
+        />
 
-      {/* 4. Why Trek With Us & Safety Trust Signals */}
-      <WhyChooseUs />
+        {/* 4. Why Trek With Us & Safety Trust Signals */}
+        <WhyChooseUs />
 
-      {/* 5. Our Best-Selling Packages */}
-      <BestSellingPackagesSection trips={allTrips} />
+        {/* 5. Our Best-Selling Packages */}
+        <BestSellingPackagesSection trips={allTrips} />
 
-      {/* 6. Trekker Reviews & Visual Gallery */}
-      <ReviewsAndGallerySection
-        reviews={homeReviews}
-        tripOptions={allTrips.map((t) => ({ id: t.id, name: t.name }))}
-      />
+        {/* 6. Trekker Reviews & Visual Gallery */}
+        <ReviewsAndGallerySection
+          reviews={homeReviews}
+          tripOptions={allTrips.map((t) => ({ id: t.id, name: t.name }))}
+        />
 
-      {/* 6. Helpful Trail Resources & Blog Highlights */}
-      <TrailResourcesAndJournal posts={journalPosts} />
+        {/* 6. Helpful Trail Resources & Blog Highlights */}
+        <TrailResourcesAndJournal posts={journalPosts} />
+      </div>
     </div>
   );
 }
