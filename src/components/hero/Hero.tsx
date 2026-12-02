@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { HERO_SLIDES, type HeroSlide } from "@/data/hero-slides";
 
@@ -41,12 +43,12 @@ export function Hero({ slides = HERO_SLIDES }: { slides?: HeroSlide[] }) {
   return (
     <section
       aria-label="Explore the Nepal Frontier"
-      className="sticky top-0 z-0 w-full h-screen min-h-[620px] max-h-[960px] overflow-hidden bg-[#d4dbe0]"
+      className="sticky top-0 z-0 w-full h-[84svh] sm:h-screen min-h-[540px] sm:min-h-[620px] max-h-[760px] sm:max-h-[960px] overflow-hidden bg-[#d4dbe0]"
     >
       <style>{`
         @keyframes nft-hero-eyebrow {
-          from { opacity: 0; transform: translateY(12px); letter-spacing: 0.34em; }
-          to { opacity: 1; transform: translateY(0); letter-spacing: 0.26em; }
+          from { opacity: 0; transform: translateY(12px); }
+          to { opacity: 1; transform: translateY(0); }
         }
         @keyframes nft-hero-line {
           from { opacity: 0; transform: translateY(105%); }
@@ -89,14 +91,35 @@ export function Hero({ slides = HERO_SLIDES }: { slides?: HeroSlide[] }) {
                 isActive ? "opacity-100" : "opacity-0"
               }`}
             >
-              <Image
-                src={slide.image}
-                alt={slide.alt}
-                fill
-                priority={idx === 0}
-                sizes="100vw"
-                className={`object-cover ${slide.objectPosition ?? "object-center"}`}
-              />
+              {slide.mobileImage ? (
+                <>
+                  <Image
+                    src={slide.mobileImage}
+                    alt={slide.alt}
+                    fill
+                    priority={idx === 0}
+                    sizes="100vw"
+                    className={`sm:hidden object-cover ${slide.mobileObjectPosition ?? "object-bottom"}`}
+                  />
+                  <Image
+                    src={slide.image}
+                    alt={slide.alt}
+                    fill
+                    priority={idx === 0}
+                    sizes="100vw"
+                    className={`hidden sm:block object-cover ${slide.objectPosition ?? "object-center"}`}
+                  />
+                </>
+              ) : (
+                <Image
+                  src={slide.image}
+                  alt={slide.alt}
+                  fill
+                  priority={idx === 0}
+                  sizes="100vw"
+                  className={`object-cover ${slide.objectPosition ?? "object-center"}`}
+                />
+              )}
             </div>
           );
         })}
@@ -117,19 +140,19 @@ export function Hero({ slides = HERO_SLIDES }: { slides?: HeroSlide[] }) {
       {/* Layer 2: Giant Editorial Sky Headline */}
       <div className="relative z-10 pt-[102px] sm:pt-[116px] lg:pt-[126px] px-4 text-center pointer-events-none select-none">
         <div
-          className={`nft-hero-eyebrow mb-3 inline-flex items-center gap-3 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.26em] transition-colors duration-[1400ms] ${
+          className={`nft-hero-eyebrow mb-2.5 sm:mb-3 inline-flex items-center gap-2 sm:gap-3 text-[9.5px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.26em] whitespace-nowrap transition-colors duration-[1400ms] ${
             isDarkSky ? "text-white/85" : "text-[#0b2419]/80"
           }`}
         >
           <span
-            className={`w-7 h-px transition-colors duration-[1400ms] ${
+            className={`hidden sm:block w-7 h-px transition-colors duration-[1400ms] ${
               isDarkSky ? "bg-[#f08a1d]/80" : "bg-[#b85408]/70"
             }`}
             aria-hidden="true"
           />
           <span>Kathmandu · Himalayan Treks &amp; Expeditions</span>
           <span
-            className={`w-7 h-px transition-colors duration-[1400ms] ${
+            className={`hidden sm:block w-7 h-px transition-colors duration-[1400ms] ${
               isDarkSky ? "bg-[#f08a1d]/80" : "bg-[#b85408]/70"
             }`}
             aria-hidden="true"
@@ -140,7 +163,7 @@ export function Hero({ slides = HERO_SLIDES }: { slides?: HeroSlide[] }) {
           <h1 className="font-hero font-extrabold uppercase tracking-[0.015em] leading-[0.95]">
             <span className="block overflow-hidden pb-1">
               <span
-                className={`nft-hero-line-1 block text-[clamp(2.4rem,7vw,6.6rem)] transition-colors duration-[1400ms] ${
+                className={`nft-hero-line-1 block text-[clamp(1.65rem,6.6vw,6.6rem)] whitespace-nowrap transition-colors duration-[1400ms] ${
                   isDarkSky
                     ? "text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]"
                     : "text-[#0b2419] drop-shadow-[0_2px_18px_rgba(255,255,255,0.45)]"
@@ -151,7 +174,7 @@ export function Hero({ slides = HERO_SLIDES }: { slides?: HeroSlide[] }) {
             </span>
             <span className="block overflow-hidden pt-0.5 pb-2">
               <span
-                className={`nft-hero-line-2 block text-[clamp(2.7rem,7.8vw,7.4rem)] ${orangeGradientClass}`}
+                className={`nft-hero-line-2 block text-[clamp(2.25rem,8.4vw,7.4rem)] ${orangeGradientClass}`}
               >
                 FRONTIER
               </span>
@@ -224,6 +247,17 @@ export function Hero({ slides = HERO_SLIDES }: { slides?: HeroSlide[] }) {
             />
           </div>
         </div>
+      </div>
+
+      {/* Compact Mobile Bottom CTA */}
+      <div className="sm:hidden absolute inset-x-4 bottom-6 z-30 flex items-center justify-center">
+        <Link
+          href="/destinations"
+          className="inline-flex items-center gap-2 rounded-[10px] bg-[#f7841e] hover:bg-[#de7110] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white shadow-lg shadow-black/25 transition-colors"
+        >
+          <span>Explore Treks</span>
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );

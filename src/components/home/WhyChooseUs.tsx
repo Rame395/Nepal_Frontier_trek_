@@ -1,67 +1,190 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 
-interface Pillar {
-  number: string;
-  metric: string;
+interface HighlightItem {
+  id: string;
   title: string;
   description: string;
+  icon: ReactNode;
 }
 
-const FEATURED_PILLARS: Pillar[] = [
-  {
-    number: "01",
-    metric: "24/7",
-    title: "24/7 Heli Rescue & Oximeter Checks",
-    description:
-      "Twice-daily blood-oxygen readings above 3,000 m, Garmin inReach satellite tracking, and direct Thamel rescue dispatch with your high-altitude insurer.",
-  },
-  {
-    number: "02",
-    metric: "100%",
-    title: "Native Sherpa & Tamang Lead Guides",
-    description:
-      "Government-licensed guides born in Solukhumbu, Langtang, and Gorkha—salaried year-round with full medical insurance and alpine kit.",
-  },
-];
+function SafetyRescueIcon() {
+  return (
+    <svg
+      viewBox="0 0 40 40"
+      className="w-10 h-10 shrink-0"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient
+          id="nft-safety-red"
+          x1="6"
+          y1="4"
+          x2="34"
+          y2="36"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#ef4444" />
+          <stop offset="100%" stopColor="#dc2626" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M20 3.5L33 8.8V19.6C33 27.9 27.4 34.4 20 36.8C12.6 34.4 7 27.9 7 19.6V8.8L20 3.5Z"
+        fill="url(#nft-safety-red)"
+      />
+      <path
+        d="M20 5.4L31.2 10V19.6C31.2 26.8 26.4 32.5 20 34.8C13.6 32.5 8.8 26.8 8.8 19.6V10L20 5.4Z"
+        stroke="#fca5a5"
+        strokeOpacity="0.45"
+        strokeWidth="1"
+      />
+      {/* Crisp medical cross */}
+      <rect x="17.5" y="12.5" width="5" height="14" rx="1.4" fill="#ffffff" />
+      <rect x="13" y="17" width="14" height="5" rx="1.4" fill="#ffffff" />
+      {/* Warm gold pulse beacon accent */}
+      <circle cx="31.5" cy="9.5" r="4" fill="#fbbf24" stroke="#fcfbf8" strokeWidth="1.5" />
+    </svg>
+  );
+}
 
-const SUPPORTING_PILLARS: Pillar[] = [
-  {
-    number: "03",
-    metric: "1:4",
-    title: "Max 1:4 Guide-to-Trekker Ratio",
-    description:
-      "Tight guide-to-guest ratios and flexible daily pacing so acclimatisation stops and rest days adjust to how you actually feel.",
-  },
-  {
-    number: "04",
-    metric: "5,400 m+",
-    title: "Off-Beaten Mustang & Dolpo Routes",
-    description:
-      "In-house restricted-area permits and teahouse-to-camp logistics for Upper Mustang, Nar Phu, and Dolpo—well beyond the crowded trails.",
-  },
-  {
-    number: "05",
-    metric: "20 kg",
-    title: "All Permits & Gear Check in Kathmandu",
-    description:
-      "TIMS, Sagarmatha, ACAP, and MCAP permits arranged before you land, plus an in-person Thamel gear briefing and strict 20 kg IPPG porter cap.",
-  },
-  {
-    number: "06",
-    metric: "Direct",
-    title: "Direct Local USD Pricing",
-    description:
-      "Book straight with our Kathmandu operations desk on an itemized USD tariff covering permits, flights, lodges, and crew—zero overseas markups.",
-  },
-];
+function SherpaGuidesIcon() {
+  return (
+    <svg
+      viewBox="0 0 40 40"
+      className="w-10 h-10 shrink-0"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient
+          id="nft-guide-sky"
+          x1="20"
+          y1="3"
+          x2="20"
+          y2="37"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#e0f2fe" />
+          <stop offset="100%" stopColor="#bae6fd" />
+        </linearGradient>
+        <clipPath id="nft-guide-badge-clip">
+          <rect x="3" y="3" width="34" height="34" rx="10" />
+        </clipPath>
+      </defs>
+      <rect x="3" y="3" width="34" height="34" rx="10" fill="url(#nft-guide-sky)" />
+      <g clipPath="url(#nft-guide-badge-clip)">
+        {/* Golden Himalayan sunrise */}
+        <circle cx="28.5" cy="11.5" r="4.2" fill="#f59e0b" />
+        <circle cx="28.5" cy="11.5" r="6.2" fill="#f59e0b" fillOpacity="0.22" />
+        {/* Secondary eastern ridge */}
+        <path d="M18 33L28 16.5L39 33H18Z" fill="#0f766e" />
+        <path d="M28 16.5L31.8 22.6L29.6 23.4L28 21.8L26.2 23.5L24.4 22.4L28 16.5Z" fill="#ffffff" />
+        {/* Main alpine peak */}
+        <path d="M2 33L16 12.5L29.5 33H2Z" fill="#1e40af" />
+        <path d="M16 12.5L21 20.1L18.4 21.2L16 19.2L13.5 21.4L11.1 19.9L16 12.5Z" fill="#ffffff" />
+        {/* Emerald valley floor */}
+        <path d="M2 31.5C11 28.8 24 28.8 38 31.5V38H2V31.5Z" fill="#10b981" />
+      </g>
+      <rect
+        x="3.5"
+        y="3.5"
+        width="33"
+        height="33"
+        rx="9.5"
+        stroke="#0284c7"
+        strokeOpacity="0.22"
+      />
+    </svg>
+  );
+}
 
-const REGISTRY_SPECS = [
-  { label: "ESTABLISHED", value: "2012", editorial: true },
-  { label: "TREKS COMPLETED", value: "4,800+", editorial: true },
-  { label: "GOVT. REG. NO.", value: "58177/068", editorial: false },
-  { label: "NTB LICENSE", value: "1509", editorial: false },
+function DirectPricingIcon() {
+  return (
+    <svg
+      viewBox="0 0 40 40"
+      className="w-10 h-10 shrink-0"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient
+          id="nft-pricing-emerald"
+          x1="4"
+          y1="4"
+          x2="34"
+          y2="34"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#10b981" />
+          <stop offset="100%" stopColor="#047857" />
+        </linearGradient>
+        <linearGradient
+          id="nft-pricing-gold"
+          x1="23"
+          y1="21"
+          x2="37"
+          y2="35"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#fde68a" />
+          <stop offset="100%" stopColor="#f59e0b" />
+        </linearGradient>
+      </defs>
+      {/* Emerald price tag / verified shield */}
+      <rect x="4" y="5" width="28" height="28" rx="9" fill="url(#nft-pricing-emerald)" />
+      {/* Crisp USD mark */}
+      <path
+        d="M18 11.5V26.5M21.4 14.5C21.4 13.1 19.9 12.3 18 12.3C16.1 12.3 14.7 13.2 14.7 14.6C14.7 16.2 16.4 16.8 18.2 17.3C20.2 17.8 21.7 18.5 21.7 20.3C21.7 21.9 20.1 22.9 18 22.9C15.9 22.9 14.4 21.9 14.3 20.5"
+        stroke="#ffffff"
+        strokeWidth="2.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Gold verified badge */}
+      <circle
+        cx="29.5"
+        cy="28.5"
+        r="7.5"
+        fill="url(#nft-pricing-gold)"
+        stroke="#fcfbf8"
+        strokeWidth="1.8"
+      />
+      <path
+        d="M26.5 28.6L28.5 30.6L32.6 26.5"
+        stroke="#102019"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+const HIGHLIGHTS: HighlightItem[] = [
+  {
+    id: "safety-rescue",
+    title: "24/7 Safety & Rescue",
+    description:
+      "Daily oximeter checks, Garmin inReach tracking, and direct Thamel rescue dispatch.",
+    icon: <SafetyRescueIcon />,
+  },
+  {
+    id: "sherpa-guides",
+    title: "Native Sherpa Guides",
+    description:
+      "Licensed, year-round salaried guides born in Solukhumbu, Langtang, and Gorkha.",
+    icon: <SherpaGuidesIcon />,
+  },
+  {
+    id: "direct-pricing",
+    title: "Direct Local Pricing",
+    description:
+      "Itemized USD rates straight from our Kathmandu desk—zero agency markups.",
+    icon: <DirectPricingIcon />,
+  },
 ];
 
 function TopographicPattern() {
@@ -111,79 +234,50 @@ export default function WhyChooseUs() {
     <section
       id="why-nepal-frontier-trek"
       aria-label="Why trek with Nepal Frontier Trek"
-      className="relative w-full bg-[#f4f0e8] py-16 sm:py-20 lg:py-24 border-b border-[#dfd7c9]"
+      className="relative w-full bg-[#f4f0e8] py-14 sm:py-16 lg:py-20 border-b border-[#dfd7c9]"
     >
       <TopographicPattern />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        {/* Sticky Left Column */}
-        <div className="lg:col-span-5 lg:sticky lg:top-28 self-start space-y-6">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        {/* Concise Left Column */}
+        <div className="lg:col-span-5 space-y-5 lg:pt-2">
           <div className="space-y-3">
             <p className="font-mono text-[11.5px] font-semibold tracking-[0.06em] uppercase text-[#f7841e]">
               Field Operations · Thamel, Kathmandu
             </p>
 
-            <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-[-0.02em] leading-[1.08] text-[#102019]">
+            <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.02em] leading-[1.08] text-[#102019]">
               Why Nepal Frontier
             </h2>
           </div>
 
           <p className="text-[15px] leading-[1.7] text-[#57534e]">
-            We organize private, fully supported treks across Nepal, Tibet, and
-            Bhutan directly from our operations office in Thamel—combining
-            native Sherpa leadership, structured acclimatisation, and direct
-            local USD pricing.
+            Private, fully supported treks across Nepal, Tibet, and
+            Bhutan—operated directly from our Kathmandu office with native
+            Sherpa guides and transparent local pricing.
           </p>
 
-          {/* Bordered Technical Registry Spec Table */}
-          <div className="rounded-[10px] border border-[#d6cdbe] bg-[#faf8f4] overflow-hidden">
-            <div className="px-3.5 py-2 border-b border-[#e3dcd0] bg-[#efeae0]/70 flex items-center justify-between font-mono text-[10.5px] font-semibold tracking-[0.06em] text-[#57534e]">
-              <span>KATHMANDU REGISTRY</span>
-              <span>TAAN · NMA · NTB</span>
-            </div>
+          <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11.5px] font-medium text-[#57534e] pt-1">
+            <span>Est. 2012</span>
+            <span aria-hidden="true">·</span>
+            <span>4,800+ Treks</span>
+            <span aria-hidden="true">·</span>
+            <span>TAAN, NMA &amp; NTB Licensed</span>
+          </p>
 
-            <div className="grid grid-cols-2 gap-px bg-[#e3dcd0]">
-              {REGISTRY_SPECS.map((spec) => (
-                <div key={spec.label} className="bg-[#faf8f4] px-3.5 py-3">
-                  <span className="block font-mono text-[10.5px] font-medium tracking-[0.05em] text-[#6b665f]">
-                    {spec.label}
-                  </span>
-                  <span
-                    className={
-                      spec.editorial
-                        ? "mt-1 block font-editorial text-[22px] font-semibold leading-tight text-[#102019] tabular-nums"
-                        : "mt-1.5 block font-mono text-[13px] font-semibold leading-tight text-[#102019] tabular-nums"
-                    }
-                  >
-                    {spec.value}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Tightened Left-Aligned CTAs */}
-          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
+          <div className="pt-1">
             <Link
               href="/about"
-              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto rounded-[10px] bg-[#f7841e] hover:bg-[#de7110] text-white px-5 py-2.5 text-sm font-semibold transition-colors shadow-[0_2px_10px_rgba(247,132,30,0.18)]"
+              className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#f7841e] hover:bg-[#de7110] text-white px-5 py-2.5 text-sm font-semibold transition-colors shadow-[0_2px_10px_rgba(247,132,30,0.18)]"
             >
               <span>About our Kathmandu team</span>
               <ArrowUpRight className="w-4 h-4 stroke-[2]" />
             </Link>
-
-            <Link
-              href="/why-nepal-frontier-trek"
-              className="inline-flex items-center justify-center w-full sm:w-auto rounded-[10px] border border-[#102019]/20 bg-[#faf8f4] hover:border-[#102019] text-[#102019] px-5 py-2.5 text-sm font-semibold transition-colors"
-            >
-              Read our safety charter
-            </Link>
           </div>
         </div>
 
-        {/* Right Column: Anchor Photograph + Varied 2-Column Pillars */}
-        <div className="lg:col-span-7 space-y-6">
-          {/* Anchor Field Photograph */}
+        {/* Right Column: Anchor Photograph + 3 Multi-Color Highlight Cards */}
+        <div className="lg:col-span-7 space-y-5">
           <div className="relative rounded-[14px] overflow-hidden border border-[#d6cdbe] bg-[#102019] aspect-[16/9] sm:aspect-[21/10]">
             <Image
               src="/images/home-camp.jpg"
@@ -201,54 +295,19 @@ export default function WhyChooseUs() {
             </span>
           </div>
 
-          {/* Highlighted Core Differentiators (01-02) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {FEATURED_PILLARS.map((item) => (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {HIGHLIGHTS.map((item) => (
               <article
-                key={item.number}
-                className="rounded-[12px] bg-[#fcfbf8] border border-[#d8d0c2] p-5 sm:p-6 shadow-[0_2px_10px_rgba(16,32,25,0.04)] hover:border-[#f7841e]/45 transition-colors flex flex-col"
+                key={item.id}
+                className="rounded-[12px] bg-[#fcfbf8] border border-[#d8d0c2] p-4 sm:p-5 shadow-[0_2px_10px_rgba(16,32,25,0.04)] hover:border-[#f7841e]/45 transition-colors flex flex-col"
               >
-                <div className="flex items-baseline justify-between gap-2 pb-3 border-b border-[#eae3d7]">
-                  <span className="font-mono text-xs font-semibold text-[#f7841e] tabular-nums">
-                    {item.number}
-                  </span>
-                  <span className="font-editorial text-[26px] font-semibold leading-none text-[#102019] tabular-nums">
-                    {item.metric}
-                  </span>
-                </div>
+                <div className="mb-3">{item.icon}</div>
 
-                <h3 className="mt-4 font-heading text-[18px] font-semibold leading-snug text-[#102019]">
+                <h3 className="font-heading text-[16.5px] font-semibold leading-snug text-[#102019]">
                   {item.title}
                 </h3>
 
-                <p className="mt-2 text-[14px] leading-[1.68] text-[#57534e]">
-                  {item.description}
-                </p>
-              </article>
-            ))}
-          </div>
-
-          {/* Remaining Clean Open Entries (03-06) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6 pt-2">
-            {SUPPORTING_PILLARS.map((item) => (
-              <article
-                key={item.number}
-                className="pt-5 border-t border-[#d8d0c2]"
-              >
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-mono text-xs font-semibold text-[#6b665f] tabular-nums">
-                    {item.number}
-                  </span>
-                  <span className="font-editorial text-[20px] font-semibold leading-none text-[#102019] tabular-nums">
-                    {item.metric}
-                  </span>
-                </div>
-
-                <h3 className="mt-3 font-heading text-[16.5px] font-semibold leading-snug text-[#102019]">
-                  {item.title}
-                </h3>
-
-                <p className="mt-1.5 text-[14px] leading-[1.65] text-[#57534e]">
+                <p className="mt-1.5 text-[13.5px] leading-[1.6] text-[#57534e]">
                   {item.description}
                 </p>
               </article>
