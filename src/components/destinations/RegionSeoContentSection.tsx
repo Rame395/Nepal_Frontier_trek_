@@ -15,16 +15,16 @@ export function RegionSeoContentSection({
   }
 
   return (
-    <section className="mx-auto max-w-7xl px-5 pb-16 lg:px-8">
+    <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-16">
       <ScrollReveal distance={40} duration={780}>
-        <article className="rounded-3xl border border-stone-200/90 bg-white p-6 sm:p-10 lg:p-12 shadow-sm">
-          <div className="mb-6 pb-4 border-b border-stone-200/80 flex flex-wrap items-center justify-between gap-3">
+        <article className="rounded-[16px] border border-[#e7e3dc] bg-white p-6 sm:p-10 lg:p-12 shadow-[0_2px_12px_rgba(16,32,25,0.04)]">
+          <div className="mb-6 pb-4 border-b border-[#e7e3dc] flex flex-wrap items-center justify-between gap-3">
             <div className="space-y-1">
-              <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#3f6e15]">
+              <p className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f7841e]">
                 <BookOpen className="h-3.5 w-3.5" />
                 <span>Regional Trail Guide</span>
               </p>
-              <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#1c1917] tracking-tight">
+              <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#102019] uppercase tracking-tight">
                 Complete {regionName} Overview
               </h2>
             </div>

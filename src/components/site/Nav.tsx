@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORIES, REGIONS } from "@/data/trips";
 import type {
   DestinationRegionDTO,
@@ -80,19 +80,6 @@ const COMPANY_SUB_LINKS = [
   { label: "Privacy Policy", href: "/privacy-policy" },
 ];
 
-function subscribeHeroSky(callback: () => void) {
-  window.addEventListener("nft-hero-sky", callback);
-  return () => window.removeEventListener("nft-hero-sky", callback);
-}
-
-function getHeroSkySnapshot(): boolean {
-  return document.documentElement.dataset.heroSky === "dark";
-}
-
-function getHeroSkyServerSnapshot(): boolean {
-  return false;
-}
-
 export function Nav({
   navTrips,
   taxonomy,
@@ -148,11 +135,6 @@ export function Nav({
     "everest"
   );
   const [scrolled, setScrolled] = useState(false);
-  const isDarkHeroSky = useSyncExternalStore(
-    subscribeHeroSky,
-    getHeroSkySnapshot,
-    getHeroSkyServerSnapshot
-  );
   const [customerName, setCustomerName] = useState<string | null>(null);
   const closeTimer = useRef<number | null>(null);
 
@@ -160,7 +142,7 @@ export function Nav({
   const isHomePage = pathname === "/";
   const isSolid =
     !isHomePage || scrolled || activeMenu !== null || open;
-  const useLightOnDarkNav = isHomePage && !isSolid && isDarkHeroSky;
+  const useLightOnDarkNav = isHomePage && !isSolid;
 
   const openMenu = (menu: ActiveDesktopMenu) => {
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
@@ -443,16 +425,20 @@ export function Nav({
             </div>
           </div>
 
-          {/* Right Desktop Actions: Sign in + Contact */}
-          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+          {/* Right Desktop Actions: Clean Text Sign in + Primary Orange Contact */}
+          <div className="hidden lg:flex items-center gap-4 shrink-0">
             <Link
               href={customerName ? "/account" : "/login"}
               onClick={closeAllMenus}
               onMouseEnter={scheduleCloseMenu}
-              className="bg-white text-[#0f2e21] hover:bg-[#f7f6f2] border border-[#0f2e21]/15 shadow-sm rounded-md px-4 py-2 text-[13px] font-semibold inline-flex items-center gap-2 whitespace-nowrap transition-colors"
+              className={`inline-flex items-center gap-1.5 py-2 text-[13px] font-semibold whitespace-nowrap transition-colors ${
+                useLightOnDarkNav
+                  ? "text-white/90 hover:text-[#f7841e]"
+                  : "text-[#0f2e21] hover:text-[#f7841e]"
+              }`}
             >
               {customerName ? (
-                <span className="h-2 w-2 rounded-full bg-[#113224] shrink-0" />
+                <span className="h-2 w-2 rounded-full bg-[#f7841e] shrink-0" />
               ) : (
                 <User className="h-3.5 w-3.5 stroke-[2] shrink-0" />
               )}

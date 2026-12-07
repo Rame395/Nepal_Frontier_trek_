@@ -342,6 +342,28 @@ export interface ArchiveEntryDTO {
   summary: string;
 }
 
+export interface HeroSlideDTO {
+  id: string;
+  image: string;
+  mobileImage?: string;
+  alt: string;
+  category: string;
+  availability: string;
+  title: string;
+  shortLabel?: string;
+  elevation: string;
+  duration?: string;
+  difficulty?: string;
+  priceFrom?: string;
+  href: string;
+  /** Optional SVG map coordinates on 1000x569 Nepal viewBox */
+  mapX?: number;
+  mapY?: number;
+  objectPosition?: string;
+  mobileObjectPosition?: string;
+  skyTone?: "light" | "dark";
+}
+
 export interface SiteSettingDTO {
   id: string;
   siteName: string;
@@ -372,6 +394,7 @@ export interface SiteSettingDTO {
   defaultMetaTitle: string;
   defaultMetaDescription: string;
   defaultOgImage: string;
+  heroSlides: HeroSlideDTO[];
 }
 
 export interface PageSeoDTO {

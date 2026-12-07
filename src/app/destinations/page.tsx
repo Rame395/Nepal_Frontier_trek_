@@ -88,7 +88,7 @@ export default async function DestinationsPage() {
       />
       <Suspense
         fallback={
-          <div className="min-h-screen bg-[#f8fafc] flex items-center justify-center font-mono text-sm text-[#3f6e15]">
+          <div className="min-h-screen bg-[#fcfbf9] flex items-center justify-center font-mono text-sm text-[#f7841e]">
             Loading Himalayan Destinations…
           </div>
         }

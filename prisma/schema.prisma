@@ -662,6 +662,9 @@ model SiteSetting {
   defaultMetaDescription String   @default("An alpine editorial journal of routes across Nepal, mapped with absolute elevation, topographic precision, and zero commercial filler.") @db.Text
   defaultOgImage         String   @default("/images/trips/hero-ama-dablam.jpg")
 
+  // Homepage Hero Slides (JSON array of HeroSlideDTO)
+  heroSlides             Json?
+
   updatedAt              DateTime @updatedAt
 }
 

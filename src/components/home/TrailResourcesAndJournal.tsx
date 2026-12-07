@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Calendar, Clock } from "lucide-react";
 import type { JournalPostDTO } from "@/lib/types";
 
 function formatPublishedDate(iso: string): string {
@@ -18,8 +18,13 @@ export default function TrailResourcesAndJournal({
 }: {
   posts: JournalPostDTO[];
 }) {
-  const latestPosts = posts.slice(0, 2);
+  const latestPosts = posts.slice(0, 3);
   if (latestPosts.length === 0) return null;
+
+  const gridColsClass =
+    latestPosts.length >= 3
+      ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+      : "grid-cols-1 md:grid-cols-2";
 
   return (
     <section
@@ -28,17 +33,19 @@ export default function TrailResourcesAndJournal({
       className="w-full bg-[#faf8f4] py-16 sm:py-20 lg:py-24"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-2 max-w-2xl">
-            <p className="inline-flex items-center gap-2.5 text-xs font-semibold text-[#f7841e]">
-              <span
-                className="h-[2px] w-7 bg-[#f7841e]"
-                aria-hidden="true"
-              />
-              <span>Travel Guides &amp; Trail Dispatches</span>
-            </p>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+          <div className="space-y-2.5 max-w-2xl">
+            <div className="flex items-center gap-2.5">
+              <div className="inline-flex items-center gap-1" aria-hidden="true">
+                <span className="h-[3px] w-6 rounded-full bg-[#102019]" />
+                <span className="h-[3px] w-6 rounded-full bg-[#f7841e]" />
+              </div>
+              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#b85605]">
+                Travel Guides &amp; Trail Dispatches
+              </p>
+            </div>
 
-            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[40px] font-semibold tracking-tight leading-[1.12]">
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight leading-[1.12]">
               <span className="text-[#102019]">Latest blogs from the </span>
               <span className="text-[#f7841e]">Himalayas</span>
             </h2>
@@ -53,43 +60,85 @@ export default function TrailResourcesAndJournal({
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-8">
-          {latestPosts.map((post) => (
-            <Link
-              key={post.id}
-              href={`/journal/${post.slug}`}
-              className="group block"
-            >
-              <div className="relative aspect-[16/10] w-full rounded-[14px] overflow-hidden bg-[#ece7de] border border-[#e3ddd3]">
-                <Image
-                  src={post.image}
-                  alt={post.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                />
-                <span className="absolute top-3 left-3 rounded-[6px] bg-[#102019]/78 backdrop-blur-xs border border-white/15 px-2.5 py-1 text-[11px] font-medium text-white">
-                  {post.category}
-                </span>
-              </div>
+        <div className={`mt-9 grid ${gridColsClass} gap-6 lg:gap-7`}>
+          {latestPosts.map((post) => {
+            const summary = (post.excerpt || post.subtitle || "").trim();
+            return (
+              <article
+                key={post.id}
+                className="group rounded-[16px] border border-[#e3ddd3] bg-white overflow-hidden flex flex-col shadow-[0_2px_10px_rgba(16,32,25,0.04)] hover:shadow-[0_14px_32px_rgba(16,32,25,0.10)] hover:border-[#f7841e]/50 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5"
+              >
+                <Link
+                  href={`/journal/${post.slug}`}
+                  className="relative aspect-[16/10] w-full bg-[#ece7de] overflow-hidden block"
+                >
+                  <Image
+                    src={post.image}
+                    alt={post.title}
+                    fill
+                    unoptimized={post.image.startsWith("/api/uploads/")}
+                    sizes={
+                      latestPosts.length >= 3
+                        ? "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        : "(max-width: 768px) 100vw, 50vw"
+                    }
+                    className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                  <span className="absolute top-3 left-3 rounded-[8px] bg-[#091e15]/82 backdrop-blur-xs border border-white/15 px-2.5 py-1 text-[11px] font-semibold text-white">
+                    {post.category}
+                  </span>
+                </Link>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2.5 text-[13px] font-medium text-[#6b665f] tabular-nums">
-                <span>{`By ${post.authorName || "Nepal Frontier Team"}`}</span>
-                <span className="text-[#c5bdb0]" aria-hidden="true">
-                  |
-                </span>
-                <span>{formatPublishedDate(post.publishedAt)}</span>
-                <span className="text-[#c5bdb0]" aria-hidden="true">
-                  ·
-                </span>
-                <span>{post.readingTimeMin} min read</span>
-              </div>
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-medium text-[#6b665f] tabular-nums">
+                      <span className="inline-flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5 text-[#f7841e]" strokeWidth={1.8} />
+                        <span>{formatPublishedDate(post.publishedAt)}</span>
+                      </span>
+                      <span aria-hidden="true" className="text-[#c5bdb0]">
+                        ·
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5 text-[#f7841e]" strokeWidth={1.8} />
+                        <span>{post.readingTimeMin} min read</span>
+                      </span>
+                    </div>
 
-              <h3 className="mt-2 font-heading text-[20px] sm:text-[22px] font-semibold leading-[1.3] text-[#102019] group-hover:text-[#f7841e] transition-colors">
-                {post.title}
-              </h3>
-            </Link>
-          ))}
+                    <Link
+                      href={`/journal/${post.slug}`}
+                      className="mt-2.5 block font-heading text-[20px] sm:text-[21px] font-semibold leading-[1.28] text-[#102019] group-hover:text-[#f7841e] transition-colors line-clamp-2"
+                    >
+                      {post.title}
+                    </Link>
+
+                    {summary ? (
+                      <p className="mt-2 text-[13.5px] leading-relaxed text-[#57534e] line-clamp-2">
+                        {summary}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  <div className="pt-4 border-t border-[#efeae0] flex items-center justify-between gap-3">
+                    <span className="text-xs font-medium text-[#6b665f] truncate">
+                      By {post.authorName || "Nepal Frontier Team"}
+                    </span>
+
+                    <Link
+                      href={`/journal/${post.slug}`}
+                      className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#f7841e] group-hover:text-[#de7110] transition-colors shrink-0"
+                    >
+                      <span>Read dispatch</span>
+                      <ArrowRight
+                        className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                        strokeWidth={2}
+                      />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

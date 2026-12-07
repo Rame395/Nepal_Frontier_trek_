@@ -2309,13 +2309,13 @@ export default function AdminTripEditorClient({
                   }
                   className="h-4 w-4 accent-[#3f6e15]"
                 />
-                <span>Top Trek in Nepal (Homepage tab)</span>
+                <span>Best-Selling Package (Homepage Top 8)</span>
               </label>
 
-              {form.isFeatured && (
-                <div className="flex items-center gap-2">
+              {(form.isFeatured || form.isTopTrek) && (
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-semibold uppercase tracking-wider text-slate-600">
-                    Featured Order:
+                    Display Order:
                   </span>
                   <input
                     type="number"
@@ -2331,6 +2331,9 @@ export default function AdminTripEditorClient({
                     }
                     className="w-24 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-mono text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
                   />
+                  <span className="text-xs text-slate-500">
+                    1, 2, 3… (0 = auto)
+                  </span>
                 </div>
               )}
             </div>

@@ -1,45 +1,81 @@
-export interface HeroSlide {
-  id: string;
-  /** Path under /public/images/ (clear-sky landscape 16:9 recommended) */
-  image: string;
-  /** Optional portrait/9:16 photo for mobile screens so peaks aren't cropped */
-  mobileImage?: string;
-  alt: string;
-  region: string;
-  objectPosition?: string;
-  mobileObjectPosition?: string;
-  /** Set to "dark" for dusk/twilight sky photos so headline text adapts cleanly */
-  skyTone?: "light" | "dark";
-}
+import type { HeroSlideDTO } from "@/lib/types";
+
+export type HeroSlide = HeroSlideDTO;
 
 /**
- * Editable Auto-Switching Hero Slides for Nepal Frontier Trek.
- *
- * To add, reorder, or swap hero photos:
- * 1. Place clear-sky landscape Himalayan photos (1600x900 or larger) in /public/images/hero/.
- * 2. Optionally provide a 9:16 `mobileImage` for mobile portrait screens.
- * 3. Update or append entries below — the crossfade slideshow and drifting cloud layers
- *    automatically apply across all slides.
+ * Default Hero Slides for Nepal Frontier Trek (used as fallback if none are saved in Admin).
  */
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "everest-khumbu-dawn",
-    image: "/images/hero/hero-everest-dawn.jpg",
-    mobileImage: "/images/hero/hero-everest-dawn-mobile.jpg",
-    alt: "Ama Dablam and the Everest Khumbu Himalaya catching golden morning light under clear alpine sky",
-    region: "Everest & Khumbu",
+    image: "/images/hero/hero-everest-sunset.jpg",
+    alt: "Mount Everest and Nuptse glowing in evening alpenglow above the Khumbu glacier under a deep twilight sky",
+    category: "Classic Trekking",
+    availability: "Spring & Autumn 2026–2027 Departures",
+    title: "Everest Base Camp Trek",
+    shortLabel: "EBC · 5,364m",
+    elevation: "5,364 M",
+    duration: "14 Days",
+    difficulty: "Moderate–Challenging",
+    priceFrom: "From $1,370",
+    href: "/destinations/everest-base-camp-trek",
+    mapX: 820.8,
+    mapY: 353.1,
     objectPosition: "object-center",
-    mobileObjectPosition: "object-bottom",
-    skyTone: "light",
+    skyTone: "dark",
   },
   {
     id: "himalayan-cloud-sea",
-    image: "/images/booking/everest-snow-range.jpg",
-    mobileImage: "/images/hero/hero-himalaya-sunrise-mobile.jpg",
-    alt: "High Himalayan granite peaks glowing at sunrise above a sea of valley clouds",
-    region: "High Himalaya",
+    image: "/images/hero/hero-annapurna-sunrise.jpg",
+    alt: "Machapuchare and the Annapurna Sanctuary massif rising above sunlit alpine ridges under a clear Himalayan sky",
+    category: "High Himalaya",
+    availability: "Spring & Autumn Fixed Dates",
+    title: "Annapurna Base Camp Trek",
+    shortLabel: "ABC · 4,130m",
+    elevation: "4,130 M",
+    duration: "11 Days",
+    difficulty: "Moderate",
+    priceFrom: "From $726",
+    href: "/destinations/annapurna-base-camp-trek",
+    mapX: 470.6,
+    mapY: 282.5,
     objectPosition: "object-center",
-    mobileObjectPosition: "object-bottom",
-    skyTone: "light",
+    skyTone: "dark",
+  },
+  {
+    id: "gokyo-lakes-ridge",
+    image: "/images/hero/hero-gokyo-lakes.jpg",
+    alt: "Turquoise glacial water of Gokyo Lake nestled beneath snow-capped Khumbu peaks and Ngozumpa glacier",
+    category: "High-Pass Trek",
+    availability: "2026–2027 Departures Open",
+    title: "Gokyo Lakes Valley Trek",
+    shortLabel: "Gokyo · 5,360m",
+    elevation: "5,360 M",
+    duration: "12–14 Days",
+    difficulty: "Moderate–Challenging",
+    priceFrom: "From $1,222",
+    href: "/destinations/gokyo-valley-trek",
+    mapX: 802.1,
+    mapY: 359.4,
+    objectPosition: "object-center",
+    skyTone: "dark",
+  },
+  {
+    id: "manaslu-circuit-ridge",
+    image: "/images/hero/hero-manaslu-sunrise.jpg",
+    alt: "First golden sunrise light across the towering snow faces of Mount Manaslu in Gorkha",
+    category: "Restricted Circuit",
+    availability: "Permits Arranged In-House",
+    title: "Manaslu Circuit Trek",
+    shortLabel: "Manaslu · 5,106m",
+    elevation: "5,106 M",
+    duration: "14 Days",
+    difficulty: "Challenging",
+    priceFrom: "From $1,150",
+    href: "/destinations/manaslu-circuit-trek",
+    mapX: 550.9,
+    mapY: 273.5,
+    objectPosition: "object-center",
+    skyTone: "dark",
   },
 ];

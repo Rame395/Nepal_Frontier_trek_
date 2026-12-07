@@ -2,7 +2,6 @@
 
 import type { FormEvent } from "react";
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -37,6 +36,159 @@ const COMPANY_GUIDE_LINKS = [
   { name: "Contact", href: "/contact" },
 ];
 
+function FooterHorizonSilhouette() {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative w-full bg-[#faf8f4] overflow-hidden leading-none select-none pointer-events-none"
+    >
+      <svg
+        viewBox="0 0 1440 260"
+        preserveAspectRatio="xMidYMax slice"
+        className="w-full h-[120px] sm:h-[185px] lg:h-[235px] block"
+        fill="none"
+      >
+        {/* Concentric Alpine Sunrise Halo */}
+        <circle cx="720" cy="248" r="320" fill="#d9e3de" />
+        <circle cx="720" cy="248" r="252" fill="#e5ece8" />
+        <circle cx="720" cy="248" r="186" fill="#eff4f1" />
+        <circle cx="720" cy="248" r="122" fill="#fdf4ec" />
+
+        {/* Subtle Distant Himalayan Ridge */}
+        <path
+          d="M0 232 L95 162 L175 198 L265 148 L340 192 L430 165 L520 205 L930 205 L1035 145 L1125 188 L1220 132 L1310 184 L1390 152 L1440 185 L1440 260 L0 260 Z"
+          fill="#c7d5ce"
+          opacity="0.65"
+        />
+
+        {/* Soaring Birds */}
+        <g fill="#091e15">
+          <path d="M622 108c4-5 9-6 14-3-4 0-8 2-11 6-3-3-7-5-11-5 4-2 7-1 8 2Z" />
+          <path d="M652 96c3-4 8-5 12-2-3 0-7 2-9 5-3-2-6-4-10-4 3-2 6-1 7 1Z" />
+          <path d="M674 114c3-4 7-4 11-2-3 0-6 1-8 4-2-2-5-3-9-3 3-1 5-1 6 1Z" />
+          <path d="M1110 72c4-5 9-6 14-3-4 0-8 2-11 6-3-3-7-5-11-5 4-2 7-1 8 2Z" />
+          <path d="M1142 62c3-4 7-4 11-2-3 0-6 1-8 4-2-2-5-3-9-3 3-1 5-1 6 1Z" />
+          <path d="M1166 78c3-3 6-4 10-2-3 0-5 1-7 4-2-2-5-3-8-3 2-1 4-1 5 1Z" />
+        </g>
+
+        {/* Main Dark-Pine Skyline Silhouette */}
+        <g fill="#091e15">
+          {/* Far-left conifer ridge & shrine */}
+          <path d="M0 260 V222 L24 202 L48 222 L70 194 L94 222 L116 204 L140 226 L165 215 V260 Z" />
+
+          {/* Left Pagoda Temple */}
+          <path d="M188 232 H256 V222 H188 Z" />
+          <path d="M196 222 V198 H248 V222 Z" />
+          <path d="M184 198 L222 178 L260 198 Z" />
+          <path d="M202 180 V162 H242 V180 Z" />
+          <path d="M192 162 L222 142 L252 162 Z" />
+          <path d="M208 144 V130 H236 V144 Z" />
+          <path d="M200 130 L222 108 L244 130 Z" />
+          <rect x="220" y="96" width="4" height="14" />
+
+          {/* Chorten / Heritage Gate */}
+          <rect x="278" y="192" width="38" height="40" />
+          <path d="M272 192 L297 168 L322 192 Z" />
+          <rect x="294" y="156" width="6" height="14" />
+
+          {/* Mid-Left Stepped Shrine */}
+          <rect x="342" y="206" width="68" height="26" />
+          <rect x="354" y="186" width="44" height="20" />
+          <path d="M348 186 L376 156 L404 186 Z" />
+          <path d="M364 158 L376 136 L388 158 Z" />
+
+          {/* Valley & Small Roofs */}
+          <path d="M420 232 V196 L446 180 L472 196 V232 Z" />
+          <rect x="486" y="202" width="46" height="30" />
+          <path d="M478 202 L509 182 L540 202 Z" />
+
+          {/* Center Boudhanath Stupa */}
+          <rect x="598" y="216" width="244" height="18" />
+          <rect x="618" y="202" width="204" height="16" />
+          <path d="M645 202 C645 158 678 134 720 134 C762 134 795 158 795 202 Z" />
+          <rect x="704" y="118" width="32" height="18" />
+          <polygon points="708,118 732,118 720,84" />
+          <rect x="718" y="74" width="4" height="12" />
+
+          {/* Prayer Flags from Stupa */}
+          <path
+            d="M720 92 Q635 130 554 152"
+            stroke="#091e15"
+            strokeWidth="1.6"
+            fill="none"
+          />
+          <path
+            d="M720 92 Q805 130 886 152"
+            stroke="#091e15"
+            strokeWidth="1.6"
+            fill="none"
+          />
+          <path
+            d="M720 100 Q638 142 554 166"
+            stroke="#091e15"
+            strokeWidth="1.2"
+            strokeDasharray="4 4"
+            fill="none"
+          />
+          <path
+            d="M720 100 Q802 142 886 166"
+            stroke="#091e15"
+            strokeWidth="1.2"
+            strokeDasharray="4 4"
+            fill="none"
+          />
+          <rect x="550" y="148" width="4" height="86" />
+          <rect x="886" y="148" width="4" height="86" />
+
+          {/* Right Courtyard Palace & Monasteries */}
+          <rect x="910" y="182" width="150" height="52" />
+          <path d="M902 182 L942 156 L982 182 Z" />
+          <path d="M976 182 L1022 152 L1068 182 Z" />
+          <path d="M946 164 L985 132 L1024 164 Z" />
+          <rect x="983" y="120" width="4" height="14" />
+
+          <rect x="1074" y="194" width="84" height="40" />
+          <path d="M1066 194 L1116 166 L1166 194 Z" />
+
+          {/* Far-Right 5-Tier Nyatapola Pagoda */}
+          <rect x="1220" y="218" width="112" height="16" />
+          <rect x="1234" y="204" width="84" height="14" />
+          <rect x="1246" y="190" width="60" height="14" />
+          <rect x="1252" y="168" width="48" height="22" />
+          <path d="M1228 168 L1276 144 L1324 168 Z" />
+          <rect x="1256" y="132" width="40" height="14" />
+          <path d="M1236 132 L1276 110 L1316 132 Z" />
+          <rect x="1260" y="98" width="32" height="14" />
+          <path d="M1244 98 L1276 78 L1308 98 Z" />
+          <rect x="1264" y="68" width="24" height="12" />
+          <path d="M1252 68 L1276 50 L1300 68 Z" />
+          <path d="M1260 50 L1276 30 L1292 50 Z" />
+          <rect x="1274" y="18" width="4" height="14" />
+
+          {/* Far-right trees & mountain tail */}
+          <path d="M1344 234 L1366 200 L1388 234 L1412 196 L1440 230 V260 H1344 Z" />
+
+          {/* Trekkers & Yaks Foreground Silhouettes with Warm Paper Highlights */}
+          <g transform="translate(804, 198)">
+            <ellipse cx="18" cy="14" rx="13" ry="8" fill="#091e15" stroke="#faf8f4" strokeWidth="1.2" />
+            <path d="M8 10 Q14 2 22 6 L28 9 L31 14" stroke="#faf8f4" strokeWidth="1.1" fill="none" />
+            <line x1="10" y1="20" x2="10" y2="27" stroke="#faf8f4" strokeWidth="1.4" />
+            <line x1="25" y1="20" x2="25" y2="27" stroke="#faf8f4" strokeWidth="1.4" />
+          </g>
+          <g transform="translate(842, 204)">
+            <ellipse cx="14" cy="11" rx="10" ry="6.5" fill="#091e15" stroke="#faf8f4" strokeWidth="1.1" />
+            <line x1="8" y1="16" x2="8" y2="22" stroke="#faf8f4" strokeWidth="1.2" />
+            <line x1="20" y1="16" x2="20" y2="22" stroke="#faf8f4" strokeWidth="1.2" />
+          </g>
+
+          {/* Seamless Footer Base */}
+          <rect x="0" y="232" width="1440" height="28" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 export default function Footer({ settings }: { settings?: SiteSettingDTO }) {
   const pathname = usePathname();
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -59,7 +211,7 @@ export default function Footer({ settings }: { settings?: SiteSettingDTO }) {
   const officeHours = settings?.officeHours || "Sun–Fri · 9 AM – 6 PM NPT";
   const footerDescription =
     settings?.footerDescription ||
-    "Kathmandu-based trekking and mountaineering outfitter leading small groups across Nepal, Tibet, and Bhutan with local Sherpa leadership.";
+    "Kathmandu-based trekking and mountaineering outfitter leading small groups across Nepal, Tibet, and Bhutan with local Himalayan leadership.";
   const registrationNo =
     settings?.registrationNo || "Govt. Regd. 58177/068/069 · TAAN · NMA · NTB";
 
@@ -120,21 +272,8 @@ export default function Footer({ settings }: { settings?: SiteSettingDTO }) {
 
   return (
     <footer className="w-full text-white text-sm">
-      {/* Hand-Painted Watercolor Himalayan Horizon */}
-      <div
-        aria-hidden="true"
-        className="relative w-full bg-[#faf8f4] overflow-hidden leading-none select-none pointer-events-none"
-      >
-        <Image
-          src="/images/footer-himalaya-watercolor.jpg"
-          alt=""
-          width={1376}
-          height={600}
-          sizes="100vw"
-          className="w-full h-auto block mix-blend-multiply"
-        />
-        <div className="absolute inset-x-0 bottom-0 h-12 sm:h-24 lg:h-32 bg-gradient-to-b from-transparent via-[#091e15]/75 to-[#091e15]" />
-      </div>
+      {/* Vector Himalayan & Kathmandu Heritage Horizon */}
+      <FooterHorizonSilhouette />
 
       {/* Calm Dark-Pine Footer Body */}
       <div className="relative z-10 -mt-px bg-[#091e15] text-white">

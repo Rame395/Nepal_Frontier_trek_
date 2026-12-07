@@ -45,42 +45,46 @@ export function TaxonomyLandingView({
     trips.length > 0 ? Math.max(...trips.map((t) => t.days)) : 0;
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-[#111827]">
-      {/* Alpine Hero Banner */}
-      <section className="relative overflow-hidden bg-[#071526] pt-28 pb-16 sm:pt-36 sm:pb-20 text-white">
+    <div className="min-h-screen bg-[#fcfbf9] text-[#102019]">
+      {/* Sticky Atmospheric Dark-Pine Hero */}
+      <section className="sticky top-0 z-0 flex min-h-[340px] sm:min-h-[380px] items-end overflow-hidden bg-[#091e15] pt-28 pb-10 sm:pb-12 text-white">
         <Image
           src={heroImage || "/images/trips/everest.jpg"}
           alt={title}
           fill
           priority
           sizes="100vw"
-          className="object-cover opacity-50"
+          className="object-cover"
         />
         <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to top, rgba(7,21,38,0.96) 0%, rgba(7,21,38,0.68) 55%, rgba(7,21,38,0.45) 100%)",
-          }}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#091e15]/90 via-[#091e15]/55 to-[#091e15]/35"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#091e15]/70 via-[#091e15]/25 to-transparent"
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-5 lg:px-8 space-y-6">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 space-y-4">
           <nav
             aria-label="Breadcrumb"
-            className="font-heading text-xs uppercase tracking-[0.2em] font-semibold flex flex-wrap items-center gap-2 text-white/75"
+            className="text-xs font-semibold uppercase tracking-[0.2em] flex flex-wrap items-center gap-2 text-white/75"
           >
             {breadcrumbs.map((bc, idx) => (
-              <span key={`${bc.label}-${idx}`} className="inline-flex items-center gap-2">
+              <span
+                key={`${bc.label}-${idx}`}
+                className="inline-flex items-center gap-2"
+              >
                 {idx > 0 && <span className="text-white/35">/</span>}
                 {bc.href ? (
                   <Link
                     href={bc.href}
-                    className="hover:text-[#a3cf75] transition-colors"
+                    className="hover:text-[#f7841e] transition-colors"
                   >
                     {bc.label}
                   </Link>
                 ) : (
-                  <span className="text-[#a3cf75] font-semibold">
+                  <span className="text-[#f7841e] font-semibold">
                     {bc.label}
                   </span>
                 )}
@@ -89,23 +93,23 @@ export function TaxonomyLandingView({
           </nav>
 
           <div className="max-w-3xl space-y-3">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 backdrop-blur-sm px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#a3cf75]">
+            <p className="inline-flex items-center gap-2 rounded-[6px] border border-white/15 bg-white/10 backdrop-blur-sm px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f7841e]">
               <MapPin className="h-3.5 w-3.5" />
               <span>{eyebrow}</span>
             </p>
 
-            <h1 className="font-heading font-bold text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.05]">
+            <h1 className="font-heading font-bold text-4xl sm:text-5xl lg:text-[54px] text-white uppercase tracking-tight leading-[1.04]">
               {title}
             </h1>
 
-            <p className="text-sm sm:text-base lg:text-lg text-white/85 leading-relaxed">
+            <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl">
               {description}
             </p>
           </div>
 
-          <dl className="flex flex-wrap gap-3 pt-2">
-            <div className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 backdrop-blur-sm px-4 py-2.5 text-xs sm:text-sm">
-              <Compass className="h-4 w-4 text-[#a3cf75]" />
+          <dl className="flex flex-wrap gap-2.5 pt-1">
+            <div className="inline-flex items-center gap-2 rounded-[8px] border border-white/15 bg-white/10 backdrop-blur-sm px-3.5 py-2 text-xs sm:text-sm">
+              <Compass className="h-4 w-4 text-[#f7841e]" />
               <dt className="text-white/70">Routes:</dt>
               <dd className="font-semibold text-white tabular-nums">
                 {trips.length} Guided{" "}
@@ -115,16 +119,16 @@ export function TaxonomyLandingView({
 
             {trips.length > 0 && (
               <>
-                <div className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 backdrop-blur-sm px-4 py-2.5 text-xs sm:text-sm">
-                  <Mountain className="h-4 w-4 text-[#a3cf75]" />
+                <div className="inline-flex items-center gap-2 rounded-[8px] border border-white/15 bg-white/10 backdrop-blur-sm px-3.5 py-2 text-xs sm:text-sm">
+                  <Mountain className="h-4 w-4 text-[#f7841e]" />
                   <dt className="text-white/70">Apex:</dt>
                   <dd className="font-semibold text-white tabular-nums">
                     {maxAlt.toLocaleString("en-US")} m
                   </dd>
                 </div>
 
-                <div className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 backdrop-blur-sm px-4 py-2.5 text-xs sm:text-sm">
-                  <Clock className="h-4 w-4 text-[#a3cf75]" />
+                <div className="inline-flex items-center gap-2 rounded-[8px] border border-white/15 bg-white/10 backdrop-blur-sm px-3.5 py-2 text-xs sm:text-sm">
+                  <Clock className="h-4 w-4 text-[#f7841e]" />
                   <dt className="text-white/70">Duration:</dt>
                   <dd className="font-semibold text-white tabular-nums">
                     {minDays === maxDays
@@ -138,91 +142,71 @@ export function TaxonomyLandingView({
         </div>
       </section>
 
-      {/* Main Content */}
-      <div className="mx-auto max-w-7xl px-5 py-12 lg:px-8 space-y-10">
-        {/* Internal Linking Sibling Chips */}
-        {siblings.length > 0 && (
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#3f6e15]">
-              {siblingTitle}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {siblings.map((sib) => (
-                <Link
-                  key={sib.href}
-                  href={sib.href}
-                  className={`rounded-full px-4 py-1.5 text-xs sm:text-sm font-medium transition-colors ${
-                    sib.active
-                      ? "bg-[#3f6e15] text-white font-semibold shadow-xs"
-                      : "border border-slate-200 bg-[#f8fafc] text-[#374151] hover:border-[#3f6e15] hover:text-[#3f6e15]"
-                  }`}
-                >
-                  {sib.label}
-                </Link>
+      {/* Curtain-Reveal Warm Surface */}
+      <div className="relative z-20 bg-[#fcfbf9] shadow-[0_-8px_30px_rgba(9,30,21,0.18)]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-10">
+          {/* Sibling Navigation Strip */}
+          {siblings.length > 0 && (
+            <div className="rounded-[12px] border border-[#e7e3dc] bg-white p-5 shadow-[0_2px_10px_rgba(16,32,25,0.03)] space-y-3">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f7841e]">
+                {siblingTitle}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {siblings.map((sib) => (
+                  <Link
+                    key={sib.href}
+                    href={sib.href}
+                    className={`rounded-[8px] px-3.5 py-1.5 text-xs sm:text-[13px] font-medium transition-colors ${
+                      sib.active
+                        ? "bg-[#102019] text-white font-semibold shadow-xs"
+                        : "border border-[#e7e3dc] bg-[#faf8f4] text-[#57534e] hover:border-[#f7841e] hover:text-[#f7841e]"
+                    }`}
+                  >
+                    {sib.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Trips Grid */}
+          {trips.length > 0 ? (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {trips.map((trip, i) => (
+                <TripCard key={trip.slug} trip={trip} index={i} />
               ))}
             </div>
-          </div>
-        )}
-
-        {/* Trips Grid */}
-        {trips.length > 0 ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {trips.map((trip, i) => (
-              <TripCard key={trip.slug} trip={trip} index={i} />
-            ))}
-          </div>
-        ) : (
-          <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center space-y-4">
-            <h2 className="font-heading font-bold text-2xl text-[#111827]">
-              Bespoke {title} Departures Available
-            </h2>
-            <p className="text-sm text-[#374151] max-w-xl mx-auto">
-              Our Thamel logistics desk organizes custom guided departures across this corridor year-round. Explore all open routes or request a tailored itinerary.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-              <Link
-                href="/destinations"
-                className="group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-[#3f6e15]/25 bg-white pl-5 pr-2 py-2 text-[13px] font-semibold text-[#111827] shadow-[0_6px_18px_-10px_rgba(28,25,23,0.22)] transition-all duration-200 hover:border-[#3f6e15] hover:bg-[#3f6e15] hover:text-white hover:shadow-[0_12px_26px_-10px_rgba(63,110,21,0.42)] active:scale-[0.98]"
-              >
-                <span>Browse All Destinations</span>
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#3f6e15]/10 text-[#3f6e15] transition-all duration-200 group-hover:bg-white/20 group-hover:text-white group-hover:translate-x-0.5">
+          ) : (
+            <div className="rounded-[14px] border border-[#e7e3dc] bg-white p-10 text-center space-y-4">
+              <h2 className="font-heading font-bold text-2xl uppercase tracking-tight text-[#102019]">
+                Bespoke {title} Departures Available
+              </h2>
+              <p className="text-sm text-[#57534e] max-w-xl mx-auto leading-relaxed">
+                Our Thamel operations desk organizes private and small-group
+                departures across this corridor year-round. Explore all open
+                routes or request a custom itinerary.
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <Link
+                  href="/destinations"
+                  className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-[#e7e3dc] bg-[#faf8f4] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#102019] hover:border-[#f7841e] hover:text-[#f7841e] transition-colors"
+                >
+                  <span>Browse All Destinations</span>
                   <ArrowRight className="w-3.5 h-3.5 stroke-[2]" />
-                </span>
-              </Link>
-              <Link
-                href="/contact"
-                className="rounded-full bg-[#3f6e15] hover:bg-[#315710] px-5 py-2.5 text-sm font-semibold text-white transition-colors"
-              >
-                Request Custom Route
-              </Link>
+                </Link>
+                <Link
+                  href="/contact"
+                  className="rounded-[10px] bg-[#f7841e] hover:bg-[#de7110] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors"
+                >
+                  Request Custom Route
+                </Link>
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
 
-        {/* Custom Route Callout */}
-        <section className="rounded-2xl border border-[#e7e3dc] bg-white p-6 sm:p-8 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-1.5 max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3f6e15]">
-              Thamel Operations Desk · Direct Planning
-            </p>
-            <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#111827]">
-              Need a Custom Paced Itinerary in {title}?
-            </h2>
-            <p className="text-sm text-[#374151] leading-relaxed">
-              Every trek is led by licensed Nepali mountain guides with flexible acclimatization days, permit handling, and private departures built around your dates.
-            </p>
-          </div>
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#3f6e15] hover:bg-[#315710] px-6 py-3 text-sm font-semibold text-white shrink-0 transition-colors"
-          >
-            <span>Plan Custom Expedition</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </section>
+        <RegionSeoContentSection regionName={title} seoContent={seoContent} />
       </div>
-
-      <RegionSeoContentSection regionName={title} seoContent={seoContent} />
     </div>
   );
 }

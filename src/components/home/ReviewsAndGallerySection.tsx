@@ -402,21 +402,31 @@ export default function ReviewsAndGallerySection({
         )}
 
         {/* Authentic Trail Photo Gallery */}
-        <div className="mt-14 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
-            <h3 className="font-heading text-xl font-semibold text-[#102019]">
-              On the trail across Nepal
+        <div className="mt-16 pt-14 border-t border-[#e8e3da] space-y-8">
+          <div className="text-center max-w-2xl mx-auto">
+            <div
+              className="inline-flex items-center justify-center gap-1.5 mb-3.5"
+              aria-hidden="true"
+            >
+              <span className="h-[3px] w-8 rounded-full bg-[#102019]" />
+              <span className="h-[3px] w-8 rounded-full bg-[#f7841e]" />
+            </div>
+
+            <h3 className="font-heading text-2xl sm:text-3xl lg:text-[38px] font-semibold tracking-tight leading-[1.12]">
+              <span className="text-[#102019]">On the trail across </span>
+              <span className="text-[#f7841e]">Nepal</span>
             </h3>
-            <span className="text-xs text-[#6b665f]">
+
+            <p className="mt-3 text-[14.5px] sm:text-[15.5px] text-[#57534e] leading-relaxed">
               Field photography from Khumbu, Annapurna, Manaslu &amp; Mustang
-            </span>
+            </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 auto-rows-[145px] sm:auto-rows-[210px]">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 auto-rows-[150px] sm:auto-rows-[210px]">
             {TRAIL_GALLERY.map((photo, idx) => (
               <div
                 key={photo.src}
-                className={`relative rounded-[14px] overflow-hidden border border-[#e3ddd3] bg-[#102019] ${
+                className={`group relative rounded-[14px] overflow-hidden border border-[#e3ddd3] hover:border-[#f7841e]/55 bg-[#102019] shadow-[0_4px_14px_rgba(16,32,25,0.06)] transition-colors duration-300 ${
                   idx === 0 ? "col-span-2 row-span-2" : ""
                 }`}
               >
@@ -429,21 +439,17 @@ export default function ReviewsAndGallerySection({
                       ? "(max-width: 1024px) 100vw, 50vw"
                       : "(max-width: 1024px) 50vw, 25vw"
                   }
-                  className="object-cover object-center"
+                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-20 pointer-events-none"
-                  style={{
-                    background:
-                      "linear-gradient(to top, rgba(16,32,25,0.78) 0%, transparent 100%)",
-                  }}
+                  className="absolute inset-x-0 bottom-0 h-24 pointer-events-none bg-gradient-to-t from-[#091e15]/88 via-[#091e15]/35 to-transparent"
                 />
-                <div className="absolute bottom-3 left-3 right-3 flex items-baseline justify-between gap-2 text-white">
-                  <span className="text-xs sm:text-[13px] font-medium truncate">
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 text-white">
+                  <span className="text-xs sm:text-[13.5px] font-semibold tracking-tight truncate">
                     {photo.location}
                   </span>
-                  <span className="text-[11px] font-mono text-white/85 tabular-nums shrink-0">
+                  <span className="rounded-[6px] border border-white/15 bg-[#091e15]/75 backdrop-blur-xs px-2 py-0.5 text-[11px] font-mono font-semibold text-[#f7841e] tabular-nums shrink-0">
                     {photo.elevation}
                   </span>
                 </div>

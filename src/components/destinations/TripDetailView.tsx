@@ -683,7 +683,7 @@ export function TripDetailView({
         }
       },
       {
-        rootMargin: "-84px 0px -60% 0px",
+        rootMargin: "-144px 0px -55% 0px",
         threshold: 0.05,
       }
     );
@@ -1183,7 +1183,7 @@ export function TripDetailView({
       <div className="relative z-20 bg-[#fcfbf9] shadow-[0_-8px_30px_rgba(9,30,21,0.18)]">
       {/* 2. STICKY SECTION SUB-NAVIGATION WITH RATING + CTA */}
       <div id="trip-subnav-sentinel" aria-hidden="true" className="h-0 w-full" />
-      <div className="sticky top-0 z-40 border-b border-[#e7e3dc] bg-white shadow-[0_2px_10px_rgba(16,32,25,0.04)]">
+      <div className="sticky top-[72px] lg:top-[78px] z-40 border-b border-[#e7e3dc] bg-white/98 backdrop-blur-sm shadow-[0_2px_10px_rgba(16,32,25,0.04)]">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex min-w-0 flex-1 items-center gap-4 sm:gap-6 overflow-x-auto no-scrollbar">
             {sections.map((s) => {
@@ -1280,7 +1280,7 @@ export function TripDetailView({
 
           {/* SECTION 2: MAJOR HIGHLIGHTS (CLEAN EDITORIAL LIST) */}
           {trip.highlights.length > 0 && (
-            <section id="highlights" className="scroll-mt-28 lg:scroll-mt-20">
+            <section id="highlights" className="scroll-mt-[136px] lg:scroll-mt-[144px]">
               <div className="rounded-[12px] border border-[#e7e3dc] bg-white p-6 sm:p-8 shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
                 <h2 className="font-heading text-xl sm:text-[24px] uppercase tracking-wide text-[#102019] font-bold">
                   Major Highlights
@@ -1314,7 +1314,7 @@ export function TripDetailView({
           )}
 
           {/* SECTION 3: TRIP OVERVIEW */}
-          <section id="overview" className="scroll-mt-28 lg:scroll-mt-20">
+          <section id="overview" className="scroll-mt-[136px] lg:scroll-mt-[144px]">
             <div className="rounded-[12px] border border-[#e7e3dc] bg-white p-6 sm:p-8 shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="font-heading text-xl sm:text-[24px] uppercase tracking-wide text-[#102019] font-bold">
@@ -1350,13 +1350,13 @@ export function TripDetailView({
           </section>
 
           {/* WHY CHOOSE THIS TREK & ADMIN OVERVIEW CUSTOM SECTIONS */}
-          <div id="why-choose" className="scroll-mt-28 lg:scroll-mt-20 space-y-6">
+          <div id="why-choose" className="scroll-mt-[136px] lg:scroll-mt-[144px] space-y-6">
             {overviewCustomSections.map(renderCustomSection)}
           </div>
 
           {/* SECTION 4: UNIFIED ITINERARY ACCORDION + ADMIN CUSTOM SECTIONS */}
           {trip.itinerary.length > 0 && (
-            <section id="itinerary" className="scroll-mt-28 lg:scroll-mt-20 space-y-6">
+            <section id="itinerary" className="scroll-mt-[136px] lg:scroll-mt-[144px] space-y-6">
               <div className="rounded-[12px] border border-[#e7e3dc] bg-white p-6 sm:p-8 shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#efece6] pb-4">
                   <div className="flex items-baseline gap-3">
@@ -1578,7 +1578,7 @@ export function TripDetailView({
 
           {/* SECTION 5: ROUTE MAP, VIDEO & ELEVATION PROFILE */}
           {(Boolean(trip.mapImage) || profile.length > 1) && (
-            <section id="map" className="scroll-mt-28 lg:scroll-mt-20">
+            <section id="map" className="scroll-mt-[136px] lg:scroll-mt-[144px]">
               <div className="rounded-[16px] border border-[#e7e3dc] bg-white p-6 sm:p-8 shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#efece6] pb-4">
                   <h2 className="font-heading text-2xl sm:text-[28px] text-[#102019] font-semibold tracking-tight">
@@ -1650,7 +1650,7 @@ export function TripDetailView({
           )}
 
           {/* SECTION 6: TRIP COST & GROUP DATES */}
-          <section id="cost" className="scroll-mt-28 lg:scroll-mt-20">
+          <section id="cost" className="scroll-mt-[136px] lg:scroll-mt-[144px]">
             <div className="rounded-[16px] border border-[#e7e3dc] bg-white p-6 sm:p-8 shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#efece6] pb-4">
                 <h2 className="font-heading text-2xl sm:text-[28px] text-[#102019] font-semibold tracking-tight">
@@ -1869,7 +1869,7 @@ export function TripDetailView({
 
           {/* SECTION 7: INCLUDES */}
           {(trip.includeGroups.length > 0 || trip.includes.length > 0) && (
-            <section id="includes" className="scroll-mt-28 lg:scroll-mt-20">
+            <section id="includes" className="scroll-mt-[136px] lg:scroll-mt-[144px]">
               <div className="rounded-[16px] border border-[#e7e3dc] bg-white p-6 sm:p-8 shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-6">
                 <div className="flex items-center justify-between gap-3 border-b border-[#efece6] pb-4">
                   <div className="flex items-center gap-3">
@@ -1955,7 +1955,7 @@ export function TripDetailView({
 
           {/* SECTION 8: EXCLUDES (Semantic Red — No Pink/Rose) */}
           {(trip.excludeGroups.length > 0 || trip.excludes.length > 0) && (
-            <section id="excludes" className="scroll-mt-28 lg:scroll-mt-20">
+            <section id="excludes" className="scroll-mt-[136px] lg:scroll-mt-[144px]">
               <div className="rounded-[16px] border border-[#e7e3dc] bg-white p-6 sm:p-8 shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-6">
                 <div className="flex items-center justify-between gap-3 border-b border-[#efece6] pb-4">
                   <div className="flex items-center gap-3">
@@ -2025,7 +2025,7 @@ export function TripDetailView({
 
           {/* SECTION 9: TREKKING ESSENTIALS (8 CANONICAL SEO GUIDES + ADMIN TOPICS, SSR-MOUNTED) */}
           {resolvedEssentialGuides.length > 0 && (
-            <section id="know-before-you-go" className="scroll-mt-28 lg:scroll-mt-20">
+            <section id="know-before-you-go" className="scroll-mt-[136px] lg:scroll-mt-[144px]">
               <div className="rounded-[16px] border border-[#e7e3dc] bg-white p-6 sm:p-8 shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#efece6] pb-4">
                   <div>
@@ -2107,7 +2107,7 @@ export function TripDetailView({
 
           {/* SECTION 10: PACKING LIST & ADMIN BOTTOM SECTIONS */}
           {(resolvedGearList.length > 0 || bottomCustomSections.length > 0) && (
-            <section id="packing-list" className="scroll-mt-28 lg:scroll-mt-20 space-y-6">
+            <section id="packing-list" className="scroll-mt-[136px] lg:scroll-mt-[144px] space-y-6">
               {resolvedGearList.length > 0 && (
                 <div className="rounded-[16px] border border-[#e7e3dc] bg-white p-6 sm:p-8 shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-5">
                   <div className="flex items-center gap-3 pb-4 border-b border-[#efece6]">
@@ -2142,7 +2142,7 @@ export function TripDetailView({
 
           {/* SECTION 11: FREQUENTLY ASKED QUESTIONS */}
           {trip.faqs.length > 0 && (
-            <section id="faqs" className="scroll-mt-28 lg:scroll-mt-20">
+            <section id="faqs" className="scroll-mt-[136px] lg:scroll-mt-[144px]">
               <div className="rounded-[16px] border border-[#e7e3dc] bg-white p-6 sm:p-8 shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-5">
                 <div className="flex items-center gap-3 pb-4 border-b border-[#efece6]">
                   <span className="grid h-9 w-9 place-items-center rounded-[10px] bg-[#f7841e]/10 text-[#f7841e] shrink-0">
@@ -2175,7 +2175,7 @@ export function TripDetailView({
           )}
 
           {/* SECTION 12: TRAVELLER REVIEWS */}
-          <section id="reviews" className="scroll-mt-28 lg:scroll-mt-20">
+          <section id="reviews" className="scroll-mt-[136px] lg:scroll-mt-[144px]">
             <div className="rounded-[16px] border border-[#e7e3dc] bg-white p-6 sm:p-8 shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#efece6]">
                 <h2 className="font-heading text-2xl sm:text-[28px] text-[#102019] font-semibold tracking-tight">
@@ -2277,7 +2277,7 @@ export function TripDetailView({
         {/* RIGHT SIDEBAR: Sticky Booking Panel + Direct Assistance */}
         <aside
           id="booking"
-          className="min-w-0 scroll-mt-28 lg:scroll-mt-20 lg:sticky lg:top-[76px] lg:self-start lg:max-h-[calc(100vh-92px)] lg:overflow-y-auto no-scrollbar"
+          className="min-w-0 scroll-mt-[136px] lg:scroll-mt-[144px] lg:sticky lg:top-[142px] lg:self-start lg:max-h-[calc(100vh-156px)] lg:overflow-y-auto no-scrollbar"
         >
           <BookingPanel trip={trip} whatsappNumber={whatsappNumber} />
 

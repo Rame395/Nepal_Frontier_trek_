@@ -10,6 +10,7 @@ import {
   getHomeReviews,
   getPublishedJournalPosts,
   getPublishedTrips,
+  getSiteSettings,
 } from "@/lib/data";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -18,19 +19,21 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [allTrips, homeReviews, taxonomy, journalPosts] = await Promise.all([
-    getPublishedTrips(),
-    getHomeReviews(),
-    getDestinationTaxonomy(),
-    getPublishedJournalPosts(),
-  ]);
+  const [allTrips, homeReviews, taxonomy, journalPosts, settings] =
+    await Promise.all([
+      getPublishedTrips(),
+      getHomeReviews(),
+      getDestinationTaxonomy(),
+      getPublishedJournalPosts(),
+      getSiteSettings(),
+    ]);
 
   return (
     <div className="flex flex-col w-full relative">
       {/* 1. Hero Section */}
-      <Hero />
+      <Hero slides={settings.heroSlides} />
 
-      <div className="relative z-20 bg-[#fcfbf9] shadow-[0_-12px_40px_rgba(9,30,21,0.22)]">
+      <div className="relative bg-[#fcfbf9]">
         {/* 2. Featured Trekking Regions & Packages */}
         <FeaturedRegionsAndPackages
           trips={allTrips}

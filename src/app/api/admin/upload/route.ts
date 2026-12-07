@@ -5,7 +5,7 @@ import { NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/auth/guards";
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
-const ALLOWED_FOLDERS = new Set(["trips", "maps", "blog", "reviews", "legal", "team"]);
+const ALLOWED_FOLDERS = new Set(["trips", "maps", "blog", "reviews", "legal", "team", "hero"]);
 
 function detectImageExtension(
   buffer: Buffer,
@@ -19,7 +19,14 @@ function detectImageExtension(
     buffer[1] === 0xd8 &&
     buffer[2] === 0xff
   ) {
-    if (mime && mime !== "image/jpeg" && mime !== "image/jpg") return null;
+    if (
+      mime &&
+      mime !== "image/jpeg" &&
+      mime !== "image/jpg" &&
+      mime !== "image/pjpeg"
+    ) {
+      return null;
+    }
     return ".jpg";
   }
 
@@ -66,7 +73,7 @@ export async function POST(request: Request) {
 
     if (!ALLOWED_FOLDERS.has(folder)) {
       return NextResponse.json(
-        { ok: false, error: 'Invalid upload folder. Allowed: "trips", "maps", "blog", "reviews", "legal", "team".' },
+        { ok: false, error: 'Invalid upload folder. Allowed: "trips", "maps", "blog", "reviews", "legal", "team", "hero".' },
         { status: 400 }
       );
     }

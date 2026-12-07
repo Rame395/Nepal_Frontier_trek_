@@ -93,9 +93,9 @@ export default function AdminTripsClient({
   const [q, setQ] = useState("");
   const [countryFilter, setCountryFilter] = useState("all");
   const [categoryFilter, setCategoryFilter] = useState("all");
-  const [statusFilter, setStatusFilter] = useState<"all" | "published" | "draft">(
-    "all"
-  );
+  const [statusFilter, setStatusFilter] = useState<
+    "all" | "published" | "draft" | "bestsellers"
+  >("all");
   const [busyId, setBusyId] = useState<string | null>(null);
   const [statusMsg, setStatusMsg] = useState<{
     type: "ok" | "err";
@@ -105,13 +105,16 @@ export default function AdminTripsClient({
 
   const filteredTrips = useMemo(() => {
     const query = q.trim().toLowerCase();
-    return trips.filter((t) => {
+    const list = trips.filter((t) => {
       if (countryFilter !== "all" && t.country !== countryFilter) return false;
       if (categoryFilter !== "all" && !t.categories.includes(categoryFilter)) {
         return false;
       }
       if (statusFilter === "published" && !t.isPublished) return false;
       if (statusFilter === "draft" && t.isPublished) return false;
+      if (statusFilter === "bestsellers" && !t.isTopTrek && !t.isFeatured) {
+        return false;
+      }
       if (
         query &&
         !`${t.name} ${t.slug} ${t.area} ${t.country}`.toLowerCase().includes(query)
@@ -120,6 +123,23 @@ export default function AdminTripsClient({
       }
       return true;
     });
+
+    if (statusFilter === "bestsellers") {
+      return [...list].sort((a, b) => {
+        if (Boolean(a.isTopTrek) !== Boolean(b.isTopTrek)) {
+          return a.isTopTrek ? -1 : 1;
+        }
+        if (a.isFeatured !== b.isFeatured) {
+          return a.isFeatured ? -1 : 1;
+        }
+        const rankA = a.featuredOrder > 0 ? a.featuredOrder : 999;
+        const rankB = b.featuredOrder > 0 ? b.featuredOrder : 999;
+        if (rankA !== rankB) return rankA - rankB;
+        return a.name.localeCompare(b.name);
+      });
+    }
+
+    return list;
   }, [trips, q, countryFilter, categoryFilter, statusFilter]);
 
   const countryNameMap = useMemo(
@@ -149,7 +169,12 @@ export default function AdminTripsClient({
 
   async function handleQuickPatch(
     id: string,
-    patch: { isPublished?: boolean; isFeatured?: boolean; isTopTrek?: boolean }
+    patch: {
+      isPublished?: boolean;
+      isFeatured?: boolean;
+      isTopTrek?: boolean;
+      featuredOrder?: number;
+    }
   ) {
     if (!canWrite) return;
     setBusyId(id);
@@ -313,13 +338,16 @@ export default function AdminTripsClient({
           aria-label="Filter by status"
           value={statusFilter}
           onChange={(e) =>
-            setStatusFilter(e.target.value as "all" | "published" | "draft")
+            setStatusFilter(
+              e.target.value as "all" | "published" | "draft" | "bestsellers"
+            )
           }
           className="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
         >
           <option value="all">All Statuses</option>
           <option value="published">Published Only</option>
           <option value="draft">Drafts Only</option>
+          <option value="bestsellers">Best Sellers (Homepage Order)</option>
         </select>
       </div>
 
@@ -364,7 +392,7 @@ export default function AdminTripsClient({
                 <th className="pb-3 pr-4">Specs &amp; Content</th>
                 <th className="pb-3 pr-4">Tariff</th>
                 <th className="pb-3 pr-4">Visibility</th>
-                <th className="pb-3 pr-4">Featured</th>
+                <th className="pb-3 pr-4">Homepage &amp; Order</th>
                 <th className="pb-3 text-right">Actions</th>
               </tr>
             </thead>
@@ -477,7 +505,7 @@ export default function AdminTripsClient({
                         onClick={() =>
                           handleQuickPatch(t.id, { isTopTrek: !t.isTopTrek })
                         }
-                        title="Include in Top Treks in Nepal homepage tab"
+                        title="Prioritize in Our Best-Selling Packages on homepage"
                         className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold cursor-pointer disabled:opacity-60 ${
                           t.isTopTrek
                             ? "border-emerald-200 bg-emerald-50 text-[#3f6e15]"
@@ -485,8 +513,40 @@ export default function AdminTripsClient({
                         }`}
                       >
                         <Mountain className="h-3 w-3" />
-                        <span>Top Trek</span>
+                        <span>Best Seller</span>
                       </button>
+
+                      <label
+                        title="Homepage display order (1, 2, 3…; 0 = auto)"
+                        className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600"
+                      >
+                        <span>#</span>
+                        <input
+                          key={`${t.id}-${t.featuredOrder}`}
+                          type="number"
+                          min={0}
+                          max={999}
+                          disabled={!canWrite || busyId === t.id}
+                          defaultValue={t.featuredOrder}
+                          onBlur={(e) => {
+                            const parsed = Number.parseInt(e.target.value, 10);
+                            if (Number.isNaN(parsed)) return;
+                            const clamped = Math.max(0, Math.min(999, parsed));
+                            if (clamped !== t.featuredOrder) {
+                              void handleQuickPatch(t.id, {
+                                featuredOrder: clamped,
+                              });
+                            }
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter") {
+                              e.currentTarget.blur();
+                            }
+                          }}
+                          aria-label={`Homepage display order for ${t.name}`}
+                          className="w-10 bg-transparent font-mono text-xs font-semibold text-[#1c1917] focus:outline-none text-center tabular-nums"
+                        />
+                      </label>
                     </div>
                   </td>
                   <td className="py-3.5 text-right whitespace-nowrap">

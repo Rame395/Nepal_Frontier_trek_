@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 
 interface HighlightItem {
   id: string;
+  tag: string;
   title: string;
   description: string;
   icon: ReactNode;
@@ -163,28 +164,89 @@ function DirectPricingIcon() {
   );
 }
 
+function TrailPacingIcon() {
+  return (
+    <svg
+      viewBox="0 0 40 40"
+      className="w-10 h-10 shrink-0"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient
+          id="nft-pace-orange"
+          x1="4"
+          y1="4"
+          x2="36"
+          y2="36"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#fb923c" />
+          <stop offset="100%" stopColor="#ea580c" />
+        </linearGradient>
+      </defs>
+      <circle cx="20" cy="20" r="16" fill="url(#nft-pace-orange)" />
+      <circle
+        cx="20"
+        cy="20"
+        r="13.5"
+        stroke="#ffedd5"
+        strokeOpacity="0.45"
+        strokeWidth="1"
+      />
+      {/* Outer compass tick dots */}
+      <circle cx="20" cy="7.5" r="1.3" fill="#ffffff" />
+      <circle cx="20" cy="32.5" r="1.3" fill="#fed7aa" />
+      <circle cx="7.5" cy="20" r="1.3" fill="#fed7aa" />
+      <circle cx="32.5" cy="20" r="1.3" fill="#fed7aa" />
+      {/* Dual-tone expedition compass needle */}
+      <path d="M26.5 13.5L22.2 22.2L17.8 17.8L26.5 13.5Z" fill="#ffffff" />
+      <path d="M13.5 26.5L17.8 17.8L22.2 22.2L13.5 26.5Z" fill="#102019" />
+      <circle cx="20" cy="20" r="2" fill="#fde047" stroke="#102019" strokeWidth="1" />
+    </svg>
+  );
+}
+
 const HIGHLIGHTS: HighlightItem[] = [
   {
     id: "safety-rescue",
+    tag: "Oximeter & inReach",
     title: "24/7 Safety & Rescue",
     description:
-      "Daily oximeter checks, Garmin inReach tracking, and direct Thamel rescue dispatch.",
+      "Daily altitude oximeter checks, Garmin inReach satellite tracking, and direct Thamel rescue dispatch.",
     icon: <SafetyRescueIcon />,
   },
   {
     id: "sherpa-guides",
-    title: "Native Sherpa Guides",
+    tag: "Licensed & Insured",
+    title: "Licensed Local Guides",
     description:
-      "Licensed, year-round salaried guides born in Solukhumbu, Langtang, and Gorkha.",
+      "Year-round salaried lead guides born in Solukhumbu, Langtang, and Gorkha with wilderness first-aid training.",
     icon: <SherpaGuidesIcon />,
   },
   {
     id: "direct-pricing",
+    tag: "0% Agency Markup",
     title: "Direct Local Pricing",
     description:
-      "Itemized USD rates straight from our Kathmandu desk—zero agency markups.",
+      "Itemized USD rates straight from our Kathmandu desk with all permits and local taxes clearly listed.",
     icon: <DirectPricingIcon />,
   },
+  {
+    id: "custom-pace",
+    tag: "Private & Small Group",
+    title: "Flexible Trail Pacing",
+    description:
+      "Extra acclimatization days, preferred teahouse rooms, and daily schedules adjusted cleanly to your comfort.",
+    icon: <TrailPacingIcon />,
+  },
+];
+
+const METRICS = [
+  { value: "Since 2012", label: "Kathmandu Operations" },
+  { value: "4,800+", label: "Treks & Expeditions" },
+  { value: "100%", label: "Salaried Local Crew" },
+  { value: "Direct", label: "Thamel Desk Pricing" },
 ];
 
 function TopographicPattern() {
@@ -199,27 +261,47 @@ function TopographicPattern() {
         className="w-full h-full"
         fill="none"
       >
-        <g stroke="#d4cbb9" strokeWidth="1.1" opacity="0.45">
-          {/* Upper-left ridge contours */}
+        <g stroke="#d4cbb9" strokeWidth="1.1" opacity="0.42">
           <path d="M-80 180 C60 110 190 95 310 155 C410 205 470 300 390 385 C305 475 130 445 -60 490" />
           <path d="M-90 225 C45 155 170 145 270 195 C355 235 405 310 340 375 C270 445 115 415 -75 450" />
           <path d="M-95 270 C35 205 145 195 225 235 C295 270 335 320 285 368 C230 420 100 385 -85 412" />
-          <ellipse cx="145" cy="295" rx="95" ry="48" transform="rotate(-12 145 295)" />
-          <ellipse cx="148" cy="296" rx="52" ry="25" transform="rotate(-12 148 296)" />
+          <ellipse
+            cx="145"
+            cy="295"
+            rx="95"
+            ry="48"
+            transform="rotate(-12 145 295)"
+          />
+          <ellipse
+            cx="148"
+            cy="296"
+            rx="52"
+            ry="25"
+            transform="rotate(-12 148 296)"
+          />
 
-          {/* Center-to-right Himalayan pass contours */}
           <path d="M520 -40 C610 110 740 165 920 145 C1110 124 1270 25 1500 95" />
           <path d="M580 -35 C655 85 775 130 935 112 C1095 95 1245 15 1485 65" />
           <path d="M645 -30 C710 60 815 95 950 80 C1085 66 1225 8 1470 38" />
 
-          {/* Lower-right valley saddle contours */}
           <path d="M880 940 C930 780 1045 660 1210 640 C1340 624 1435 675 1520 650" />
           <path d="M940 945 C985 805 1085 705 1230 688 C1345 674 1435 715 1515 696" />
           <path d="M1005 950 C1045 830 1130 748 1255 735 C1355 724 1435 755 1510 742" />
-          <ellipse cx="1290" cy="835" rx="135" ry="62" transform="rotate(8 1290 835)" />
-          <ellipse cx="1292" cy="836" rx="76" ry="34" transform="rotate(8 1292 836)" />
+          <ellipse
+            cx="1290"
+            cy="835"
+            rx="135"
+            ry="62"
+            transform="rotate(8 1290 835)"
+          />
+          <ellipse
+            cx="1292"
+            cy="836"
+            rx="76"
+            ry="34"
+            transform="rotate(8 1292 836)"
+          />
 
-          {/* Mid-field subtle elevation sweep */}
           <path d="M460 560 C630 515 790 545 960 485 C1130 425 1295 360 1510 410" />
           <path d="M490 615 C655 570 810 595 985 535 C1155 478 1310 415 1515 462" />
           <path d="M-40 720 C140 675 305 710 475 765 C650 822 775 815 910 880" />
@@ -234,51 +316,74 @@ export default function WhyChooseUs() {
     <section
       id="why-nepal-frontier-trek"
       aria-label="Why trek with Nepal Frontier Trek"
-      className="relative w-full bg-[#f4f0e8] py-14 sm:py-16 lg:py-20 border-b border-[#dfd7c9]"
+      className="relative w-full bg-[#f4f0e8] py-16 lg:py-24 border-b border-[#dfd7c9]"
     >
       <TopographicPattern />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        {/* Concise Left Column */}
-        <div className="lg:col-span-5 space-y-5 lg:pt-2">
-          <div className="space-y-3">
-            <p className="font-mono text-[11.5px] font-semibold tracking-[0.06em] uppercase text-[#f7841e]">
-              Field Operations · Thamel, Kathmandu
-            </p>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+        {/* Left Column: Balanced Editorial Story + Trust Metrics + Dual Actions */}
+        <div className="lg:col-span-5 flex flex-col justify-between gap-8">
+          <div className="space-y-5">
+            <div className="space-y-3">
+              <div className="flex items-center gap-2.5">
+                <div className="inline-flex items-center gap-1" aria-hidden="true">
+                  <span className="h-[3px] w-6 rounded-full bg-[#102019]" />
+                  <span className="h-[3px] w-6 rounded-full bg-[#f7841e]" />
+                </div>
+                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#b85605]">
+                  Field Operations · Thamel, Kathmandu
+                </p>
+              </div>
 
-            <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.02em] leading-[1.08] text-[#102019]">
-              Why Nepal Frontier
-            </h2>
+              <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight leading-[1.08]">
+                <span className="text-[#102019]">Why Nepal </span>
+                <span className="text-[#f7841e]">Frontier</span>
+              </h2>
+            </div>
+
+            <p className="text-[15px] leading-[1.7] text-[#57534e]">
+              Private and small-group treks across Nepal, Tibet, and Bhutan—run
+              directly from our Kathmandu headquarters with seasoned local
+              mountain leaders, rigorous altitude safety, and transparent pricing.
+            </p>
           </div>
 
-          <p className="text-[15px] leading-[1.7] text-[#57534e]">
-            Private, fully supported treks across Nepal, Tibet, and
-            Bhutan—operated directly from our Kathmandu office with native
-            Sherpa guides and transparent local pricing.
-          </p>
+          {/* 2x2 Operational Proof Grid */}
+          <div className="rounded-[14px] border border-[#dcd4c6] bg-[#dcd4c6] overflow-hidden grid grid-cols-2 gap-px">
+            {METRICS.map((metric) => (
+              <div key={metric.value} className="bg-[#fcfbf8] p-4 sm:p-5">
+                <p className="font-heading text-2xl sm:text-[26px] font-semibold text-[#102019] leading-none tabular-nums">
+                  {metric.value}
+                </p>
+                <p className="mt-1.5 text-xs font-medium text-[#57534e]">
+                  {metric.label}
+                </p>
+              </div>
+            ))}
+          </div>
 
-          <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11.5px] font-medium text-[#57534e] pt-1">
-            <span>Est. 2012</span>
-            <span aria-hidden="true">·</span>
-            <span>4,800+ Treks</span>
-            <span aria-hidden="true">·</span>
-            <span>TAAN, NMA &amp; NTB Licensed</span>
-          </p>
-
-          <div className="pt-1">
+          {/* Primary & Secondary Actions */}
+          <div className="flex flex-wrap items-center gap-4">
             <Link
               href="/about"
-              className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#f7841e] hover:bg-[#de7110] text-white px-5 py-2.5 text-sm font-semibold transition-colors shadow-[0_2px_10px_rgba(247,132,30,0.18)]"
+              className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#f7841e] hover:bg-[#de7110] text-white px-5 py-3 text-sm font-semibold transition-colors shadow-[0_2px_10px_rgba(247,132,30,0.18)]"
             >
               <span>About our Kathmandu team</span>
               <ArrowUpRight className="w-4 h-4 stroke-[2]" />
             </Link>
+
+            <Link
+              href="/legal-documents"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#102019] hover:text-[#f7841e] underline underline-offset-4 decoration-[#102019]/25 hover:decoration-[#f7841e] transition-colors"
+            >
+              <span>Verify licenses &amp; permits</span>
+            </Link>
           </div>
         </div>
 
-        {/* Right Column: Anchor Photograph + 3 Multi-Color Highlight Cards */}
-        <div className="lg:col-span-7 space-y-5">
-          <div className="relative rounded-[14px] overflow-hidden border border-[#d6cdbe] bg-[#102019] aspect-[16/9] sm:aspect-[21/10]">
+        {/* Right Column: Basecamp Anchor Photo + Full-Color 2x2 Pillar Cards */}
+        <div className="lg:col-span-7 space-y-4">
+          <div className="relative rounded-[16px] overflow-hidden border border-[#d6cdbe] bg-[#102019] aspect-[16/9] sm:aspect-[21/10] shadow-xs">
             <Image
               src="/images/home-camp.jpg"
               alt="Glowing expedition tents at Khumbu Glacier camp beneath Mount Everest at dusk"
@@ -288,28 +393,40 @@ export default function WhyChooseUs() {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#102019]/65 via-transparent to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#102019]/75 via-[#102019]/10 to-transparent"
             />
-            <span className="absolute bottom-3 left-3 rounded-[6px] bg-[#102019]/78 backdrop-blur-xs border border-white/15 px-3 py-1 font-mono text-[11px] text-white/95">
-              KHUMBU GLACIER CAMP · 5,364 M
-            </span>
+            <div className="absolute inset-x-4 bottom-3 flex flex-wrap items-center justify-between gap-2">
+              <span className="rounded-[6px] bg-[#102019]/80 backdrop-blur-xs border border-white/15 px-2.5 py-1 font-mono text-[11px] font-medium text-white/95 tabular-nums">
+                KHUMBU GLACIER CAMP · 5,364 M
+              </span>
+              <span className="hidden sm:inline-flex rounded-[6px] bg-[#102019]/80 backdrop-blur-xs border border-white/15 px-2.5 py-1 text-[11px] font-medium text-white/90">
+                TAAN · NMA · NTB Licensed
+              </span>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {HIGHLIGHTS.map((item) => (
               <article
                 key={item.id}
-                className="rounded-[12px] bg-[#fcfbf8] border border-[#d8d0c2] p-4 sm:p-5 shadow-[0_2px_10px_rgba(16,32,25,0.04)] hover:border-[#f7841e]/45 transition-colors flex flex-col"
+                className="group rounded-[14px] bg-[#fcfbf8] border border-[#dcd4c6] p-5 shadow-[0_2px_10px_rgba(16,32,25,0.03)] hover:border-[#f7841e]/55 hover:shadow-[0_10px_24px_rgba(16,32,25,0.07)] transition-all duration-200 flex flex-col justify-between"
               >
-                <div className="mb-3">{item.icon}</div>
+                <div>
+                  <div className="flex items-center justify-between gap-3 mb-3.5">
+                    {item.icon}
+                    <span className="rounded-full bg-[#f4f0e8] px-2.5 py-0.5 text-[11px] font-medium text-[#57534e]">
+                      {item.tag}
+                    </span>
+                  </div>
 
-                <h3 className="font-heading text-[16.5px] font-semibold leading-snug text-[#102019]">
-                  {item.title}
-                </h3>
+                  <h3 className="font-heading text-[18px] font-semibold leading-snug text-[#102019]">
+                    {item.title}
+                  </h3>
 
-                <p className="mt-1.5 text-[13.5px] leading-[1.6] text-[#57534e]">
-                  {item.description}
-                </p>
+                  <p className="mt-1.5 text-[13.5px] leading-[1.6] text-[#57534e]">
+                    {item.description}
+                  </p>
+                </div>
               </article>
             ))}
           </div>

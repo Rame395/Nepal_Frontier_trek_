@@ -5,24 +5,32 @@ import { useMemo, useState } from "react";
 import { AdminRole } from "@prisma/client";
 import {
   AlertTriangle,
+  ArrowDown,
+  ArrowUp,
   ArrowUpRight,
   Building2,
   CheckCircle2,
   Globe,
+  ImagePlus,
+  Images,
+  Loader2,
   Mail,
   MapPin,
   Megaphone,
   MessageCircle,
   Phone,
+  Plus,
   Save,
   Share2,
   ShieldCheck,
+  Trash2,
   X,
 } from "lucide-react";
 import AdminShell from "@/components/admin/AdminShell";
+import { HERO_SLIDES } from "@/data/hero-slides";
 import { authFetch } from "@/lib/auth/client";
 import type { AdminPermission } from "@/lib/auth/guards";
-import type { SiteSettingDTO } from "@/lib/types";
+import type { HeroSlideDTO, SiteSettingDTO } from "@/lib/types";
 
 function formatWhatsappHref(num?: string | null): string {
   const digits = (num ?? "").replace(/[^\d]/g, "");
@@ -62,6 +70,17 @@ export default function AdminCompanyClient({
     announcementActive: Boolean(initialSettings.announcementActive),
     announcementBanner: initialSettings.announcementBanner ?? "",
   });
+
+  const [heroSlides, setHeroSlides] = useState<HeroSlideDTO[]>(
+    initialSettings.heroSlides && initialSettings.heroSlides.length > 0
+      ? initialSettings.heroSlides
+      : HERO_SLIDES
+  );
+  const [uploadingSlideIdx, setUploadingSlideIdx] = useState<number | null>(null);
+  const [slideFeedback, setSlideFeedback] = useState<{
+    type: "ok" | "err";
+    text: string;
+  } | null>(null);
 
   const [saving, setSaving] = useState(false);
   const [statusMsg, setStatusMsg] = useState<{
@@ -160,8 +179,21 @@ export default function AdminCompanyClient({
 
     setSaving(true);
     setStatusMsg(null);
+    setSlideFeedback(null);
 
     try {
+      const normalizedSlides = heroSlides
+        .filter(
+          (s) => s.title.trim().length > 0 && s.image.trim().length > 0
+        )
+        .map((s) => ({
+          ...s,
+          alt: s.alt?.trim() || s.title.trim(),
+          category: s.category?.trim() || "Himalayan Trek",
+          availability: s.availability?.trim() || "Departures Open",
+          href: s.href?.trim() || "/destinations",
+        }));
+
       const res = await authFetch("/api/admin/company", {
         method: "PATCH",
         body: JSON.stringify({
@@ -183,6 +215,7 @@ export default function AdminCompanyClient({
           tripadvisorUrl: form.tripadvisorUrl,
           announcementBanner: form.announcementBanner,
           announcementActive: form.announcementActive,
+          heroSlides: normalizedSlides,
         }),
       });
 
@@ -192,17 +225,17 @@ export default function AdminCompanyClient({
       };
 
       if (!res.ok || !json.ok) {
-        setStatusMsg({
-          type: "err",
-          text: json.error || "Could not save company & social settings.",
-        });
+        const errText =
+          json.error || "Could not save company & social settings.";
+        setStatusMsg({ type: "err", text: errText });
+        setSlideFeedback({ type: "err", text: errText });
         return;
       }
 
-      setStatusMsg({
-        type: "ok",
-        text: "Company profile, office details, WhatsApp numbers, and social channels updated across the site.",
-      });
+      const okText =
+        "Company profile, office details, WhatsApp numbers, social channels, and Hero slides saved.";
+      setStatusMsg({ type: "ok", text: okText });
+      setSlideFeedback({ type: "ok", text: "Hero slides saved and published." });
     } catch {
       setStatusMsg({
         type: "err",
@@ -739,6 +772,18 @@ export default function AdminCompanyClient({
             </div>
           </div>
 
+          {slideFeedback && (
+            <div
+              className={`rounded-xl border px-4 py-3 text-xs font-medium ${
+                slideFeedback.type === "ok"
+                  ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                  : "border-rose-200 bg-rose-50 text-rose-800"
+              }`}
+            >
+              {slideFeedback.text}
+            </div>
+          )}
+
           {canWrite && (
             <div className="flex justify-end pt-2">
               <button
@@ -749,6 +794,496 @@ export default function AdminCompanyClient({
                 <Save className="h-3.5 w-3.5" />
                 <span>
                   {saving ? "Saving..." : "Save Company & Social Details"}
+                </span>
+              </button>
+            </div>
+          )}
+        </section>
+
+        {/* Section 5: Homepage Hero Slides */}
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div className="flex items-center gap-2.5">
+              <div className="h-9 w-9 rounded-xl bg-amber-50 text-[#f7841e] flex items-center justify-center">
+                <Images className="h-4.5 w-4.5" />
+              </div>
+              <div>
+                <h2 className="font-heading text-xl font-bold text-[#1c1917]">
+                  Homepage Hero Slides
+                </h2>
+                <p className="text-xs text-[#57534d]">
+                  Upload hero photos, edit titles &amp; elevations, and link to any trekking route (up to 4 shown in the bottom dock).
+                </p>
+              </div>
+            </div>
+
+            {canWrite && heroSlides.length < 8 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setHeroSlides((prev) => [
+                    ...prev,
+                    {
+                      id: `slide-${Date.now()}`,
+                      image: "/images/hero/hero-everest-sunset.jpg",
+                      alt: "Himalayan trekking route",
+                      category: "Classic Trekking",
+                      availability: "2026–2027 Departures Open",
+                      title: "New Himalayan Trek",
+                      shortLabel: "Himalayan Trek",
+                      elevation: "4,500 M",
+                      duration: "12 Days",
+                      difficulty: "Moderate",
+                      priceFrom: "From $1,150",
+                      href: "/destinations",
+                      skyTone: "dark",
+                    },
+                  ])
+                }
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#3f6e15]/30 bg-[#e9f5dc] px-4 py-2 text-xs font-bold text-[#315710] hover:bg-[#3f6e15] hover:text-white transition-colors cursor-pointer"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                <span>Add Hero Slide</span>
+              </button>
+            )}
+          </div>
+
+          <div className="space-y-4">
+            {heroSlides.map((slide, idx) => (
+              <div
+                key={slide.id}
+                className="rounded-xl border border-slate-200 bg-[#f8fafc] p-4 space-y-4"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#3f6e15]">
+                    Slide #{idx + 1}
+                  </span>
+
+                  {canWrite && (
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={idx === 0}
+                        onClick={() =>
+                          setHeroSlides((prev) => {
+                            if (idx === 0) return prev;
+                            const next = [...prev];
+                            [next[idx - 1], next[idx]] = [
+                              next[idx],
+                              next[idx - 1],
+                            ];
+                            return next;
+                          })
+                        }
+                        title="Move up"
+                        className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 hover:text-[#1c1917] disabled:opacity-40 cursor-pointer"
+                      >
+                        <ArrowUp className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={idx === heroSlides.length - 1}
+                        onClick={() =>
+                          setHeroSlides((prev) => {
+                            if (idx >= prev.length - 1) return prev;
+                            const next = [...prev];
+                            [next[idx], next[idx + 1]] = [
+                              next[idx + 1],
+                              next[idx],
+                            ];
+                            return next;
+                          })
+                        }
+                        title="Move down"
+                        className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 hover:text-[#1c1917] disabled:opacity-40 cursor-pointer"
+                      >
+                        <ArrowDown className="h-3.5 w-3.5" />
+                      </button>
+                      {heroSlides.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setHeroSlides((prev) =>
+                              prev.filter((_, i) => i !== idx)
+                            )
+                          }
+                          title="Remove slide"
+                          className="rounded-lg border border-rose-200 bg-white p-1.5 text-rose-600 hover:bg-rose-50 cursor-pointer"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-4 items-start">
+                  {/* Preview & Upload */}
+                  <div className="space-y-2">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-900">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={slide.image}
+                        alt={slide.alt || slide.title}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    {canWrite && (
+                      <label className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-[#1c1917] hover:border-[#3f6e15] hover:text-[#3f6e15] transition-colors cursor-pointer">
+                        {uploadingSlideIdx === idx ? (
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        ) : (
+                          <ImagePlus className="h-3.5 w-3.5" />
+                        )}
+                        <span>
+                          {uploadingSlideIdx === idx
+                            ? "Uploading..."
+                            : "Upload Photo"}
+                        </span>
+                        <input
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp"
+                          className="sr-only"
+                          disabled={uploadingSlideIdx !== null}
+                          onChange={async (e) => {
+                            const file = e.target.files?.[0];
+                            e.target.value = "";
+                            if (!file) return;
+                            setUploadingSlideIdx(idx);
+                            setStatusMsg(null);
+                            setSlideFeedback(null);
+                            try {
+                              const fd = new FormData();
+                              fd.append("file", file);
+                              fd.append("folder", "hero");
+                              const res = await authFetch("/api/admin/upload", {
+                                method: "POST",
+                                body: fd,
+                              });
+                              const data = (await res
+                                .json()
+                                .catch(() => ({}))) as {
+                                ok?: boolean;
+                                url?: string;
+                                error?: string;
+                              };
+                              if (!res.ok || !data.ok || !data.url) {
+                                const errText =
+                                  data.error ||
+                                  `Could not upload hero image (HTTP ${res.status}).`;
+                                setStatusMsg({ type: "err", text: errText });
+                                setSlideFeedback({ type: "err", text: errText });
+                                return;
+                              }
+                              const uploadedUrl = data.url;
+                              setHeroSlides((prev) =>
+                                prev.map((item, i) =>
+                                  i === idx
+                                    ? { ...item, image: uploadedUrl }
+                                    : item
+                                )
+                              );
+                              setSlideFeedback({
+                                type: "ok",
+                                text: `Photo uploaded for Slide #${idx + 1}. Click "Save Company, Social & Hero Slides" below to publish it to the homepage.`,
+                              });
+                            } catch {
+                              const netErr = "Network error uploading hero image.";
+                              setStatusMsg({ type: "err", text: netErr });
+                              setSlideFeedback({ type: "err", text: netErr });
+                            } finally {
+                              setUploadingSlideIdx(null);
+                            }
+                          }}
+                        />
+                      </label>
+                    )}
+                    <p className="text-[11px] text-[#57534d] text-center">
+                      JPG, PNG, or WebP · Max 5 MB
+                    </p>
+                  </div>
+
+                  {/* Fields */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                        Trek Title
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        disabled={!canWrite}
+                        value={slide.title}
+                        onChange={(e) =>
+                          setHeroSlides((prev) =>
+                            prev.map((item, i) =>
+                              i === idx
+                                ? { ...item, title: e.target.value }
+                                : item
+                            )
+                          )
+                        }
+                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                        Elevation Label
+                      </label>
+                      <input
+                        type="text"
+                        disabled={!canWrite}
+                        value={slide.elevation}
+                        onChange={(e) =>
+                          setHeroSlides((prev) =>
+                            prev.map((item, i) =>
+                              i === idx
+                                ? { ...item, elevation: e.target.value }
+                                : item
+                            )
+                          )
+                        }
+                        placeholder="5,364 M"
+                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                        Short Thumbnail Label
+                      </label>
+                      <input
+                        type="text"
+                        disabled={!canWrite}
+                        value={slide.shortLabel ?? ""}
+                        onChange={(e) =>
+                          setHeroSlides((prev) =>
+                            prev.map((item, i) =>
+                              i === idx
+                                ? { ...item, shortLabel: e.target.value }
+                                : item
+                            )
+                          )
+                        }
+                        placeholder="e.g. Gokyo Lakes"
+                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                        Duration (Quick Stat)
+                      </label>
+                      <input
+                        type="text"
+                        disabled={!canWrite}
+                        value={slide.duration ?? ""}
+                        onChange={(e) =>
+                          setHeroSlides((prev) =>
+                            prev.map((item, i) =>
+                              i === idx
+                                ? { ...item, duration: e.target.value }
+                                : item
+                            )
+                          )
+                        }
+                        placeholder="12–14 Days"
+                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                        Difficulty (Quick Stat)
+                      </label>
+                      <input
+                        type="text"
+                        disabled={!canWrite}
+                        value={slide.difficulty ?? ""}
+                        onChange={(e) =>
+                          setHeroSlides((prev) =>
+                            prev.map((item, i) =>
+                              i === idx
+                                ? { ...item, difficulty: e.target.value }
+                                : item
+                            )
+                          )
+                        }
+                        placeholder="Moderate–Challenging"
+                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                        Starting Price (Quick Stat)
+                      </label>
+                      <input
+                        type="text"
+                        disabled={!canWrite}
+                        value={slide.priceFrom ?? ""}
+                        onChange={(e) =>
+                          setHeroSlides((prev) =>
+                            prev.map((item, i) =>
+                              i === idx
+                                ? { ...item, priceFrom: e.target.value }
+                                : item
+                            )
+                          )
+                        }
+                        placeholder="From $1,150"
+                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                        Category Badge
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        disabled={!canWrite}
+                        value={slide.category}
+                        onChange={(e) =>
+                          setHeroSlides((prev) =>
+                            prev.map((item, i) =>
+                              i === idx
+                                ? { ...item, category: e.target.value }
+                                : item
+                            )
+                          )
+                        }
+                        placeholder="Classic Trekking"
+                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                        Availability / Subtitle
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        disabled={!canWrite}
+                        value={slide.availability}
+                        onChange={(e) =>
+                          setHeroSlides((prev) =>
+                            prev.map((item, i) =>
+                              i === idx
+                                ? { ...item, availability: e.target.value }
+                                : item
+                            )
+                          )
+                        }
+                        placeholder="2026–2027 Departures Open"
+                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                        Destination Link
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        disabled={!canWrite}
+                        value={slide.href}
+                        onChange={(e) =>
+                          setHeroSlides((prev) =>
+                            prev.map((item, i) =>
+                              i === idx
+                                ? { ...item, href: e.target.value }
+                                : item
+                            )
+                          )
+                        }
+                        placeholder="/destinations/everest-base-camp-trek"
+                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                        Image Path / URL
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        disabled={!canWrite}
+                        value={slide.image}
+                        onChange={(e) =>
+                          setHeroSlides((prev) =>
+                            prev.map((item, i) =>
+                              i === idx
+                                ? { ...item, image: e.target.value }
+                                : item
+                            )
+                          )
+                        }
+                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                        Sky Tone (Navbar Contrast)
+                      </label>
+                      <select
+                        disabled={!canWrite}
+                        value={slide.skyTone ?? "light"}
+                        onChange={(e) =>
+                          setHeroSlides((prev) =>
+                            prev.map((item, i) =>
+                              i === idx
+                                ? {
+                                    ...item,
+                                    skyTone:
+                                      e.target.value === "dark"
+                                        ? "dark"
+                                        : "light",
+                                  }
+                                : item
+                            )
+                          )
+                        }
+                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                      >
+                        <option value="light">Light Sky (Dark Text)</option>
+                        <option value="dark">Dark Sky (White Text)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {slideFeedback && (
+            <div
+              className={`rounded-xl border px-4 py-3 text-xs font-medium ${
+                slideFeedback.type === "ok"
+                  ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                  : "border-rose-200 bg-rose-50 text-rose-800"
+              }`}
+            >
+              {slideFeedback.text}
+            </div>
+          )}
+
+          {canWrite && (
+            <div className="flex justify-end pt-2">
+              <button
+                type="submit"
+                disabled={saving}
+                className="inline-flex items-center gap-2 rounded-full bg-[#3f6e15] hover:bg-[#315710] disabled:opacity-60 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors cursor-pointer"
+              >
+                <Save className="h-3.5 w-3.5" />
+                <span>
+                  {saving ? "Saving..." : "Save Company, Social & Hero Slides"}
                 </span>
               </button>
             </div>

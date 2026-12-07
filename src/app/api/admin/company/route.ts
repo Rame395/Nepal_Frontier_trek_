@@ -29,6 +29,25 @@ const optionalUrl = (max: number) =>
       .optional()
   );
 
+const heroSlideSchema = z.object({
+  id: z.string().trim().min(1).max(80),
+  image: z.string().trim().min(1, "Slide image is required").max(300),
+  mobileImage: optionalText(300),
+  alt: z.string().trim().min(2).max(240),
+  category: z.string().trim().min(1).max(80),
+  availability: z.string().trim().min(1).max(120),
+  title: z.string().trim().min(2, "Slide title is required").max(120),
+  shortLabel: optionalText(60),
+  elevation: z.string().trim().max(40).default(""),
+  duration: optionalText(60),
+  difficulty: optionalText(60),
+  priceFrom: optionalText(60),
+  href: z.string().trim().min(1).max(200),
+  mapX: z.number().min(0).max(1000).optional(),
+  mapY: z.number().min(0).max(592).optional(),
+  skyTone: z.enum(["light", "dark"]).optional().default("light"),
+});
+
 const companyPatchSchema = z.object({
   siteName: z.string().trim().min(2, "Company name is required").max(120),
   tagline: z.string().trim().min(2, "Tagline is required").max(200),
@@ -52,6 +71,7 @@ const companyPatchSchema = z.object({
   tripadvisorUrl: optionalUrl(300),
   announcementBanner: optionalText(280),
   announcementActive: z.boolean(),
+  heroSlides: z.array(heroSlideSchema).min(1).max(8).optional(),
 });
 
 export async function GET(request: Request) {
@@ -103,6 +123,7 @@ export async function PATCH(request: Request) {
         tripadvisorUrl: d.tripadvisorUrl ?? null,
         announcementBanner: d.announcementBanner ?? null,
         announcementActive: d.announcementActive,
+        ...(d.heroSlides !== undefined ? { heroSlides: d.heroSlides } : {}),
       },
       create: {
         id: "default",
@@ -124,16 +145,26 @@ export async function PATCH(request: Request) {
         tripadvisorUrl: d.tripadvisorUrl ?? null,
         announcementBanner: d.announcementBanner ?? null,
         announcementActive: d.announcementActive,
+        ...(d.heroSlides !== undefined ? { heroSlides: d.heroSlides } : {}),
       },
     });
 
-    revalidateSeoAndSettings(["/contact", "/about", "/destinations", "/journal"]);
+    revalidateSeoAndSettings(["/", "/contact", "/about", "/destinations", "/journal"]);
 
     return NextResponse.json({ ok: true, settings });
   } catch (err) {
     console.error("PATCH /api/admin/company failed:", err);
+    const detail =
+      process.env.NODE_ENV !== "production" && err instanceof Error
+        ? err.message.split("\n")[0]?.slice(0, 180)
+        : null;
     return NextResponse.json(
-      { ok: false, error: "Could not save company & social settings." },
+      {
+        ok: false,
+        error: detail
+          ? `Could not save company & social settings (${detail}).`
+          : "Could not save company & social settings.",
+      },
       { status: 500 }
     );
   }

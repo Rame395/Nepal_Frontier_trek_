@@ -1,5 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import prisma from "@/lib/prisma";
+import { HERO_SLIDES } from "@/data/hero-slides";
 import { normalizeReviewSource } from "@/lib/review-utils";
 import {
   parseCustomSections,
@@ -11,6 +12,7 @@ import type {
   ComparableTripDTO,
   DestinationTaxonomyDTO,
   ExpeditionObjectiveDTO,
+  HeroSlideDTO,
   JournalPostDTO,
   LegalDocumentDTO,
   NavTripDTO,
@@ -21,6 +23,68 @@ import type {
   TripDTO,
   TripReviewDTO,
 } from "@/lib/types";
+
+function parseHeroSlides(raw: unknown): HeroSlideDTO[] {
+  if (!Array.isArray(raw)) return HERO_SLIDES;
+  const parsed: HeroSlideDTO[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue;
+    const r = item as Record<string, unknown>;
+    const image = typeof r.image === "string" ? r.image.trim() : "";
+    const title = typeof r.title === "string" ? r.title.trim() : "";
+    if (!image || !title) continue;
+    parsed.push({
+      id:
+        typeof r.id === "string" && r.id.trim()
+          ? r.id.trim()
+          : `slide-${parsed.length + 1}`,
+      image,
+      mobileImage:
+        typeof r.mobileImage === "string" && r.mobileImage.trim()
+          ? r.mobileImage.trim()
+          : undefined,
+      alt:
+        typeof r.alt === "string" && r.alt.trim() ? r.alt.trim() : title,
+      category:
+        typeof r.category === "string" && r.category.trim()
+          ? r.category.trim()
+          : "Himalayan Trek",
+      availability:
+        typeof r.availability === "string" && r.availability.trim()
+          ? r.availability.trim()
+          : "Departures Open",
+      title,
+      shortLabel:
+        typeof r.shortLabel === "string" && r.shortLabel.trim()
+          ? r.shortLabel.trim()
+          : undefined,
+      elevation:
+        typeof r.elevation === "string" && r.elevation.trim()
+          ? r.elevation.trim()
+          : "",
+      duration:
+        typeof r.duration === "string" && r.duration.trim()
+          ? r.duration.trim()
+          : undefined,
+      difficulty:
+        typeof r.difficulty === "string" && r.difficulty.trim()
+          ? r.difficulty.trim()
+          : undefined,
+      priceFrom:
+        typeof r.priceFrom === "string" && r.priceFrom.trim()
+          ? r.priceFrom.trim()
+          : undefined,
+      href:
+        typeof r.href === "string" && r.href.trim()
+          ? r.href.trim()
+          : "/destinations",
+      mapX: typeof r.mapX === "number" ? r.mapX : undefined,
+      mapY: typeof r.mapY === "number" ? r.mapY : undefined,
+      skyTone: r.skyTone === "dark" ? "dark" : "light",
+    });
+  }
+  return parsed.length > 0 ? parsed : HERO_SLIDES;
+}
 
 const DEFAULT_SITE_SETTINGS: SiteSettingDTO = {
   id: "default",
@@ -55,6 +119,7 @@ const DEFAULT_SITE_SETTINGS: SiteSettingDTO = {
   defaultMetaDescription:
     "Licensed Kathmandu Sherpa guides leading Everest Base Camp, Annapurna Circuit, Manaslu, Langtang, Tibet & Bhutan treks. Transparent pricing, acclimatization-first itineraries, and 24/7 mountain safety.",
   defaultOgImage: "/images/trips/hero-ama-dablam.jpg",
+  heroSlides: HERO_SLIDES,
 };
 
 type PrismaTripFull = NonNullable<
@@ -225,6 +290,7 @@ export async function getSiteSettings(): Promise<SiteSettingDTO> {
     defaultMetaTitle: row.defaultMetaTitle,
     defaultMetaDescription: row.defaultMetaDescription,
     defaultOgImage: row.defaultOgImage,
+    heroSlides: parseHeroSlides(row.heroSlides),
   };
 }
 
