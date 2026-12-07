@@ -20,8 +20,8 @@ import type {
   TripCategoryDTO,
 } from "@/lib/types";
 
-type ActiveDesktopMenu = "treks" | "activities" | "company" | null;
-type MobileSection = "treks" | "activities" | "company" | null;
+type ActiveDesktopMenu = "treks" | "activities" | "destinations" | "company" | null;
+type MobileSection = "treks" | "activities" | "destinations" | "company" | null;
 
 const PRIORITY_TREK_ORDER: readonly string[] = [
   "everest-base-camp-trek",
@@ -94,6 +94,14 @@ export function Nav({
     taxonomy && taxonomy.categories.length > 0
       ? taxonomy.categories
       : FALLBACK_CATEGORIES;
+  const countries = useMemo(
+    () => taxonomy?.countries ?? [],
+    [taxonomy]
+  );
+  const otherCountries = useMemo(
+    () => countries.filter((c) => c.slug !== "nepal"),
+    [countries]
+  );
   const regions = taxonomy ? taxonomy.regions : FALLBACK_REGIONS;
   const nepalRegions = useMemo(
     () => regions.filter((r) => r.countrySlug === "nepal"),
@@ -361,14 +369,80 @@ export function Nav({
             </button>
 
             {/* 4. Destinations */}
-            <Link
-              href="/destinations"
-              onClick={closeAllMenus}
-              onMouseEnter={scheduleCloseMenu}
-              className={navLinkClass(false, isDestinationsActive)}
-            >
-              <span>Destinations</span>
-            </Link>
+            <div className="relative flex items-center">
+              <button
+                type="button"
+                onMouseEnter={() => openMenu("destinations")}
+                onFocus={() => openMenu("destinations")}
+                onClick={() =>
+                  setActiveMenu((m) =>
+                    m === "destinations" ? null : "destinations"
+                  )
+                }
+                aria-expanded={activeMenu === "destinations"}
+                className={navLinkClass(
+                  activeMenu === "destinations",
+                  isDestinationsActive
+                )}
+              >
+                <span>Destinations</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 opacity-75 transition-transform duration-150 ${
+                    activeMenu === "destinations" ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {activeMenu === "destinations" && (
+                <div
+                  onMouseEnter={() => openMenu("destinations")}
+                  className="absolute left-0 top-full pt-2 w-80 z-50"
+                >
+                  <div className="rounded-[12px] border border-[#e3ddd3] bg-white p-2 shadow-lg">
+                    {countries.length > 0 ? (
+                      <div className="space-y-0.5">
+                        {countries.map((country) => (
+                          <Link
+                            key={country.id}
+                            href={`/destinations/country/${encodeURIComponent(
+                              country.slug
+                            )}`}
+                            onClick={closeAllMenus}
+                            className="group flex items-center justify-between gap-3 rounded-[8px] px-3.5 py-2.5 hover:bg-[#faf8f4] transition-colors"
+                          >
+                            <div className="min-w-0">
+                              <div className="text-[13.5px] font-semibold text-[#102019] group-hover:text-[#f7841e] transition-colors">
+                                {country.name}
+                              </div>
+                              {country.blurb && (
+                                <p className="mt-0.5 truncate text-[12px] text-[#57534e]">
+                                  {country.blurb}
+                                </p>
+                              )}
+                            </div>
+                            <ChevronRight className="w-3.5 h-3.5 text-[#9ca8a1] group-hover:text-[#f7841e] shrink-0" />
+                          </Link>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="px-3.5 py-2.5 text-[12.5px] text-[#57534e]">
+                        No active destination countries configured yet.
+                      </p>
+                    )}
+                    <div className="mt-1.5 border-t border-[#e3ddd3] pt-1.5">
+                      <Link
+                        href="/destinations"
+                        onClick={closeAllMenus}
+                        className="flex items-center justify-between rounded-[8px] px-3.5 py-2 text-[13px] font-semibold text-[#113224] hover:bg-[#faf8f4] hover:text-[#f7841e] transition-colors"
+                      >
+                        <span>Explore All Destinations</span>
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
 
             {/* 5. Blog */}
             <Link
@@ -680,20 +754,18 @@ export function Nav({
                   <div className="mt-auto pt-4 flex items-center justify-between gap-3 border-t border-[#e3ddd3] text-[12.5px] text-[#57534e]">
                     <div className="flex items-center gap-3 font-medium">
                       <span className="text-[#6b665f]">Also explore</span>
-                      <Link
-                        href="/destinations/country/tibet"
-                        onClick={closeAllMenus}
-                        className="hover:text-[#f7841e]"
-                      >
-                        Tibet
-                      </Link>
-                      <Link
-                        href="/destinations/country/bhutan"
-                        onClick={closeAllMenus}
-                        className="hover:text-[#f7841e]"
-                      >
-                        Bhutan
-                      </Link>
+                      {otherCountries.map((country) => (
+                        <Link
+                          key={country.id}
+                          href={`/destinations/country/${encodeURIComponent(
+                            country.slug
+                          )}`}
+                          onClick={closeAllMenus}
+                          className="hover:text-[#f7841e]"
+                        >
+                          {country.name}
+                        </Link>
+                      ))}
                       <Link
                         href="/destinations"
                         onClick={closeAllMenus}
@@ -998,23 +1070,23 @@ export function Nav({
                       );
                     })}
 
-                    <div className="flex items-center gap-3 pt-1 text-[12.5px] text-[#4e5e56]">
-                      <span>Also explore:</span>
-                      <Link
-                        href="/destinations/country/tibet"
-                        onClick={closeAllMenus}
-                        className="font-semibold text-[#113224]"
-                      >
-                        Tibet
-                      </Link>
-                      <Link
-                        href="/destinations/country/bhutan"
-                        onClick={closeAllMenus}
-                        className="font-semibold text-[#113224]"
-                      >
-                        Bhutan
-                      </Link>
-                    </div>
+                    {otherCountries.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-3 pt-1 text-[12.5px] text-[#4e5e56]">
+                        <span>Also explore:</span>
+                        {otherCountries.map((country) => (
+                          <Link
+                            key={country.id}
+                            href={`/destinations/country/${encodeURIComponent(
+                              country.slug
+                            )}`}
+                            onClick={closeAllMenus}
+                            className="font-semibold text-[#113224]"
+                          >
+                            {country.name}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
@@ -1066,16 +1138,51 @@ export function Nav({
                 )}
               </div>
 
-              {/* Mobile Direct Destinations Link */}
+              {/* Mobile Accordion 3: Destinations */}
               <div>
-                <Link
-                  href="/destinations"
-                  onClick={closeAllMenus}
-                  className="flex w-full min-h-[44px] items-center justify-between py-2.5 text-left text-[14px] font-semibold text-[#102019] hover:text-[#113224]"
+                <button
+                  type="button"
+                  onClick={() =>
+                    setMobileSection((s) =>
+                      s === "destinations" ? null : "destinations"
+                    )
+                  }
+                  className="flex w-full min-h-[44px] items-center justify-between py-2.5 text-left text-[14px] font-semibold text-[#102019]"
                 >
                   <span>Destinations</span>
-                  <ChevronRight className="w-4 h-4 text-[#4e5e56]" />
-                </Link>
+                  <ChevronDown
+                    className={`w-4 h-4 ${
+                      mobileSection === "destinations"
+                        ? "rotate-180 text-[#f7841e]"
+                        : "text-[#4e5e56]"
+                    }`}
+                  />
+                </button>
+                {mobileSection === "destinations" && (
+                  <div className="pb-3 space-y-0.5">
+                    {countries.map((country) => (
+                      <Link
+                        key={country.id}
+                        href={`/destinations/country/${encodeURIComponent(
+                          country.slug
+                        )}`}
+                        onClick={closeAllMenus}
+                        className="flex items-center justify-between rounded-md px-3 py-2 text-[13.5px] font-medium text-[#37463e] hover:bg-[#f7f6f2] hover:text-[#113224]"
+                      >
+                        <span>{country.name}</span>
+                        <ChevronRight className="w-3.5 h-3.5 text-[#9ca8a1]" />
+                      </Link>
+                    ))}
+                    <Link
+                      href="/destinations"
+                      onClick={closeAllMenus}
+                      className="mt-1 inline-flex items-center gap-1.5 px-3 py-2 text-[13px] font-semibold text-[#113224]"
+                    >
+                      <span>Explore All Destinations</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                )}
               </div>
 
               {/* Mobile Direct Blog Link */}
