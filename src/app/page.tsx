@@ -28,10 +28,19 @@ export default async function HomePage() {
       getSiteSettings(),
     ]);
 
+  const heroTrips = allTrips.map((t) => ({
+    slug: t.slug,
+    name: t.name,
+    days: t.days,
+    seasonMonths: t.seasonMonths,
+    altitudes: t.itinerary.map((d) => d.altitude),
+    cardImage: t.gallery.find((img) => img && img !== t.image) ?? t.image,
+  }));
+
   return (
-    <div className="flex flex-col w-full relative">
+    <div className="flex flex-col w-full relative overflow-x-clip">
       {/* 1. Hero Section */}
-      <Hero slides={settings.heroSlides} />
+      <Hero slides={settings.heroSlides} trips={heroTrips} />
 
       <div className="relative bg-[#fcfbf9]">
         {/* 2. Featured Trekking Regions & Packages */}

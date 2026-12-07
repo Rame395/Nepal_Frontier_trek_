@@ -110,6 +110,7 @@ export default function AdminTaxonomyClient({
       if (json.regions) setRegions(json.regions);
     }
     router.refresh();
+    return res.ok && json.ok ? json : null;
   }
 
   function switchTab(nextTab: TabKey) {
@@ -231,7 +232,11 @@ export default function AdminTaxonomyClient({
         method,
         body: JSON.stringify(payload),
       });
-      const json = (await res.json()) as { ok: boolean; error?: string };
+      const json = (await res.json()) as {
+        ok: boolean;
+        error?: string;
+        region?: { id: string };
+      };
       if (!res.ok || !json.ok) {
         setStatusMsg({
           type: "err",
@@ -240,8 +245,31 @@ export default function AdminTaxonomyClient({
         return;
       }
 
-      await reloadTaxonomy();
-      resetForm();
+      const refreshed = await reloadTaxonomy();
+      if (tab === "regions") {
+        const savedId = json.region?.id ?? form.id;
+        const savedRegion = refreshed?.regions?.find((r) => r.id === savedId);
+        if (savedRegion) {
+          setForm({
+            id: savedRegion.id,
+            name: savedRegion.name,
+            slug: savedRegion.slug,
+            blurb: savedRegion.blurb,
+            heroImage: savedRegion.heroImage,
+            seoContent: savedRegion.seoContent ?? "",
+            metaTitle: savedRegion.metaTitle ?? "",
+            metaDescription: savedRegion.metaDescription ?? "",
+            focusKeyword: savedRegion.focusKeyword ?? "",
+            sortOrder: String(savedRegion.sortOrder),
+            isActive: savedRegion.isActive,
+            groupByRegion: false,
+            countryId: savedRegion.countryId,
+          });
+          setSlugTouched(true);
+        }
+      } else {
+        resetForm();
+      }
       setStatusMsg({
         type: "ok",
         text: isEdit
@@ -332,7 +360,7 @@ export default function AdminTaxonomyClient({
         <Link
           href="/destinations"
           target="_blank"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#3f6e15] hover:border-[#3f6e15] transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[#e2dfd7] bg-white px-4 py-2 text-sm font-medium text-[#f7841e] hover:border-[#f7841e] transition-colors"
         >
           <span>Preview Catalog</span>
           <ArrowUpRight className="h-4 w-4" />
@@ -340,14 +368,14 @@ export default function AdminTaxonomyClient({
       }
     >
       {/* 3-Tab Switcher */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-4">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[#e2dfd7] pb-4">
         <button
           type="button"
           onClick={() => switchTab("countries")}
           className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold cursor-pointer transition-colors ${
             tab === "countries"
-              ? "bg-[#3f6e15] text-white shadow-xs"
-              : "border border-slate-200 bg-white text-[#57534d] hover:border-[#3f6e15] hover:text-[#3f6e15]"
+              ? "bg-[#f7841e] text-white shadow-xs"
+              : "border border-[#e2dfd7] bg-white text-[#4e5e56] hover:border-[#f7841e] hover:text-[#f7841e]"
           }`}
         >
           <Globe2 className="h-4 w-4" />
@@ -356,7 +384,7 @@ export default function AdminTaxonomyClient({
             className={`rounded-full px-2 py-0.5 text-xs tabular-nums ${
               tab === "countries"
                 ? "bg-white/20 text-white"
-                : "bg-slate-100 text-slate-600"
+                : "bg-[#f2efe9] text-[#4e5e56]"
             }`}
           >
             {countries.length}
@@ -368,8 +396,8 @@ export default function AdminTaxonomyClient({
           onClick={() => switchTab("categories")}
           className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold cursor-pointer transition-colors ${
             tab === "categories"
-              ? "bg-[#3f6e15] text-white shadow-xs"
-              : "border border-slate-200 bg-white text-[#57534d] hover:border-[#3f6e15] hover:text-[#3f6e15]"
+              ? "bg-[#f7841e] text-white shadow-xs"
+              : "border border-[#e2dfd7] bg-white text-[#4e5e56] hover:border-[#f7841e] hover:text-[#f7841e]"
           }`}
         >
           <Layers className="h-4 w-4" />
@@ -378,7 +406,7 @@ export default function AdminTaxonomyClient({
             className={`rounded-full px-2 py-0.5 text-xs tabular-nums ${
               tab === "categories"
                 ? "bg-white/20 text-white"
-                : "bg-slate-100 text-slate-600"
+                : "bg-[#f2efe9] text-[#4e5e56]"
             }`}
           >
             {categories.length}
@@ -390,8 +418,8 @@ export default function AdminTaxonomyClient({
           onClick={() => switchTab("regions")}
           className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold cursor-pointer transition-colors ${
             tab === "regions"
-              ? "bg-[#3f6e15] text-white shadow-xs"
-              : "border border-slate-200 bg-white text-[#57534d] hover:border-[#3f6e15] hover:text-[#3f6e15]"
+              ? "bg-[#f7841e] text-white shadow-xs"
+              : "border border-[#e2dfd7] bg-white text-[#4e5e56] hover:border-[#f7841e] hover:text-[#f7841e]"
           }`}
         >
           <MapPin className="h-4 w-4" />
@@ -400,7 +428,7 @@ export default function AdminTaxonomyClient({
             className={`rounded-full px-2 py-0.5 text-xs tabular-nums ${
               tab === "regions"
                 ? "bg-white/20 text-white"
-                : "bg-slate-100 text-slate-600"
+                : "bg-[#f2efe9] text-[#4e5e56]"
             }`}
           >
             {regions.length}
@@ -420,7 +448,7 @@ export default function AdminTaxonomyClient({
           <button
             type="button"
             onClick={() => setStatusMsg(null)}
-            className="text-slate-500 hover:text-slate-900 cursor-pointer"
+            className="text-[#4e5e56] hover:text-slate-900 cursor-pointer"
             aria-label="Dismiss message"
           >
             <X className="h-4 w-4" />
@@ -436,16 +464,16 @@ export default function AdminTaxonomyClient({
         }
       >
         {/* Add / Edit Form Panel */}
-        <section className="w-full rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-5 self-start">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 className="font-heading font-bold text-xl text-[#1c1917]">
+        <section className="w-full rounded-2xl border border-[#e2dfd7] bg-white p-6 shadow-xs space-y-5 self-start">
+          <div className="flex items-center justify-between border-b border-[#eae6dd] pb-3">
+            <h2 className="font-heading font-bold text-xl text-[#102019]">
               {form.id ? `Edit ${singularLabel}` : `Add ${singularLabel}`}
             </h2>
             {form.id && (
               <button
                 type="button"
                 onClick={resetForm}
-                className="text-xs font-semibold text-[#3f6e15] hover:underline cursor-pointer"
+                className="text-xs font-semibold text-[#f7841e] hover:underline cursor-pointer"
               >
                 Cancel Edit
               </button>
@@ -453,7 +481,7 @@ export default function AdminTaxonomyClient({
           </div>
 
           {!canWrite ? (
-            <p className="text-sm text-[#57534d] leading-relaxed">
+            <p className="text-sm text-[#4e5e56] leading-relaxed">
               Your role has read-only access to destinations taxonomy. Contact a Super Admin or Editor to add or modify entries.
             </p>
           ) : tab === "regions" ? (
@@ -462,7 +490,7 @@ export default function AdminTaxonomyClient({
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#102019] mb-1.5">
                         Parent Country
                       </label>
                       <select
@@ -474,7 +502,7 @@ export default function AdminTaxonomyClient({
                             countryId: e.target.value,
                           }))
                         }
-                        className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+                        className="w-full rounded-none border border-[#d2cec4] bg-white px-3.5 py-2.5 text-sm text-[#102019] focus:border-[#f7841e] focus:outline-none focus:ring-2 focus:ring-[#f7841e]/15"
                       >
                         {countries.map((c) => (
                           <option key={c.id} value={c.id}>
@@ -485,7 +513,7 @@ export default function AdminTaxonomyClient({
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#102019] mb-1.5">
                         Display Name
                       </label>
                       <input
@@ -501,14 +529,14 @@ export default function AdminTaxonomyClient({
                             slug: slugTouched ? prev.slug : slugifyClient(name),
                           }));
                         }}
-                        className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] placeholder:text-slate-400 focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+                        className="w-full rounded-none border border-[#d2cec4] bg-white px-3.5 py-2.5 text-sm text-[#102019] placeholder:text-[#4e5e56]/75 focus:border-[#f7841e] focus:outline-none focus:ring-2 focus:ring-[#f7841e]/15"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#102019] mb-1.5">
                         URL / Filter Slug
                       </label>
                       <input
@@ -523,12 +551,12 @@ export default function AdminTaxonomyClient({
                             slug: slugifyClient(e.target.value),
                           }));
                         }}
-                        className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-xs text-[#3f6e15] placeholder:text-slate-400 focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+                        className="w-full rounded-none border border-[#d2cec4] bg-white px-3.5 py-2.5 font-mono text-xs text-[#f7841e] placeholder:text-[#4e5e56]/75 focus:border-[#f7841e] focus:outline-none focus:ring-2 focus:ring-[#f7841e]/15"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#102019] mb-1.5">
                         Banner Image Path / URL
                       </label>
                       <input
@@ -541,7 +569,7 @@ export default function AdminTaxonomyClient({
                             heroImage: e.target.value,
                           }))
                         }
-                        className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-xs text-[#1c1917] focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+                        className="w-full rounded-none border border-[#d2cec4] bg-white px-3.5 py-2.5 font-mono text-xs text-[#102019] focus:border-[#f7841e] focus:outline-none focus:ring-2 focus:ring-[#f7841e]/15"
                       />
                     </div>
                   </div>
@@ -558,7 +586,7 @@ export default function AdminTaxonomyClient({
                         setForm((prev) => ({ ...prev, heroImage: e.target.value }));
                       }
                     }}
-                    className="w-full rounded-xl border border-slate-200 bg-[#f8fafc] px-3 py-2 text-xs text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-none border border-[#e2dfd7] bg-[#f7f6f2] px-3 py-2 text-xs text-[#102019] focus:border-[#f7841e] focus:outline-none"
                   >
                     <option value="">Choose local image preset...</option>
                     {HERO_IMAGE_PRESETS.map((preset) => (
@@ -569,7 +597,7 @@ export default function AdminTaxonomyClient({
                   </select>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#102019] mb-1.5">
                       Short Banner Blurb
                     </label>
                     <textarea
@@ -579,18 +607,18 @@ export default function AdminTaxonomyClient({
                       onChange={(e) =>
                         setForm((prev) => ({ ...prev, blurb: e.target.value }))
                       }
-                      className="w-full resize-none rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] placeholder:text-slate-400 focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+                      className="w-full resize-none rounded-none border border-[#d2cec4] bg-white px-3.5 py-2.5 text-sm text-[#102019] placeholder:text-[#4e5e56]/75 focus:border-[#f7841e] focus:outline-none focus:ring-2 focus:ring-[#f7841e]/15"
                     />
                   </div>
 
                   {/* SEO Meta Fields */}
-                  <div className="rounded-xl border border-slate-200 bg-[#f8fafc] p-4 space-y-3">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#3f6e15]">
+                  <div className="rounded-xl border border-[#e2dfd7] bg-[#f7f6f2] p-4 space-y-3">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f7841e]">
                       Region SEO Metadata
                     </p>
 
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#102019] mb-1">
                         Focus Keyword
                       </label>
                       <input
@@ -603,16 +631,16 @@ export default function AdminTaxonomyClient({
                             focusKeyword: e.target.value,
                           }))
                         }
-                        className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-[#1c1917] placeholder:text-slate-400 focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+                        className="w-full rounded-none border border-[#d2cec4] bg-white px-3.5 py-2 text-sm text-[#102019] placeholder:text-[#4e5e56]/75 focus:border-[#f7841e] focus:outline-none focus:ring-2 focus:ring-[#f7841e]/15"
                       />
                     </div>
 
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
+                        <label className="block text-xs font-semibold uppercase tracking-wider text-[#102019]">
                           Meta Title (45–65 chars)
                         </label>
-                        <span className="font-mono text-[11px] text-slate-500 tabular-nums">
+                        <span className="font-mono text-[11px] text-[#4e5e56] tabular-nums">
                           {form.metaTitle.trim().length} / 65
                         </span>
                       </div>
@@ -627,16 +655,16 @@ export default function AdminTaxonomyClient({
                             metaTitle: e.target.value,
                           }))
                         }
-                        className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-[#1c1917] placeholder:text-slate-400 focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+                        className="w-full rounded-none border border-[#d2cec4] bg-white px-3.5 py-2 text-sm text-[#102019] placeholder:text-[#4e5e56]/75 focus:border-[#f7841e] focus:outline-none focus:ring-2 focus:ring-[#f7841e]/15"
                       />
                     </div>
 
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
+                        <label className="block text-xs font-semibold uppercase tracking-wider text-[#102019]">
                           Meta Description (120–165 chars)
                         </label>
-                        <span className="font-mono text-[11px] text-slate-500 tabular-nums">
+                        <span className="font-mono text-[11px] text-[#4e5e56] tabular-nums">
                           {form.metaDescription.trim().length} / 165
                         </span>
                       </div>
@@ -651,14 +679,14 @@ export default function AdminTaxonomyClient({
                             metaDescription: e.target.value,
                           }))
                         }
-                        className="w-full resize-none rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-[#1c1917] placeholder:text-slate-400 focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+                        className="w-full resize-none rounded-none border border-[#d2cec4] bg-white px-3.5 py-2 text-sm text-[#102019] placeholder:text-[#4e5e56]/75 focus:border-[#f7841e] focus:outline-none focus:ring-2 focus:ring-[#f7841e]/15"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3 items-center">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#102019] mb-1.5">
                         Sort Order
                       </label>
                       <input
@@ -672,11 +700,11 @@ export default function AdminTaxonomyClient({
                             sortOrder: e.target.value,
                           }))
                         }
-                        className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 font-mono text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+                        className="w-full rounded-none border border-[#d2cec4] bg-white px-3.5 py-2 font-mono text-sm text-[#102019] focus:border-[#f7841e] focus:outline-none focus:ring-2 focus:ring-[#f7841e]/15"
                       />
                     </div>
 
-                    <label className="flex items-center gap-2 pt-5 text-sm font-medium text-[#1c1917] cursor-pointer">
+                    <label className="flex items-center gap-2 pt-5 text-sm font-medium text-[#102019] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={form.isActive}
@@ -686,7 +714,7 @@ export default function AdminTaxonomyClient({
                             isActive: e.target.checked,
                           }))
                         }
-                        className="h-4 w-4 accent-[#3f6e15]"
+                        className="h-4 w-4 accent-[#f7841e]"
                       />
                       <span>Active on site</span>
                     </label>
@@ -707,11 +735,11 @@ export default function AdminTaxonomyClient({
               {/* Full-Width Google Docs-Style Content Editor */}
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <label className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-700">
-                    <span className="h-2 w-2 rounded-full bg-[#3f6e15]" />
+                  <label className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#102019]">
+                    <span className="h-2 w-2 rounded-full bg-[#f7841e]" />
                     <span>Region Guide Content (Displayed Below Trip Cards)</span>
                   </label>
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-[#4e5e56]">
                     Rich text, headings (H2/H3), links, images &amp; tables
                   </span>
                 </div>
@@ -730,7 +758,7 @@ export default function AdminTaxonomyClient({
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+                    className="rounded-xl border border-[#e2dfd7] px-5 py-3 text-sm font-semibold text-[#4e5e56] hover:bg-[#f7f6f2] cursor-pointer"
                   >
                     Cancel Edit
                   </button>
@@ -738,7 +766,7 @@ export default function AdminTaxonomyClient({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#3f6e15] hover:bg-[#315710] px-6 py-3 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer transition-colors shadow-xs"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#f7841e] hover:bg-[#de7110] px-6 py-3 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer transition-colors shadow-xs"
                 >
                   {form.id ? (
                     <Check className="h-4 w-4" />
@@ -758,7 +786,7 @@ export default function AdminTaxonomyClient({
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#102019] mb-1.5">
                   Display Name
                 </label>
                 <input
@@ -780,12 +808,12 @@ export default function AdminTaxonomyClient({
                       slug: slugTouched ? prev.slug : slugifyClient(name),
                     }));
                   }}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] placeholder:text-slate-400 focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+                  className="w-full rounded-none border border-[#d2cec4] bg-white px-3.5 py-2.5 text-sm text-[#102019] placeholder:text-[#4e5e56]/75 focus:border-[#f7841e] focus:outline-none focus:ring-2 focus:ring-[#f7841e]/15"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#102019] mb-1.5">
                   URL / Filter Slug
                 </label>
                 <input
@@ -800,12 +828,12 @@ export default function AdminTaxonomyClient({
                       slug: slugifyClient(e.target.value),
                     }));
                   }}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-xs text-[#3f6e15] placeholder:text-slate-400 focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+                  className="w-full rounded-none border border-[#d2cec4] bg-white px-3.5 py-2.5 font-mono text-xs text-[#f7841e] placeholder:text-[#4e5e56]/75 focus:border-[#f7841e] focus:outline-none focus:ring-2 focus:ring-[#f7841e]/15"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#102019] mb-1.5">
                   Short Blurb
                 </label>
                 <textarea
@@ -815,12 +843,12 @@ export default function AdminTaxonomyClient({
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, blurb: e.target.value }))
                   }
-                  className="w-full resize-none rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] placeholder:text-slate-400 focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+                  className="w-full resize-none rounded-none border border-[#d2cec4] bg-white px-3.5 py-2.5 text-sm text-[#102019] placeholder:text-[#4e5e56]/75 focus:border-[#f7841e] focus:outline-none focus:ring-2 focus:ring-[#f7841e]/15"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#102019] mb-1.5">
                   Banner Image Path / URL
                 </label>
                 <input
@@ -830,7 +858,7 @@ export default function AdminTaxonomyClient({
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, heroImage: e.target.value }))
                   }
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-xs text-[#1c1917] focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+                  className="w-full rounded-none border border-[#d2cec4] bg-white px-3.5 py-2.5 font-mono text-xs text-[#102019] focus:border-[#f7841e] focus:outline-none focus:ring-2 focus:ring-[#f7841e]/15"
                 />
                 <select
                   aria-label="Quick image preset"
@@ -844,7 +872,7 @@ export default function AdminTaxonomyClient({
                       setForm((prev) => ({ ...prev, heroImage: e.target.value }));
                     }
                   }}
-                  className="mt-2 w-full rounded-xl border border-slate-200 bg-[#f8fafc] px-3 py-2 text-xs text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                  className="mt-2 w-full rounded-none border border-[#e2dfd7] bg-[#f7f6f2] px-3 py-2 text-xs text-[#102019] focus:border-[#f7841e] focus:outline-none"
                 >
                   <option value="">Choose local image preset...</option>
                   {HERO_IMAGE_PRESETS.map((preset) => (
@@ -857,7 +885,7 @@ export default function AdminTaxonomyClient({
 
               <div className="grid grid-cols-2 gap-3 items-center">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#102019] mb-1.5">
                     Sort Order
                   </label>
                   <input
@@ -868,11 +896,11 @@ export default function AdminTaxonomyClient({
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, sortOrder: e.target.value }))
                     }
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 font-mono text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+                    className="w-full rounded-none border border-[#d2cec4] bg-white px-3.5 py-2 font-mono text-sm text-[#102019] focus:border-[#f7841e] focus:outline-none focus:ring-2 focus:ring-[#f7841e]/15"
                   />
                 </div>
 
-                <label className="flex items-center gap-2 pt-5 text-sm font-medium text-[#1c1917] cursor-pointer">
+                <label className="flex items-center gap-2 pt-5 text-sm font-medium text-[#102019] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={form.isActive}
@@ -882,14 +910,14 @@ export default function AdminTaxonomyClient({
                         isActive: e.target.checked,
                       }))
                     }
-                    className="h-4 w-4 accent-[#3f6e15]"
+                    className="h-4 w-4 accent-[#f7841e]"
                   />
                   <span>Active on site</span>
                 </label>
               </div>
 
               {tab === "categories" && (
-                <label className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-[#f8fafc] p-3.5 text-sm text-[#1c1917] cursor-pointer">
+                <label className="flex items-start gap-2.5 rounded-xl border border-[#e2dfd7] bg-[#f7f6f2] p-3.5 text-sm text-[#102019] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={form.groupByRegion}
@@ -899,13 +927,13 @@ export default function AdminTaxonomyClient({
                         groupByRegion: e.target.checked,
                       }))
                     }
-                    className="mt-1 h-4 w-4 accent-[#3f6e15]"
+                    className="mt-1 h-4 w-4 accent-[#f7841e]"
                   />
                   <span>
-                    <strong className="block text-sm font-semibold text-[#1c1917]">
+                    <strong className="block text-sm font-semibold text-[#102019]">
                       Group Mega-Menu by Region
                     </strong>
-                    <span className="text-xs text-[#57534d]">
+                    <span className="text-xs text-[#4e5e56]">
                       Displays regional columns (e.g. Everest Region, Annapurna Region) instead of a flat list.
                     </span>
                   </span>
@@ -915,7 +943,7 @@ export default function AdminTaxonomyClient({
               <button
                 type="submit"
                 disabled={saving}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#3f6e15] hover:bg-[#315710] px-4 py-3 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer transition-colors shadow-xs"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#f7841e] hover:bg-[#de7110] px-4 py-3 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer transition-colors shadow-xs"
               >
                 {form.id ? (
                   <Check className="h-4 w-4" />
@@ -935,16 +963,16 @@ export default function AdminTaxonomyClient({
         </section>
 
         {/* Live Data Table */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <h2 className="font-heading font-bold text-xl text-[#1c1917]">
+        <section className="rounded-2xl border border-[#e2dfd7] bg-white p-6 shadow-xs space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#eae6dd] pb-3">
+            <h2 className="font-heading font-bold text-xl text-[#102019]">
               {tab === "countries"
                 ? "Configured Countries"
                 : tab === "categories"
                 ? "Configured Categories"
                 : "Configured Regions"}
             </h2>
-            <span className="text-xs font-medium text-[#57534d]">
+            <span className="text-xs font-medium text-[#4e5e56]">
               Updates sync immediately to public navigation
             </span>
           </div>
@@ -952,7 +980,7 @@ export default function AdminTaxonomyClient({
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <tr className="border-b border-[#e2dfd7] text-xs font-semibold uppercase tracking-wider text-[#4e5e56]">
                   <th className="pb-3 pr-4">{singularLabel}</th>
                   <th className="pb-3 pr-4">Slug</th>
                   {tab === "regions" && <th className="pb-3 pr-4">Country</th>}
@@ -964,37 +992,37 @@ export default function AdminTaxonomyClient({
                   <th className="pb-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#eae6dd]">
                 {tab === "countries" &&
                   countries.map((c) => (
-                    <tr key={c.id} className="hover:bg-slate-50/70">
+                    <tr key={c.id} className="hover:bg-[#f7f6f2]/70">
                       <td className="py-3.5 pr-4">
                         <div className="flex items-center gap-3">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={c.heroImage}
                             alt={c.name}
-                            className="h-10 w-14 rounded-lg object-cover border border-slate-200 shrink-0"
+                            className="h-10 w-14 rounded-lg object-cover border border-[#e2dfd7] shrink-0"
                           />
                           <div>
-                            <p className="font-semibold text-[#1c1917]">
+                            <p className="font-semibold text-[#102019]">
                               {c.name}
                             </p>
                             {c.blurb && (
-                              <p className="text-xs text-[#57534d] line-clamp-1 max-w-[240px]">
+                              <p className="text-xs text-[#4e5e56] line-clamp-1 max-w-[240px]">
                                 {c.blurb}
                               </p>
                             )}
                           </div>
                         </div>
                       </td>
-                      <td className="py-3.5 pr-4 font-mono text-xs text-[#3f6e15]">
+                      <td className="py-3.5 pr-4 font-mono text-xs text-[#f7841e]">
                         {c.slug}
                       </td>
-                      <td className="py-3.5 pr-4 font-medium text-[#57534d] tabular-nums">
+                      <td className="py-3.5 pr-4 font-medium text-[#4e5e56] tabular-nums">
                         {c.sortOrder}
                       </td>
-                      <td className="py-3.5 pr-4 text-xs font-medium text-[#57534d] tabular-nums whitespace-nowrap">
+                      <td className="py-3.5 pr-4 text-xs font-medium text-[#4e5e56] tabular-nums whitespace-nowrap">
                         {c.tripCount} trips · {c.regionCount} regions
                       </td>
                       <td className="py-3.5 pr-4">
@@ -1007,7 +1035,7 @@ export default function AdminTaxonomyClient({
                           className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold cursor-pointer disabled:opacity-60 ${
                             c.isActive
                               ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                              : "border-slate-200 bg-slate-100 text-slate-500"
+                              : "border-[#e2dfd7] bg-[#f2efe9] text-[#4e5e56]"
                           }`}
                         >
                           {c.isActive ? "ACTIVE" : "HIDDEN"}
@@ -1019,7 +1047,7 @@ export default function AdminTaxonomyClient({
                             <button
                               type="button"
                               onClick={() => startEditCountry(c)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1c1917] hover:border-[#3f6e15] hover:text-[#3f6e15] cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-lg border border-[#e2dfd7] bg-white px-2.5 py-1.5 text-xs font-medium text-[#102019] hover:border-[#f7841e] hover:text-[#f7841e] cursor-pointer"
                             >
                               <Edit3 className="h-3.5 w-3.5" />
                               <span>Edit</span>
@@ -1042,37 +1070,37 @@ export default function AdminTaxonomyClient({
 
                 {tab === "categories" &&
                   categories.map((cat) => (
-                    <tr key={cat.id} className="hover:bg-slate-50/70">
+                    <tr key={cat.id} className="hover:bg-[#f7f6f2]/70">
                       <td className="py-3.5 pr-4">
                         <div className="flex items-center gap-3">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={cat.heroImage}
                             alt={cat.name}
-                            className="h-10 w-14 rounded-lg object-cover border border-slate-200 shrink-0"
+                            className="h-10 w-14 rounded-lg object-cover border border-[#e2dfd7] shrink-0"
                           />
                           <div>
-                            <p className="font-semibold text-[#1c1917]">
+                            <p className="font-semibold text-[#102019]">
                               {cat.name}
                             </p>
                             {cat.blurb && (
-                              <p className="text-xs text-[#57534d] line-clamp-1 max-w-[220px]">
+                              <p className="text-xs text-[#4e5e56] line-clamp-1 max-w-[220px]">
                                 {cat.blurb}
                               </p>
                             )}
                           </div>
                         </div>
                       </td>
-                      <td className="py-3.5 pr-4 font-mono text-xs text-[#3f6e15]">
+                      <td className="py-3.5 pr-4 font-mono text-xs text-[#f7841e]">
                         {cat.slug}
                       </td>
-                      <td className="py-3.5 pr-4 text-xs font-medium text-[#57534d]">
+                      <td className="py-3.5 pr-4 text-xs font-medium text-[#4e5e56]">
                         {cat.groupByRegion ? "By Region" : "Grid"}
                       </td>
-                      <td className="py-3.5 pr-4 font-medium text-[#57534d] tabular-nums">
+                      <td className="py-3.5 pr-4 font-medium text-[#4e5e56] tabular-nums">
                         {cat.sortOrder}
                       </td>
-                      <td className="py-3.5 pr-4 text-xs font-medium text-[#57534d] tabular-nums whitespace-nowrap">
+                      <td className="py-3.5 pr-4 text-xs font-medium text-[#4e5e56] tabular-nums whitespace-nowrap">
                         {cat.tripCount} trips
                       </td>
                       <td className="py-3.5 pr-4">
@@ -1089,7 +1117,7 @@ export default function AdminTaxonomyClient({
                           className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold cursor-pointer disabled:opacity-60 ${
                             cat.isActive
                               ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                              : "border-slate-200 bg-slate-100 text-slate-500"
+                              : "border-[#e2dfd7] bg-[#f2efe9] text-[#4e5e56]"
                           }`}
                         >
                           {cat.isActive ? "ACTIVE" : "HIDDEN"}
@@ -1101,7 +1129,7 @@ export default function AdminTaxonomyClient({
                             <button
                               type="button"
                               onClick={() => startEditCategory(cat)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1c1917] hover:border-[#3f6e15] hover:text-[#3f6e15] cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-lg border border-[#e2dfd7] bg-white px-2.5 py-1.5 text-xs font-medium text-[#102019] hover:border-[#f7841e] hover:text-[#f7841e] cursor-pointer"
                             >
                               <Edit3 className="h-3.5 w-3.5" />
                               <span>Edit</span>
@@ -1136,7 +1164,7 @@ export default function AdminTaxonomyClient({
                         })
                       : null;
                     const scoreColor = !seoAnalysis
-                      ? "border-slate-200 bg-slate-100 text-slate-500"
+                      ? "border-[#e2dfd7] bg-[#f2efe9] text-[#4e5e56]"
                       : seoAnalysis.score >= 80
                       ? "border-emerald-200 bg-emerald-50 text-emerald-700"
                       : seoAnalysis.score >= 60
@@ -1146,24 +1174,24 @@ export default function AdminTaxonomyClient({
                       : "border-rose-200 bg-rose-50 text-rose-700";
 
                     return (
-                    <tr key={reg.id} className="hover:bg-slate-50/70">
+                    <tr key={reg.id} className="hover:bg-[#f7f6f2]/70">
                       <td className="py-3.5 pr-4">
                         <div className="flex items-center gap-3">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={reg.heroImage}
                             alt={reg.name}
-                            className="h-10 w-14 rounded-lg object-cover border border-slate-200 shrink-0"
+                            className="h-10 w-14 rounded-lg object-cover border border-[#e2dfd7] shrink-0"
                           />
-                          <p className="font-semibold text-[#1c1917]">
+                          <p className="font-semibold text-[#102019]">
                             {reg.name}
                           </p>
                         </div>
                       </td>
-                      <td className="py-3.5 pr-4 font-mono text-xs text-[#3f6e15]">
+                      <td className="py-3.5 pr-4 font-mono text-xs text-[#f7841e]">
                         {reg.slug}
                       </td>
-                      <td className="py-3.5 pr-4 text-sm text-[#57534d]">
+                      <td className="py-3.5 pr-4 text-sm text-[#4e5e56]">
                         {reg.countryName}
                       </td>
                       <td className="py-3.5 pr-4 whitespace-nowrap">
@@ -1173,10 +1201,10 @@ export default function AdminTaxonomyClient({
                           {seoAnalysis ? `SEO ${seoAnalysis.score}/100` : "No SEO Content"}
                         </span>
                       </td>
-                      <td className="py-3.5 pr-4 font-medium text-[#57534d] tabular-nums">
+                      <td className="py-3.5 pr-4 font-medium text-[#4e5e56] tabular-nums">
                         {reg.sortOrder}
                       </td>
-                      <td className="py-3.5 pr-4 text-xs font-medium text-[#57534d] tabular-nums whitespace-nowrap">
+                      <td className="py-3.5 pr-4 text-xs font-medium text-[#4e5e56] tabular-nums whitespace-nowrap">
                         {reg.tripCount} trips
                       </td>
                       <td className="py-3.5 pr-4">
@@ -1189,7 +1217,7 @@ export default function AdminTaxonomyClient({
                           className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold cursor-pointer disabled:opacity-60 ${
                             reg.isActive
                               ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                              : "border-slate-200 bg-slate-100 text-slate-500"
+                              : "border-[#e2dfd7] bg-[#f2efe9] text-[#4e5e56]"
                           }`}
                         >
                           {reg.isActive ? "ACTIVE" : "HIDDEN"}
@@ -1201,7 +1229,7 @@ export default function AdminTaxonomyClient({
                             <button
                               type="button"
                               onClick={() => startEditRegion(reg)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1c1917] hover:border-[#3f6e15] hover:text-[#3f6e15] cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-lg border border-[#e2dfd7] bg-white px-2.5 py-1.5 text-xs font-medium text-[#102019] hover:border-[#f7841e] hover:text-[#f7841e] cursor-pointer"
                             >
                               <Edit3 className="h-3.5 w-3.5" />
                               <span>Edit</span>

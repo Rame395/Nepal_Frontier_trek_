@@ -23,7 +23,7 @@ function AdminResetForm() {
     e.preventDefault();
     setError("");
     if (password !== confirmPassword) {
-      setError("Passphrases do not match.");
+      setError("Passwords do not match.");
       return;
     }
 
@@ -35,12 +35,12 @@ function AdminResetForm() {
       });
       const json = (await res.json()) as { ok: boolean; error?: string };
       if (!res.ok || !json.ok) {
-        setError(json.error || "Unable to reset passphrase.");
+        setError(json.error || "Unable to reset password.");
         return;
       }
       setDone(true);
     } catch {
-      setError("Network error while updating passphrase.");
+      setError("Network error while updating password.");
     } finally {
       setSubmitting(false);
     }
@@ -54,7 +54,7 @@ function AdminResetForm() {
         </p>
         <Link
           href="/admin/forgot-password"
-          className="inline-block text-sm font-semibold text-[#3f6e15] hover:underline"
+          className="inline-block text-sm font-semibold text-[#f7841e] hover:underline"
         >
           Request a New Reset Link
         </Link>
@@ -66,15 +66,15 @@ function AdminResetForm() {
     return (
       <div className="space-y-4 text-center py-4">
         <CheckCircle2 className="h-10 w-10 text-emerald-600 mx-auto" />
-        <h2 className="font-heading font-bold text-2xl text-[#1c1917]">
-          Passphrase Updated
+        <h2 className="font-heading font-bold text-2xl text-[#102019]">
+          Password Updated
         </h2>
-        <p className="text-sm text-[#57534d]">
-          All previous administrator sessions have been terminated. Sign in with your new passphrase and authenticator code.
+        <p className="text-sm text-[#4e5e56]">
+          All previous administrator sessions have been terminated. Sign in with your new password and authenticator code.
         </p>
         <Link
           href="/admin/login"
-          className="inline-block rounded-xl bg-[#3f6e15] hover:bg-[#315710] px-6 py-2.5 text-sm font-semibold text-white"
+          className="inline-block rounded-xl bg-[#f7841e] hover:bg-[#de7110] px-6 py-2.5 text-sm font-semibold text-white"
         >
           Go to Admin Login
         </Link>
@@ -93,9 +93,9 @@ function AdminResetForm() {
       <div className="space-y-1.5">
         <label
           htmlFor="new-admin-pass"
-          className="block text-xs font-semibold uppercase tracking-wider text-slate-700"
+          className="block text-xs font-semibold uppercase tracking-wider text-[#102019]"
         >
-          New Passphrase (12+ characters)
+          New Password (12+ characters)
         </label>
         <input
           id="new-admin-pass"
@@ -106,7 +106,7 @@ function AdminResetForm() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Minimum 12 characters"
-          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-[#1c1917] placeholder:text-slate-400 focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+          className="w-full rounded-none border border-[#d2cec4] bg-white px-4 py-3 text-sm text-[#102019] placeholder:text-[#4e5e56]/75 focus:border-[#f7841e] focus:outline-none focus:ring-2 focus:ring-[#f7841e]/15"
         />
         <div className="pt-1 space-y-1">
           <div className="h-1.5 w-full rounded-full bg-slate-200 overflow-hidden">
@@ -121,16 +121,16 @@ function AdminResetForm() {
               style={{ width: `${strength.score * 25}%` }}
             />
           </div>
-          <p className="text-xs font-medium text-[#57534d]">{strength.label}</p>
+          <p className="text-xs font-medium text-[#4e5e56]">{strength.label}</p>
         </div>
       </div>
 
       <div className="space-y-1.5">
         <label
           htmlFor="confirm-admin-pass"
-          className="block text-xs font-semibold uppercase tracking-wider text-slate-700"
+          className="block text-xs font-semibold uppercase tracking-wider text-[#102019]"
         >
-          Confirm New Passphrase
+          Confirm New Password
         </label>
         <input
           id="confirm-admin-pass"
@@ -140,16 +140,16 @@ function AdminResetForm() {
           autoComplete="new-password"
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
-          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+          className="w-full rounded-none border border-[#d2cec4] bg-white px-4 py-3 text-sm text-[#102019] focus:border-[#f7841e] focus:outline-none focus:ring-2 focus:ring-[#f7841e]/15"
         />
       </div>
 
       <button
         type="submit"
         disabled={submitting || !strength.meetsMinLength}
-        className="w-full rounded-xl bg-[#3f6e15] hover:bg-[#315710] px-5 py-3 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer shadow-sm"
+        className="w-full rounded-xl bg-[#f7841e] hover:bg-[#de7110] px-5 py-3 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer shadow-sm"
       >
-        {submitting ? "Updating..." : "Save New Passphrase"}
+        {submitting ? "Updating..." : "Save New Password"}
       </button>
     </form>
   );
@@ -157,24 +157,24 @@ function AdminResetForm() {
 
 export default function AdminResetPasswordPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-[#f8f7f4] bg-[radial-gradient(ellipse_at_top,_rgba(63,110,21,0.08),_transparent_55%)]">
+    <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-[#f7f6f2] bg-[radial-gradient(ellipse_at_top,_rgba(247,132,30,0.08),_transparent_55%)]">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-2">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#122607] text-[#a3cf75] shadow-md">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#102019] text-[#f7841e] shadow-md">
             <KeyRound className="h-6 w-6" />
           </div>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#3f6e15]">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#f7841e]">
             Credential Recovery
           </p>
-          <h1 className="font-heading font-bold text-3xl text-[#1c1917]">
-            Set New Admin Passphrase
+          <h1 className="font-heading font-bold text-3xl text-[#102019]">
+            Set New Admin Password
           </h1>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-lg">
+        <div className="rounded-2xl border border-[#e2dfd7] bg-white p-6 sm:p-8 shadow-lg">
           <Suspense
             fallback={
-              <div className="py-8 text-center text-sm font-medium text-[#3f6e15]">
+              <div className="py-8 text-center text-sm font-medium text-[#f7841e]">
                 Validating token...
               </div>
             }

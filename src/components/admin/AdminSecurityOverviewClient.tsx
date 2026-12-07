@@ -94,7 +94,7 @@ export default function AdminSecurityOverviewClient({
     e.preventDefault();
     setPwdStatus(null);
     if (newPassword !== confirmPassword) {
-      setPwdStatus({ type: "err", text: "Passphrases do not match." });
+      setPwdStatus({ type: "err", text: "Passwords do not match." });
       return;
     }
     setSavingPwd(true);
@@ -111,20 +111,20 @@ export default function AdminSecurityOverviewClient({
       if (!res.ok || !json.ok) {
         setPwdStatus({
           type: "err",
-          text: json.error || "Unable to update passphrase.",
+          text: json.error || "Unable to update password.",
         });
         return;
       }
       setPwdStatus({
         type: "ok",
-        text: json.message || "Passphrase updated.",
+        text: json.message || "Password updated.",
       });
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
       router.refresh();
     } catch {
-      setPwdStatus({ type: "err", text: "Network error updating passphrase." });
+      setPwdStatus({ type: "err", text: "Network error updating password." });
     } finally {
       setSavingPwd(false);
     }
@@ -135,7 +135,7 @@ export default function AdminSecurityOverviewClient({
       admin={admin}
       permissions={permissions}
       title="Security & Audit"
-      subtitle="Session governance, role permissions, passphrase rotation, and authentication events."
+      subtitle="Session governance, role permissions, password rotation, and authentication events."
       actions={
         <>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-700">
@@ -154,20 +154,20 @@ export default function AdminSecurityOverviewClient({
     >
       {/* Identity & RBAC Matrix */}
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2 rounded-2xl border border-[#3f6e15]/20 bg-gradient-to-br from-[#3f6e15]/[0.06] to-white p-6 shadow-xs space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#3f6e15]">
+        <div className="lg:col-span-2 rounded-2xl border border-[#f7841e]/20 bg-gradient-to-br from-[#f7841e]/[0.06] to-white p-6 shadow-xs space-y-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#f7841e]">
             Zero-Trust Access Verified
           </p>
-          <h2 className="font-heading font-bold text-2xl text-[#1c1917]">
+          <h2 className="font-heading font-bold text-2xl text-[#102019]">
             Security &amp; RBAC Foundation Active
           </h2>
-          <p className="text-sm text-[#57534d] leading-relaxed">
+          <p className="text-sm text-[#4e5e56] leading-relaxed">
             Your administrator account (
-            <code className="font-mono text-xs font-semibold text-[#3f6e15]">
+            <code className="font-mono text-xs font-semibold text-[#f7841e]">
               {admin.email}
             </code>
             ) is authenticated via Argon2id, mandatory TOTP MFA, strict{" "}
-            <code className="font-mono text-xs text-[#3f6e15]">
+            <code className="font-mono text-xs text-[#f7841e]">
               SameSite=Strict
             </code>{" "}
             server-side session rotation, and full audit logging.
@@ -176,7 +176,7 @@ export default function AdminSecurityOverviewClient({
             {permissions.map((perm) => (
               <span
                 key={perm}
-                className="rounded-lg border border-[#3f6e15]/20 bg-[#f8f7f4] px-2.5 py-1 font-mono text-xs font-medium text-[#3f6e15]"
+                className="rounded-lg border border-[#f7841e]/20 bg-[#f7f6f2] px-2.5 py-1 font-mono text-xs font-medium text-[#f7841e]"
               >
                 {perm}
               </span>
@@ -184,12 +184,12 @@ export default function AdminSecurityOverviewClient({
           </div>
         </div>
 
-        {/* Change Passphrase */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
-          <div className="flex items-center gap-2 text-[#3f6e15]">
-            <KeyRound className="h-4 w-4 text-[#3f6e15]" />
-            <h3 className="font-heading font-bold text-lg text-[#1c1917]">
-              Rotate Admin Passphrase
+        {/* Change Password */}
+        <div className="rounded-2xl border border-[#e2dfd7] bg-white p-6 shadow-xs space-y-4">
+          <div className="flex items-center gap-2 text-[#f7841e]">
+            <KeyRound className="h-4 w-4 text-[#f7841e]" />
+            <h3 className="font-heading font-bold text-lg text-[#102019]">
+              Update Admin Password
             </h3>
           </div>
           <form onSubmit={handleChangePassword} className="space-y-3">
@@ -210,19 +210,19 @@ export default function AdminSecurityOverviewClient({
               placeholder="Current password"
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] placeholder:text-slate-400 focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+              className="w-full rounded-none border border-[#d2cec4] bg-white px-3.5 py-2.5 text-sm text-[#102019] placeholder:text-[#4e5e56]/75 focus:border-[#f7841e] focus:outline-none focus:ring-2 focus:ring-[#f7841e]/15"
             />
             <input
               type="password"
               required
               minLength={12}
-              placeholder="New passphrase (12+ chars)"
+              placeholder="New password (12+ chars)"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] placeholder:text-slate-400 focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+              className="w-full rounded-none border border-[#d2cec4] bg-white px-3.5 py-2.5 text-sm text-[#102019] placeholder:text-[#4e5e56]/75 focus:border-[#f7841e] focus:outline-none focus:ring-2 focus:ring-[#f7841e]/15"
             />
             {newPassword && (
-              <p className="text-xs font-medium text-[#57534d]">
+              <p className="text-xs font-medium text-[#4e5e56]">
                 {strength.label}
               </p>
             )}
@@ -230,28 +230,28 @@ export default function AdminSecurityOverviewClient({
               type="password"
               required
               minLength={12}
-              placeholder="Confirm new passphrase"
+              placeholder="Confirm new password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] placeholder:text-slate-400 focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+              className="w-full rounded-none border border-[#d2cec4] bg-white px-3.5 py-2.5 text-sm text-[#102019] placeholder:text-[#4e5e56]/75 focus:border-[#f7841e] focus:outline-none focus:ring-2 focus:ring-[#f7841e]/15"
             />
             <button
               type="submit"
               disabled={savingPwd || !strength.meetsMinLength}
-              className="w-full rounded-xl bg-[#3f6e15] hover:bg-[#315710] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer transition-colors shadow-xs"
+              className="w-full rounded-xl bg-[#f7841e] hover:bg-[#de7110] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer transition-colors shadow-xs"
             >
-              {savingPwd ? "Updating..." : "Update Passphrase"}
+              {savingPwd ? "Updating..." : "Update Password"}
             </button>
           </form>
         </div>
       </div>
 
       {/* Active Sessions */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
-        <div className="flex items-center justify-between gap-4 border-b border-slate-100 pb-3">
-          <div className="flex items-center gap-2 text-[#3f6e15]">
-            <Laptop className="h-4 w-4 text-[#3f6e15]" />
-            <h3 className="font-heading font-bold text-xl text-[#1c1917]">
+      <section className="rounded-2xl border border-[#e2dfd7] bg-white p-6 shadow-xs space-y-4">
+        <div className="flex items-center justify-between gap-4 border-b border-[#eae6dd] pb-3">
+          <div className="flex items-center gap-2 text-[#f7841e]">
+            <Laptop className="h-4 w-4 text-[#f7841e]" />
+            <h3 className="font-heading font-bold text-xl text-[#102019]">
               Active Administrator Sessions ({sessions.length})
             </h3>
           </div>
@@ -260,7 +260,7 @@ export default function AdminSecurityOverviewClient({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-[#e2dfd7] text-xs font-semibold uppercase tracking-wider text-[#4e5e56]">
                 <th className="pb-3 pr-4">Device</th>
                 <th className="pb-3 pr-4">IP Address</th>
                 <th className="pb-3 pr-4">Last Activity</th>
@@ -268,10 +268,10 @@ export default function AdminSecurityOverviewClient({
                 <th className="pb-3 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#eae6dd]">
               {sessions.map((s) => (
-                <tr key={s.id} className="hover:bg-slate-50/70">
-                  <td className="py-3.5 pr-4 font-medium text-[#1c1917]">
+                <tr key={s.id} className="hover:bg-[#f7f6f2]/70">
+                  <td className="py-3.5 pr-4 font-medium text-[#102019]">
                     {s.deviceLabel || "Unknown Device"}
                     {s.isCurrent && (
                       <span className="ml-2 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
@@ -279,13 +279,13 @@ export default function AdminSecurityOverviewClient({
                       </span>
                     )}
                   </td>
-                  <td className="py-3.5 pr-4 font-mono text-xs text-[#57534d]">
+                  <td className="py-3.5 pr-4 font-mono text-xs text-[#4e5e56]">
                     {s.ipAddress || "—"}
                   </td>
-                  <td className="py-3.5 pr-4 text-[#57534d]">
+                  <td className="py-3.5 pr-4 text-[#4e5e56]">
                     {new Date(s.lastActivityAt).toLocaleString()}
                   </td>
-                  <td className="py-3.5 pr-4 text-[#57534d]">
+                  <td className="py-3.5 pr-4 text-[#4e5e56]">
                     {new Date(s.expiresAt).toLocaleString()}
                   </td>
                   <td className="py-3.5 text-right">
@@ -306,10 +306,10 @@ export default function AdminSecurityOverviewClient({
       </section>
 
       {/* Security Audit Log */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
-        <div className="flex items-center gap-2 border-b border-slate-100 pb-3 text-[#3f6e15]">
-          <Activity className="h-4 w-4 text-[#3f6e15]" />
-          <h3 className="font-heading font-bold text-xl text-[#1c1917]">
+      <section className="rounded-2xl border border-[#e2dfd7] bg-white p-6 shadow-xs space-y-4">
+        <div className="flex items-center gap-2 border-b border-[#eae6dd] pb-3 text-[#f7841e]">
+          <Activity className="h-4 w-4 text-[#f7841e]" />
+          <h3 className="font-heading font-bold text-xl text-[#102019]">
             Security Audit Trail (Latest 25 Events)
           </h3>
         </div>
@@ -317,7 +317,7 @@ export default function AdminSecurityOverviewClient({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-[#e2dfd7] text-xs font-semibold uppercase tracking-wider text-[#4e5e56]">
                 <th className="pb-3 pr-4">Timestamp</th>
                 <th className="pb-3 pr-4">Portal</th>
                 <th className="pb-3 pr-4">Action</th>
@@ -326,22 +326,22 @@ export default function AdminSecurityOverviewClient({
                 <th className="pb-3">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#eae6dd]">
               {initialAuditLogs.map((log) => (
-                <tr key={log.id} className="hover:bg-slate-50/70">
-                  <td className="py-3 pr-4 font-mono text-xs text-[#57534d] whitespace-nowrap">
+                <tr key={log.id} className="hover:bg-[#f7f6f2]/70">
+                  <td className="py-3 pr-4 font-mono text-xs text-[#4e5e56] whitespace-nowrap">
                     {new Date(log.createdAt).toLocaleString()}
                   </td>
-                  <td className="py-3 pr-4 font-mono text-xs font-semibold text-[#3f6e15]">
+                  <td className="py-3 pr-4 font-mono text-xs font-semibold text-[#f7841e]">
                     {log.actorType}
                   </td>
-                  <td className="py-3 pr-4 font-mono text-xs font-medium text-[#1c1917]">
+                  <td className="py-3 pr-4 font-mono text-xs font-medium text-[#102019]">
                     {log.action}
                   </td>
-                  <td className="py-3 pr-4 text-[#57534d]">
+                  <td className="py-3 pr-4 text-[#4e5e56]">
                     {log.email || "—"}
                   </td>
-                  <td className="py-3 pr-4 font-mono text-xs text-[#57534d]">
+                  <td className="py-3 pr-4 font-mono text-xs text-[#4e5e56]">
                     {log.ipAddress || "—"}
                   </td>
                   <td className="py-3">

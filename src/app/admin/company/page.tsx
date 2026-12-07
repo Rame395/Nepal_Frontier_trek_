@@ -1,11 +1,11 @@
 import { Suspense } from "react";
 import { requireAdmin } from "@/lib/auth/guards";
-import { getSiteSettings } from "@/lib/data";
+import { getAdminSiteSettings } from "@/lib/data";
 import AdminCompanyClient from "@/components/admin/AdminCompanyClient";
 
 async function AdminCompanyGate() {
   const auth = await requireAdmin({ permission: "seo:write" });
-  const settings = await getSiteSettings();
+  const settings = await getAdminSiteSettings();
 
   return (
     <AdminCompanyClient
@@ -25,7 +25,7 @@ export default function AdminCompanyPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#f8fafc] font-sans text-sm font-medium text-[#3f6e15]">
+        <div className="min-h-screen flex items-center justify-center bg-[#f7f6f2] font-sans text-sm font-medium text-[#f7841e]">
           Loading Company &amp; Social Settings...
         </div>
       }

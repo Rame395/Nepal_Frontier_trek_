@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { TripDetailView } from "@/components/destinations/TripDetailView";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { REGIONS } from "@/data/trips";
 import prisma from "@/lib/prisma";
 import {
   getAllTripSlugs,
   getComparableTrips,
+  getDestinationTaxonomy,
   getRelatedTrips,
   getSiteSettings,
   getTripBySlug,
@@ -82,7 +82,7 @@ async function DestinationDetailContent({
     );
   }
 
-  const [related, comparableTrips, travelGuides] = await Promise.all([
+  const [related, comparableTrips, travelGuides, taxonomy] = await Promise.all([
     getRelatedTrips(trip.slug, trip.region, trip.categories, 3),
     getComparableTrips(),
     prisma.travelGuide.findMany({
@@ -95,10 +95,11 @@ async function DestinationDetailContent({
       },
       orderBy: { updatedAt: "desc" },
     }),
+    getDestinationTaxonomy(),
   ]);
 
   const regionLabel = trip.region
-    ? REGIONS.find((r) => r.id === trip.region)?.label ??
+    ? taxonomy.regions.find((r) => r.slug === trip.region)?.name ??
       trip.region
         .split("-")
         .filter(Boolean)

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
-import { getSiteSettings } from "@/lib/data";
+import { getAdminSiteSettings } from "@/lib/data";
 import { requireAdminApi } from "@/lib/auth/guards";
 import { revalidateSeoAndSettings } from "@/lib/admin-cache";
 
@@ -78,7 +78,7 @@ export async function GET(request: Request) {
   const auth = await requireAdminApi(request, { permission: "seo:write" });
   if (!auth.ok) return auth.response;
 
-  const settings = await getSiteSettings();
+  const settings = await getAdminSiteSettings();
   return NextResponse.json({ ok: true, settings });
 }
 

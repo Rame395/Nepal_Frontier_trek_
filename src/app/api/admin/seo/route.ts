@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
-import { getSiteSettings } from "@/lib/data";
+import { getAdminSiteSettings } from "@/lib/data";
 import { requireAdminApi } from "@/lib/auth/guards";
 import { revalidateSeoAndSettings } from "@/lib/admin-cache";
 
@@ -52,7 +52,7 @@ export async function GET(request: Request) {
   if (!auth.ok) return auth.response;
 
   const [settings, pageSeos] = await Promise.all([
-    getSiteSettings(),
+    getAdminSiteSettings(),
     prisma.pageSeo.findMany({ orderBy: { routePath: "asc" } }),
   ]);
 

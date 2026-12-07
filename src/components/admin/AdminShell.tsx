@@ -151,25 +151,25 @@ export default function AdminShell({
   }
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between">
-      <div className="space-y-6">
+    <div className="flex min-h-full flex-col justify-between gap-4">
+      <div className="space-y-4">
         <Link
           href="/admin"
           onClick={() => setMobileNavOpen(false)}
-          className="block rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-3 space-y-1.5 hover:border-white/20 transition-colors"
+          className="block rounded-[6px] border border-white/10 bg-[#113224]/70 px-3 py-2.5 space-y-1 hover:border-[#f7841e]/50 transition-colors"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/nepal-frontier-trek-logo-light.png"
             alt="Nepal Frontier Trek"
-            className="h-8 w-auto max-w-[165px] object-contain"
+            className="h-7 w-auto max-w-[165px] object-contain"
           />
-          <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7dd3fc]">
+          <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[#f7841e]">
             Admin Command Portal
           </p>
         </Link>
 
-        <nav className="space-y-1.5">
+        <nav className="space-y-0.5">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = item.exact
@@ -180,15 +180,15 @@ export default function AdminShell({
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileNavOpen(false)}
-                className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
+                className={`flex items-center gap-2.5 rounded-[6px] px-3 py-2 text-[13.5px] font-medium transition-all ${
                   isActive
-                    ? "bg-[#3f6e15] text-white font-semibold shadow-sm"
-                    : "text-white/75 hover:bg-white/10 hover:text-white"
+                    ? "bg-[#f7841e] text-white font-semibold shadow-sm"
+                    : "text-white/80 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <Icon
                   className={`h-4 w-4 shrink-0 ${
-                    isActive ? "text-[#a3cf75]" : "text-white/60"
+                    isActive ? "text-white" : "text-[#f7841e]/85"
                   }`}
                 />
                 <span className="truncate">{item.label}</span>
@@ -198,34 +198,34 @@ export default function AdminShell({
         </nav>
       </div>
 
-      <div className="space-y-3 border-t border-white/10 pt-4">
-        <div className="rounded-xl border border-white/10 bg-white/[0.06] px-3.5 py-3 space-y-1">
+      <div className="space-y-2 border-t border-white/10 pt-3">
+        <div className="rounded-[6px] border border-white/10 bg-white/[0.06] px-3 py-2 space-y-0.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-sm font-semibold text-white truncate">
+            <span className="font-heading text-sm font-semibold tracking-wide text-white truncate">
               {admin.name}
             </span>
-            <span className="shrink-0 rounded-full border border-[#3f6e15]/50 bg-[#3f6e15]/25 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#a3cf75]">
+            <span className="shrink-0 rounded-[4px] border border-[#f7841e]/40 bg-[#f7841e]/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#ffb370]">
               {admin.role}
             </span>
           </div>
-          <p className="text-xs text-white/60 truncate">{admin.email}</p>
+          <p className="text-[11px] text-white/65 truncate">{admin.email}</p>
         </div>
 
         <Link
           href="/"
-          className="flex w-full items-center justify-between rounded-xl border border-white/15 px-3.5 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white transition-colors"
+          className="flex w-full items-center justify-between rounded-[6px] border border-white/15 px-3 py-2 text-[13px] font-medium text-white/85 hover:bg-white/10 hover:text-white transition-colors"
         >
           <span>View Live Site</span>
-          <ArrowUpRight className="h-4 w-4 text-[#a3cf75]" />
+          <ArrowUpRight className="h-3.5 w-3.5 text-[#f7841e]" />
         </Link>
 
         <button
           type="button"
           onClick={handleLogout}
           disabled={signingOut}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#3f6e15] hover:bg-[#315710] px-3.5 py-2.5 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer transition-colors shadow-sm"
+          className="flex w-full items-center justify-center gap-2 rounded-[6px] bg-[#113224] hover:bg-[#1d4d38] border border-white/15 px-3 py-2 text-[13px] font-semibold text-white disabled:opacity-60 cursor-pointer transition-colors shadow-sm"
         >
-          <LogOut className="h-4 w-4" />
+          <LogOut className="h-3.5 w-3.5" />
           <span>{signingOut ? "Signing Out..." : "Sign Out"}</span>
         </button>
       </div>
@@ -233,14 +233,14 @@ export default function AdminShell({
   );
 
   return (
-    <div className="min-h-screen bg-[#f8f7f4] font-sans text-[#1c1917] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#f7f6f2] font-sans text-[#102019] flex flex-col lg:flex-row">
       {/* Desktop Sticky Sidebar */}
-      <aside className="hidden lg:flex lg:w-68 lg:shrink-0 lg:flex-col border-r border-white/10 bg-[#071526] p-4 lg:sticky lg:top-0 lg:h-screen">
+      <aside className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col border-r border-white/10 bg-[#102019] p-3.5 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto">
         {sidebarContent}
       </aside>
 
       {/* Mobile Header */}
-      <div className="flex items-center justify-between border-b border-white/10 bg-[#071526] px-4 py-3 text-white lg:hidden sticky top-0 z-40">
+      <div className="flex items-center justify-between border-b border-white/10 bg-[#102019] px-4 py-3 text-white lg:hidden sticky top-0 z-40">
         <div className="flex items-center gap-3 min-w-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -256,10 +256,10 @@ export default function AdminShell({
           type="button"
           onClick={() => setMobileNavOpen((v) => !v)}
           aria-label={mobileNavOpen ? "Close menu" : "Open menu"}
-          className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white cursor-pointer"
+          className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white cursor-pointer"
         >
           {mobileNavOpen ? (
-            <X className="h-4 w-4 text-[#a3cf75]" />
+            <X className="h-4 w-4 text-[#f7841e]" />
           ) : (
             <Menu className="h-4 w-4" />
           )}
@@ -268,24 +268,24 @@ export default function AdminShell({
 
       {/* Mobile Drawer */}
       {mobileNavOpen && (
-        <div className="border-b border-white/15 bg-[#071526] p-4 text-white lg:hidden">
+        <div className="border-b border-white/15 bg-[#102019] p-4 text-white lg:hidden">
           {sidebarContent}
         </div>
       )}
 
       {/* Main Content Column */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="border-b border-slate-200 bg-white px-5 sm:px-8 py-6">
+        <header className="border-b border-[#e2dfd7] bg-white px-5 sm:px-8 py-6">
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#3f6e15]">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#f7841e]">
                 Operations &amp; Catalog Control
               </p>
-              <h1 className="mt-1 font-heading font-bold text-2xl sm:text-3xl text-[#1c1917] tracking-tight">
+              <h1 className="mt-1 font-heading font-bold text-2xl sm:text-3xl text-[#102019] tracking-tight">
                 {title}
               </h1>
               {subtitle && (
-                <p className="mt-1 text-sm text-[#57534d]">{subtitle}</p>
+                <p className="mt-1 text-sm text-[#4e5e56]">{subtitle}</p>
               )}
             </div>
             {actions && (

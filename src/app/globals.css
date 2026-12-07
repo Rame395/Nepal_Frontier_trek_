@@ -673,6 +673,11 @@
   transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
+.nft-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 160px 160px;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .nft-slide-progress { animation: none !important; width: 100% !important; }
@@ -680,4 +685,27 @@
   .nft-route-draw { animation: none !important; stroke-dashoffset: 0 !important; }
   .nft-route-flow, .nft-pulse, .nft-card-in, .nft-fade-in { animation: none !important; }
   .nft-parallax { transform: none !important; transition: none !important; }
+}
+
+/* Admin Portal Theme Alignment & Rectangular Inputs */
+.admin-portal {
+  --radius-DEFAULT: 0.25rem;
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.375rem;
+  --radius-2xl: 0.5rem;
+  font-family: var(--font-sans), "Inter", Arial, sans-serif;
+  color: #102019;
+}
+.admin-portal h1,
+.admin-portal h2,
+.admin-portal h3,
+.admin-portal h4 {
+  font-family: var(--font-heading), "Oswald", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.admin-portal input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]),
+.admin-portal select,
+.admin-portal textarea {
+  border-radius: 0 !important;
 }

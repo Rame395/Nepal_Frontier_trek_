@@ -67,4 +67,5 @@ export function revalidateLegalDocuments(): void {
 export function revalidateTeamMembers(): void {
   revalidateTag("team-members", { expire: 0 });
   revalidatePath("/about");
+  revalidatePath("/our-team");
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { AdminRole } from "@prisma/client";
 import {
@@ -46,6 +47,7 @@ export default function AdminCompanyClient({
   permissions: readonly AdminPermission[];
   initialSettings: SiteSettingDTO;
 }) {
+  const router = useRouter();
   const canWrite = permissions.includes("seo:write");
 
   const [form, setForm] = useState({
@@ -236,6 +238,7 @@ export default function AdminCompanyClient({
         "Company profile, office details, WhatsApp numbers, social channels, and Hero slides saved.";
       setStatusMsg({ type: "ok", text: okText });
       setSlideFeedback({ type: "ok", text: "Hero slides saved and published." });
+      router.refresh();
     } catch {
       setStatusMsg({
         type: "err",
@@ -278,15 +281,15 @@ export default function AdminCompanyClient({
         )}
 
         {/* Organization & LocalBusiness SEO Readiness Score */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
+        <section className="rounded-2xl border border-[#e2dfd7] bg-white p-5 sm:p-6 shadow-xs space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#3f6e15]/10 text-[#3f6e15]">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#f7841e]/10 text-[#f7841e]">
                 <ShieldCheck className="h-4.5 w-4.5" />
               </span>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="font-heading text-lg sm:text-xl font-bold text-[#1c1917]">
+                  <h2 className="font-heading text-lg sm:text-xl font-bold text-[#102019]">
                     Organization &amp; LocalBusiness SEO Readiness
                   </h2>
                   <span
@@ -295,7 +298,7 @@ export default function AdminCompanyClient({
                     {seoReadiness.score}/100 · {seoTone.label}
                   </span>
                 </div>
-                <p className="text-xs text-[#57534d]">
+                <p className="text-xs text-[#4e5e56]">
                   Feeds Google&apos;s TravelAgency JSON-LD, local NAP signals, and
                   Knowledge Panel social sameAs links across the site.
                 </p>
@@ -304,14 +307,14 @@ export default function AdminCompanyClient({
 
             <Link
               href="/admin/seo"
-              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-[#f8fafc] hover:border-[#3f6e15] hover:text-[#3f6e15] px-3.5 py-1.5 text-xs font-semibold text-[#1c1917] transition-colors"
+              className="inline-flex items-center gap-1 rounded-full border border-[#e2dfd7] bg-[#f7f6f2] hover:border-[#f7841e] hover:text-[#f7841e] px-3.5 py-1.5 text-xs font-semibold text-[#102019] transition-colors"
             >
               <span>Meta Titles &amp; Analytics</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-[#f2efe9]">
             <div
               className={`h-full rounded-full transition-all duration-500 ${seoTone.bar}`}
               style={{ width: `${seoReadiness.score}%` }}
@@ -340,17 +343,17 @@ export default function AdminCompanyClient({
         </section>
 
         {/* Section 1: Company Identity & Licensing */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <section className="rounded-2xl border border-[#e2dfd7] bg-white p-5 sm:p-7 shadow-xs space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eae6dd] pb-4">
             <div className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#3f6e15]/10 text-[#3f6e15]">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#f7841e]/10 text-[#f7841e]">
                 <Building2 className="h-4.5 w-4.5" />
               </span>
               <div>
-                <h2 className="font-heading text-xl font-bold text-[#1c1917]">
+                <h2 className="font-heading text-xl font-bold text-[#102019]">
                   Company Identity &amp; Licensing
                 </h2>
-                <p className="text-xs text-[#57534d]">
+                <p className="text-xs text-[#4e5e56]">
                   Brand name, tagline, footer bio, and official registration
                   credentials.
                 </p>
@@ -361,7 +364,7 @@ export default function AdminCompanyClient({
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#3f6e15] hover:bg-[#315710] disabled:opacity-60 px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#f7841e] hover:bg-[#de7110] disabled:opacity-60 px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors cursor-pointer"
               >
                 <Save className="h-3.5 w-3.5" />
                 <span>{saving ? "Saving..." : "Save All Changes"}</span>
@@ -371,7 +374,7 @@ export default function AdminCompanyClient({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1.5">
                 Company / Brand Name *
               </label>
               <input
@@ -382,12 +385,12 @@ export default function AdminCompanyClient({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, siteName: e.target.value }))
                 }
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-none border border-[#e2dfd7] bg-white px-3.5 py-2.5 text-sm text-[#102019] focus:border-[#f7841e] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1.5">
                 Government Registration &amp; Memberships *
               </label>
               <input
@@ -402,12 +405,12 @@ export default function AdminCompanyClient({
                   }))
                 }
                 placeholder="Govt. Regd. 58177/068/069 · TAAN · NMA · NTB"
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-none border border-[#e2dfd7] bg-white px-3.5 py-2.5 text-sm text-[#102019] focus:border-[#f7841e] focus:outline-none"
               />
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1.5">
                 Official Tagline *
               </label>
               <input
@@ -418,12 +421,12 @@ export default function AdminCompanyClient({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, tagline: e.target.value }))
                 }
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-none border border-[#e2dfd7] bg-white px-3.5 py-2.5 text-sm text-[#102019] focus:border-[#f7841e] focus:outline-none"
               />
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1.5">
                 Footer Company Summary *
               </label>
               <textarea
@@ -437,23 +440,23 @@ export default function AdminCompanyClient({
                     footerDescription: e.target.value,
                   }))
                 }
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-none border border-[#e2dfd7] bg-white px-3.5 py-2.5 text-sm text-[#102019] focus:border-[#f7841e] focus:outline-none"
               />
             </div>
           </div>
         </section>
 
         {/* Section 2: Head Office & Direct Contact */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-5">
-          <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#3f6e15]/10 text-[#3f6e15]">
+        <section className="rounded-2xl border border-[#e2dfd7] bg-white p-5 sm:p-7 shadow-xs space-y-5">
+          <div className="flex items-center gap-2.5 border-b border-[#eae6dd] pb-4">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#f7841e]/10 text-[#f7841e]">
               <MapPin className="h-4.5 w-4.5" />
             </span>
             <div>
-              <h2 className="font-heading text-xl font-bold text-[#1c1917]">
+              <h2 className="font-heading text-xl font-bold text-[#102019]">
                 Kathmandu Head Office &amp; Contact Details
               </h2>
-              <p className="text-xs text-[#57534d]">
+              <p className="text-xs text-[#4e5e56]">
                 Synced across your Navbar, Contact Page, Trip Booking Panel, and
                 Footer.
               </p>
@@ -462,7 +465,7 @@ export default function AdminCompanyClient({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1.5">
                 Office Street Address *
               </label>
               <input
@@ -476,12 +479,12 @@ export default function AdminCompanyClient({
                     officeAddress: e.target.value,
                   }))
                 }
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-none border border-[#e2dfd7] bg-white px-3.5 py-2.5 text-sm text-[#102019] focus:border-[#f7841e] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1.5">
                 Office Hours *
               </label>
               <input
@@ -493,16 +496,16 @@ export default function AdminCompanyClient({
                   setForm((prev) => ({ ...prev, officeHours: e.target.value }))
                 }
                 placeholder="Sun–Fri · 9 AM – 6 PM NPT"
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-none border border-[#e2dfd7] bg-white px-3.5 py-2.5 text-sm text-[#102019] focus:border-[#f7841e] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1.5">
                 Official Contact Email *
               </label>
               <div className="relative">
-                <Mail className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Mail className="h-4 w-4 text-[#4e5e56]/75 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="email"
                   required
@@ -514,17 +517,17 @@ export default function AdminCompanyClient({
                       contactEmail: e.target.value,
                     }))
                   }
-                  className="w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                  className="w-full rounded-none border border-[#e2dfd7] bg-white pl-10 pr-3.5 py-2.5 text-sm text-[#102019] focus:border-[#f7841e] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1.5">
                 Hotline / Office Phone *
               </label>
               <div className="relative">
-                <Phone className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Phone className="h-4 w-4 text-[#4e5e56]/75 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   required
@@ -536,13 +539,13 @@ export default function AdminCompanyClient({
                       contactPhone: e.target.value,
                     }))
                   }
-                  className="w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3.5 py-2.5 text-sm font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                  className="w-full rounded-none border border-[#e2dfd7] bg-white pl-10 pr-3.5 py-2.5 text-sm font-mono text-[#102019] focus:border-[#f7841e] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1.5">
                 Primary Nepal WhatsApp Number (with Country Code) *
               </label>
               <div className="flex flex-wrap items-center gap-3">
@@ -560,7 +563,7 @@ export default function AdminCompanyClient({
                       }))
                     }
                     placeholder="+9779800000000"
-                    className="w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3.5 py-2.5 text-sm font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-none border border-[#e2dfd7] bg-white pl-10 pr-3.5 py-2.5 text-sm font-mono text-[#102019] focus:border-[#f7841e] focus:outline-none"
                   />
                 </div>
                 {primaryWaHref && (
@@ -580,16 +583,16 @@ export default function AdminCompanyClient({
         </section>
 
         {/* Section 3: All Social Media Channels */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-5">
-          <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#3f6e15]/10 text-[#3f6e15]">
+        <section className="rounded-2xl border border-[#e2dfd7] bg-white p-5 sm:p-7 shadow-xs space-y-5">
+          <div className="flex items-center gap-2.5 border-b border-[#eae6dd] pb-4">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#f7841e]/10 text-[#f7841e]">
               <Share2 className="h-4.5 w-4.5" />
             </span>
             <div>
-              <h2 className="font-heading text-xl font-bold text-[#1c1917]">
+              <h2 className="font-heading text-xl font-bold text-[#102019]">
                 Social Media Links
               </h2>
-              <p className="text-xs text-[#57534d]">
+              <p className="text-xs text-[#4e5e56]">
                 Facebook, Instagram, TikTok, WhatsApp, YouTube, and TripAdvisor
                 profiles linked in your Footer and Schema.org metadata.
               </p>
@@ -601,22 +604,22 @@ export default function AdminCompanyClient({
               {
                 key: "facebookUrl" as const,
                 label: "Facebook Page URL",
-                placeholder: "https://facebook.com/brothersholidaysadventure",
+                placeholder: "https://facebook.com/nepalfrontiertrek",
               },
               {
                 key: "instagramUrl" as const,
                 label: "Instagram Profile URL",
-                placeholder: "https://instagram.com/brothersholidaysadventure",
+                placeholder: "https://instagram.com/nepalfrontiertrek",
               },
               {
                 key: "tiktokUrl" as const,
                 label: "TikTok Profile URL",
-                placeholder: "https://www.tiktok.com/@brothersholidays",
+                placeholder: "https://www.tiktok.com/@nepalfrontiertrek",
               },
               {
                 key: "youtubeUrl" as const,
                 label: "YouTube Channel URL",
-                placeholder: "https://youtube.com/@brothersholidays",
+                placeholder: "https://youtube.com/@nepalfrontiertrek",
               },
               {
                 key: "tripadvisorUrl" as const,
@@ -628,7 +631,7 @@ export default function AdminCompanyClient({
               return (
                 <div key={field.key}>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-[#57534d]">
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-[#4e5e56]">
                       {field.label}
                     </label>
                     {val.trim() && (
@@ -636,7 +639,7 @@ export default function AdminCompanyClient({
                         href={val.trim()}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#3f6e15] hover:underline"
+                        className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#f7841e] hover:underline"
                       >
                         <span>Open</span>
                         <ArrowUpRight className="h-3 w-3" />
@@ -654,37 +657,37 @@ export default function AdminCompanyClient({
                       }))
                     }
                     placeholder={field.placeholder}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-none border border-[#e2dfd7] bg-white px-3.5 py-2.5 text-sm font-mono text-[#102019] focus:border-[#f7841e] focus:outline-none"
                   />
                 </div>
               );
             })}
 
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1.5">
                 WhatsApp Chat Link (Auto-generated from Primary Number)
               </label>
               <input
                 type="text"
                 readOnly
                 value={primaryWaHref || "Enter Primary WhatsApp Number above"}
-                className="w-full rounded-xl border border-slate-200 bg-[#f8fafc] px-3.5 py-2.5 text-sm font-mono text-[#57534d]"
+                className="w-full rounded-none border border-[#e2dfd7] bg-[#f7f6f2] px-3.5 py-2.5 text-sm font-mono text-[#4e5e56]"
               />
             </div>
           </div>
         </section>
 
         {/* Section 4: Global Representative Desks & Announcement */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-5">
-          <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-slate-100 text-[#1c1917]">
+        <section className="rounded-2xl border border-[#e2dfd7] bg-white p-5 sm:p-7 shadow-xs space-y-5">
+          <div className="flex items-center gap-2.5 border-b border-[#eae6dd] pb-4">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#f2efe9] text-[#102019]">
               <Globe className="h-4.5 w-4.5" />
             </span>
             <div>
-              <h2 className="font-heading text-xl font-bold text-[#1c1917]">
+              <h2 className="font-heading text-xl font-bold text-[#102019]">
                 Global WhatsApp Desks &amp; Seasonal Banner
               </h2>
-              <p className="text-xs text-[#57534d]">
+              <p className="text-xs text-[#4e5e56]">
                 International WhatsApp representatives displayed in the footer
                 Global Desk section (leave blank to hide a desk).
               </p>
@@ -693,7 +696,7 @@ export default function AdminCompanyClient({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1.5">
                 Australia WhatsApp Desk
               </label>
               <input
@@ -707,12 +710,12 @@ export default function AdminCompanyClient({
                   }))
                 }
                 placeholder="+61 426 378 149"
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-none border border-[#e2dfd7] bg-white px-3.5 py-2.5 text-sm font-mono text-[#102019] focus:border-[#f7841e] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1.5">
                 Japan WhatsApp Desk
               </label>
               <input
@@ -726,20 +729,20 @@ export default function AdminCompanyClient({
                   }))
                 }
                 placeholder="+81 80 4107 0813"
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-none border border-[#e2dfd7] bg-white px-3.5 py-2.5 text-sm font-mono text-[#102019] focus:border-[#f7841e] focus:outline-none"
               />
             </div>
 
-            <div className="md:col-span-2 rounded-xl border border-slate-200 bg-[#f8fafc] p-4 space-y-3">
+            <div className="md:col-span-2 rounded-xl border border-[#e2dfd7] bg-[#f7f6f2] p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Megaphone className="h-4 w-4 text-[#3f6e15]" />
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#1c1917]">
+                  <Megaphone className="h-4 w-4 text-[#f7841e]" />
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#102019]">
                     Optional Site-wide Announcement Notice
                   </span>
                 </div>
 
-                <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#1c1917] cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#102019] cursor-pointer">
                   <input
                     type="checkbox"
                     disabled={!canWrite}
@@ -750,7 +753,7 @@ export default function AdminCompanyClient({
                         announcementActive: e.target.checked,
                       }))
                     }
-                    className="h-4 w-4 rounded border-slate-300 text-[#3f6e15] focus:ring-[#3f6e15]"
+                    className="h-4 w-4 rounded border-[#d2cec4] text-[#f7841e] focus:ring-[#f7841e]"
                   />
                   <span>Active</span>
                 </label>
@@ -767,7 +770,7 @@ export default function AdminCompanyClient({
                   }))
                 }
                 placeholder="e.g. Spring 2027 Everest & Manaslu Fixed Departures Now Open"
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-none border border-[#e2dfd7] bg-white px-3.5 py-2 text-sm text-[#102019] focus:border-[#f7841e] focus:outline-none"
               />
             </div>
           </div>
@@ -789,7 +792,7 @@ export default function AdminCompanyClient({
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-full bg-[#3f6e15] hover:bg-[#315710] disabled:opacity-60 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#f7841e] hover:bg-[#de7110] disabled:opacity-60 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors cursor-pointer"
               >
                 <Save className="h-3.5 w-3.5" />
                 <span>
@@ -801,17 +804,17 @@ export default function AdminCompanyClient({
         </section>
 
         {/* Section 5: Homepage Hero Slides */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <section className="rounded-2xl border border-[#e2dfd7] bg-white p-6 shadow-xs space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eae6dd] pb-4">
             <div className="flex items-center gap-2.5">
               <div className="h-9 w-9 rounded-xl bg-amber-50 text-[#f7841e] flex items-center justify-center">
                 <Images className="h-4.5 w-4.5" />
               </div>
               <div>
-                <h2 className="font-heading text-xl font-bold text-[#1c1917]">
+                <h2 className="font-heading text-xl font-bold text-[#102019]">
                   Homepage Hero Slides
                 </h2>
-                <p className="text-xs text-[#57534d]">
+                <p className="text-xs text-[#4e5e56]">
                   Upload hero photos, edit titles &amp; elevations, and link to any trekking route (up to 4 shown in the bottom dock).
                 </p>
               </div>
@@ -840,7 +843,7 @@ export default function AdminCompanyClient({
                     },
                   ])
                 }
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#3f6e15]/30 bg-[#e9f5dc] px-4 py-2 text-xs font-bold text-[#315710] hover:bg-[#3f6e15] hover:text-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#f7841e]/30 bg-[#fff4ea] px-4 py-2 text-xs font-bold text-[#de7110] hover:bg-[#f7841e] hover:text-white transition-colors cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add Hero Slide</span>
@@ -852,10 +855,10 @@ export default function AdminCompanyClient({
             {heroSlides.map((slide, idx) => (
               <div
                 key={slide.id}
-                className="rounded-xl border border-slate-200 bg-[#f8fafc] p-4 space-y-4"
+                className="rounded-xl border border-[#e2dfd7] bg-[#f7f6f2] p-4 space-y-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#3f6e15]">
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#f7841e]">
                     Slide #{idx + 1}
                   </span>
 
@@ -876,7 +879,7 @@ export default function AdminCompanyClient({
                           })
                         }
                         title="Move up"
-                        className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 hover:text-[#1c1917] disabled:opacity-40 cursor-pointer"
+                        className="rounded-lg border border-[#e2dfd7] bg-white p-1.5 text-[#4e5e56] hover:text-[#102019] disabled:opacity-40 cursor-pointer"
                       >
                         <ArrowUp className="h-3.5 w-3.5" />
                       </button>
@@ -895,7 +898,7 @@ export default function AdminCompanyClient({
                           })
                         }
                         title="Move down"
-                        className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 hover:text-[#1c1917] disabled:opacity-40 cursor-pointer"
+                        className="rounded-lg border border-[#e2dfd7] bg-white p-1.5 text-[#4e5e56] hover:text-[#102019] disabled:opacity-40 cursor-pointer"
                       >
                         <ArrowDown className="h-3.5 w-3.5" />
                       </button>
@@ -920,7 +923,7 @@ export default function AdminCompanyClient({
                 <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-4 items-start">
                   {/* Preview & Upload */}
                   <div className="space-y-2">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-900">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-[#e2dfd7] bg-slate-900">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={slide.image}
@@ -929,7 +932,7 @@ export default function AdminCompanyClient({
                       />
                     </div>
                     {canWrite && (
-                      <label className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-[#1c1917] hover:border-[#3f6e15] hover:text-[#3f6e15] transition-colors cursor-pointer">
+                      <label className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#d2cec4] bg-white px-3 py-2 text-xs font-semibold text-[#102019] hover:border-[#f7841e] hover:text-[#f7841e] transition-colors cursor-pointer">
                         {uploadingSlideIdx === idx ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
                         ) : (
@@ -998,7 +1001,7 @@ export default function AdminCompanyClient({
                         />
                       </label>
                     )}
-                    <p className="text-[11px] text-[#57534d] text-center">
+                    <p className="text-[11px] text-[#4e5e56] text-center">
                       JPG, PNG, or WebP · Max 5 MB
                     </p>
                   </div>
@@ -1006,7 +1009,7 @@ export default function AdminCompanyClient({
                   {/* Fields */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1">
                         Trek Title
                       </label>
                       <input
@@ -1023,12 +1026,12 @@ export default function AdminCompanyClient({
                             )
                           )
                         }
-                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                        className="w-full rounded-none border border-[#e2dfd7] bg-white px-3 py-2 text-sm text-[#102019] focus:border-[#f7841e] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1">
                         Elevation Label
                       </label>
                       <input
@@ -1045,12 +1048,12 @@ export default function AdminCompanyClient({
                           )
                         }
                         placeholder="5,364 M"
-                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                        className="w-full rounded-none border border-[#e2dfd7] bg-white px-3 py-2 text-sm font-mono text-[#102019] focus:border-[#f7841e] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1">
                         Short Thumbnail Label
                       </label>
                       <input
@@ -1067,12 +1070,12 @@ export default function AdminCompanyClient({
                           )
                         }
                         placeholder="e.g. Gokyo Lakes"
-                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                        className="w-full rounded-none border border-[#e2dfd7] bg-white px-3 py-2 text-sm text-[#102019] focus:border-[#f7841e] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1">
                         Duration (Quick Stat)
                       </label>
                       <input
@@ -1089,12 +1092,12 @@ export default function AdminCompanyClient({
                           )
                         }
                         placeholder="12–14 Days"
-                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                        className="w-full rounded-none border border-[#e2dfd7] bg-white px-3 py-2 text-sm text-[#102019] focus:border-[#f7841e] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1">
                         Difficulty (Quick Stat)
                       </label>
                       <input
@@ -1111,12 +1114,12 @@ export default function AdminCompanyClient({
                           )
                         }
                         placeholder="Moderate–Challenging"
-                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                        className="w-full rounded-none border border-[#e2dfd7] bg-white px-3 py-2 text-sm text-[#102019] focus:border-[#f7841e] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1">
                         Starting Price (Quick Stat)
                       </label>
                       <input
@@ -1133,12 +1136,12 @@ export default function AdminCompanyClient({
                           )
                         }
                         placeholder="From $1,150"
-                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                        className="w-full rounded-none border border-[#e2dfd7] bg-white px-3 py-2 text-sm text-[#102019] focus:border-[#f7841e] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1">
                         Category Badge
                       </label>
                       <input
@@ -1156,12 +1159,12 @@ export default function AdminCompanyClient({
                           )
                         }
                         placeholder="Classic Trekking"
-                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                        className="w-full rounded-none border border-[#e2dfd7] bg-white px-3 py-2 text-sm text-[#102019] focus:border-[#f7841e] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1">
                         Availability / Subtitle
                       </label>
                       <input
@@ -1179,12 +1182,12 @@ export default function AdminCompanyClient({
                           )
                         }
                         placeholder="2026–2027 Departures Open"
-                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                        className="w-full rounded-none border border-[#e2dfd7] bg-white px-3 py-2 text-sm text-[#102019] focus:border-[#f7841e] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1">
                         Destination Link
                       </label>
                       <input
@@ -1202,12 +1205,12 @@ export default function AdminCompanyClient({
                           )
                         }
                         placeholder="/destinations/everest-base-camp-trek"
-                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                        className="w-full rounded-none border border-[#e2dfd7] bg-white px-3 py-2 text-sm font-mono text-[#102019] focus:border-[#f7841e] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1">
                         Image Path / URL
                       </label>
                       <input
@@ -1224,12 +1227,12 @@ export default function AdminCompanyClient({
                             )
                           )
                         }
-                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                        className="w-full rounded-none border border-[#e2dfd7] bg-white px-3 py-2 text-sm font-mono text-[#102019] focus:border-[#f7841e] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#57534d] mb-1">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1">
                         Sky Tone (Navbar Contrast)
                       </label>
                       <select
@@ -1250,7 +1253,7 @@ export default function AdminCompanyClient({
                             )
                           )
                         }
-                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                        className="w-full rounded-none border border-[#e2dfd7] bg-white px-3 py-2 text-sm text-[#102019] focus:border-[#f7841e] focus:outline-none"
                       >
                         <option value="light">Light Sky (Dark Text)</option>
                         <option value="dark">Dark Sky (White Text)</option>
@@ -1279,7 +1282,7 @@ export default function AdminCompanyClient({
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-full bg-[#3f6e15] hover:bg-[#315710] disabled:opacity-60 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#f7841e] hover:bg-[#de7110] disabled:opacity-60 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors cursor-pointer"
               >
                 <Save className="h-3.5 w-3.5" />
                 <span>

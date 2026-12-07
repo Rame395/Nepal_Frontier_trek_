@@ -247,11 +247,7 @@ function serializeTrip(t: PrismaTripFull): TripDTO {
   };
 }
 
-export async function getSiteSettings(): Promise<SiteSettingDTO> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("settings");
-
+export async function getAdminSiteSettings(): Promise<SiteSettingDTO> {
   const row = await prisma.siteSetting.findUnique({
     where: { id: "default" },
   });
@@ -292,6 +288,14 @@ export async function getSiteSettings(): Promise<SiteSettingDTO> {
     defaultOgImage: row.defaultOgImage,
     heroSlides: parseHeroSlides(row.heroSlides),
   };
+}
+
+export async function getSiteSettings(): Promise<SiteSettingDTO> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("settings");
+
+  return getAdminSiteSettings();
 }
 
 export async function getPageSeo(routePath: string): Promise<PageSeoDTO | null> {

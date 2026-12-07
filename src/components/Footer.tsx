@@ -290,7 +290,7 @@ export default function Footer({ settings }: { settings?: SiteSettingDTO }) {
                 <img
                   src="/images/nepal-frontier-trek-logo-light.png"
                   alt="Nepal Frontier Trek"
-                  className="h-9 w-auto object-contain"
+                  className="h-10 w-auto object-contain"
                 />
               </Link>
 

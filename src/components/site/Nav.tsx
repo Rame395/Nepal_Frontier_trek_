@@ -308,7 +308,7 @@ export function Nav({
                   : "/images/nepal-frontier-trek-logo.png"
               }
               alt="Nepal Frontier Trek"
-              className="h-8 xl:h-10 w-auto object-contain"
+              className="h-9 xl:h-11 w-auto object-contain"
             />
           </Link>
 
