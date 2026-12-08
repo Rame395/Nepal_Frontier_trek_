@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import type { ArchiveEntryDTO } from "@/lib/types";
 import { FieldIcon } from "@/components/site/FieldIcon";
+import { SafeImage } from "@/components/ui/SafeImage";
 
 export function ArchiveClient({
   initialEntries,
@@ -412,9 +413,10 @@ export function ArchiveClient({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <article className="group rounded-3xl bg-surface-container-lowest p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between border border-outline-variant/30">
               <div className="relative w-full h-56 rounded-2xl overflow-hidden bg-surface-container">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                <SafeImage
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                   alt="Annapurna North Face Traverse 1984"
                   src="/images/trips/annapurna.jpg"
                 />
@@ -528,9 +530,10 @@ export function ArchiveClient({
 
             <article className="group rounded-3xl bg-surface-container-lowest p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between border border-outline-variant/30">
               <div className="relative w-full h-56 rounded-2xl overflow-hidden bg-surface-container">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                <SafeImage
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                   alt="Khumbu Meteorological Diaries 1995"
                   src="/images/trips/everest.jpg"
                 />

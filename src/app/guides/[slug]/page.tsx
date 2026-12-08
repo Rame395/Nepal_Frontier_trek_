@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { ArrowLeft, Calendar, Clock, MapPin } from "lucide-react";
 import { TripCard } from "@/components/destinations/TripCard";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { getPublishedTrips, getSiteSettings } from "@/lib/data";
 import { sanitizeRichHtml } from "@/lib/html-sanitize";
 import prisma from "@/lib/prisma";
@@ -199,12 +200,14 @@ export default async function TravelGuidePage({
 
           {/* Hero Photograph */}
           {guide.heroImage && (
-            <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+            <div className="relative h-[320px] sm:h-[420px] overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+              <SafeImage
                 src={guide.heroImage}
                 alt={guide.title}
-                className="w-full max-h-[420px] object-cover"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 900px"
+                className="object-cover"
               />
             </div>
           )}

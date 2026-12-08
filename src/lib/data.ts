@@ -90,7 +90,7 @@ const DEFAULT_SITE_SETTINGS: SiteSettingDTO = {
   id: "default",
   siteName: "Nepal Frontier Trek",
   tagline: "Himalayan Field Journal & Premium Expeditions",
-  contactEmail: "info@brothersholidays.com",
+  contactEmail: "info@nepalfrontiertrek.com",
   contactPhone: "+977-1-4700000",
   whatsappNumber: "+9779800000000",
   officeAddress: "Thamel, Kathmandu 44600, Nepal",

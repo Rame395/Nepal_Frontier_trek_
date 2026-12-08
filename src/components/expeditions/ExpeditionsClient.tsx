@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import type { ExpeditionObjectiveDTO } from "@/lib/types";
 import { FieldIcon } from "@/components/site/FieldIcon";
+import { SafeImage } from "@/components/ui/SafeImage";
 
 export function ExpeditionsClient({
   objectives,
@@ -492,10 +493,12 @@ export function ExpeditionsClient({
                       <td className="py-5 px-6">
                         <div className="flex items-center gap-4">
                           {obj.image ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
+                            <SafeImage
                               className="w-14 h-14 rounded-lg object-cover shadow-sm group-hover:scale-105 transition-transform"
                               alt={obj.name}
+                              width={56}
+                              height={56}
+                              sizes="56px"
                               src={obj.image}
                             />
                           ) : (

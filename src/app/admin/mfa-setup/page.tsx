@@ -4,12 +4,9 @@ import { requireAdmin } from "@/lib/auth/guards";
 import AdminMfaSetupClient from "@/components/admin/AdminMfaSetupClient";
 
 async function MfaSetupGate() {
-  const auth = await requireAdmin({ allowPendingMfa: true });
-  if (auth.mfaVerified) {
-    redirect("/admin");
-  }
+  const auth = await requireAdmin();
   if (auth.admin.mfaEnabled) {
-    redirect("/admin/mfa-verify");
+    redirect("/admin/security");
   }
 
   return (

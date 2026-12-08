@@ -13,6 +13,7 @@ import {
   absoluteUrl,
   buildBreadcrumbJsonLd,
   buildCollectionItemListJsonLd,
+  buildFaqJsonLd,
 } from "@/lib/seo";
 
 export async function generateStaticParams() {
@@ -112,6 +113,21 @@ async function CountryLandingContent({
     country.blurb?.trim() ||
     `Guided trekking routes, alpine passes, and cultural journeys across ${country.name}, curated by our Kathmandu operations team.`;
 
+  const countryFaqs = [
+    {
+      question: `What are the best seasons for trekking in ${country.name}?`,
+      answer: `Spring (March to May) and Autumn (September to November) offer the clearest mountain visibility and stable trail conditions in ${country.name}.`,
+    },
+    {
+      question: `Does Nepal Frontier Trek arrange all ${country.name} permits and local guides?`,
+      answer: `Yes. Every ${country.name} departure includes required national park or restricted-area permits, licensed local guides, accommodation, and Kathmandu operational support.`,
+    },
+    {
+      question: `How many itineraries are currently available in ${country.name}?`,
+      answer: `We currently operate ${trips.length} curated routes in ${country.name}, customizable for solo trekkers, private groups, and fixed small-group departures.`,
+    },
+  ];
+
   return (
     <>
       <JsonLd
@@ -129,6 +145,7 @@ async function CountryLandingContent({
           trips,
         })}
       />
+      <JsonLd data={buildFaqJsonLd(countryFaqs)} />
       <TaxonomyLandingView
         eyebrow="Himalayan Country Guide"
         title={`${country.name} Expeditions & Treks`}

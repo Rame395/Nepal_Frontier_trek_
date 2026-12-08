@@ -2,6 +2,7 @@
 
 import type { FormEvent } from "react";
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -13,6 +14,8 @@ import {
   Phone,
 } from "lucide-react";
 import type { SiteSettingDTO } from "@/lib/types";
+import { authFetch } from "@/lib/auth/client";
+import { HoneypotField } from "@/components/auth/HoneypotField";
 
 const TREK_LINKS = [
   { name: "Everest Base Camp", href: "/destinations/everest-base-camp-trek" },
@@ -196,6 +199,7 @@ export default function Footer({ settings }: { settings?: SiteSettingDTO }) {
     "idle" | "loading" | "success" | "error"
   >("idle");
   const [newsletterMsg, setNewsletterMsg] = useState<string>("");
+  const [website, setWebsite] = useState("");
 
   const rawEmail = settings?.contactEmail?.trim();
   const contactEmail =
@@ -229,12 +233,12 @@ export default function Footer({ settings }: { settings?: SiteSettingDTO }) {
     setNewsletterState("loading");
     setNewsletterMsg("");
     try {
-      const res = await fetch("/api/newsletter", {
+      const res = await authFetch("/api/newsletter", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: newsletterEmail.trim(),
           source: "footer",
+          website,
         }),
       });
       const data = (await res.json()) as {
@@ -286,10 +290,11 @@ export default function Footer({ settings }: { settings?: SiteSettingDTO }) {
                 className="inline-block"
                 aria-label="Nepal Frontier Trek Home"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src="/images/nepal-frontier-trek-logo-light.png"
                   alt="Nepal Frontier Trek"
+                  width={180}
+                  height={52}
                   className="h-10 w-auto object-contain"
                 />
               </Link>
@@ -474,6 +479,7 @@ export default function Footer({ settings }: { settings?: SiteSettingDTO }) {
               </p>
 
               <form onSubmit={handleSubscribe} className="space-y-2.5">
+                <HoneypotField value={website} onChange={setWebsite} />
                 <input
                   type="email"
                   required

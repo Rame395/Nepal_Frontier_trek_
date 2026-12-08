@@ -1,5 +1,6 @@
 import "server-only";
 import nodemailer from "nodemailer";
+import { getAdminPortalBasePath } from "@/lib/auth/admin-portal";
 
 function getSiteOrigin(): string {
   return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(
@@ -33,6 +34,17 @@ async function sendEmailMessage(params: {
   const smtp = getSmtpConfig();
 
   if (!smtp) {
+    if (process.env.DISABLE_AUTH_EMAIL_LOG === "true") {
+      console.error(
+        "[AUTH EMAIL ERROR] SMTP is not configured and DISABLE_AUTH_EMAIL_LOG=true; email was not delivered."
+      );
+      return;
+    }
+    if (process.env.NODE_ENV === "production") {
+      console.warn(
+        "[SECURITY WARNING] SMTP is not configured in production; logging auth email preview to stdout. Configure SMTP_* and set DISABLE_AUTH_EMAIL_LOG=true."
+      );
+    }
     console.info("\n┌─────────────────────────────────────────────────────────────────────────");
     console.info("│ [AUTH EMAIL PREVIEW — SMTP not configured]");
     console.info(`│ To:      ${params.to}`);
@@ -119,7 +131,9 @@ export async function sendPasswordResetEmail(params: {
   portal: "admin" | "customer";
 }): Promise<void> {
   const path =
-    params.portal === "admin" ? "/admin/reset-password" : "/reset-password";
+    params.portal === "admin"
+      ? `${getAdminPortalBasePath()}/reset-password`
+      : "/reset-password";
   const resetUrl = `${getSiteOrigin()}${path}?token=${encodeURIComponent(
     params.rawToken
   )}`;

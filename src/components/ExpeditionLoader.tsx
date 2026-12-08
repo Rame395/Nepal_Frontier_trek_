@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 interface ExpeditionLoaderProps {
@@ -210,10 +211,12 @@ export default function ExpeditionLoader({ onComplete }: ExpeditionLoaderProps) 
       <div className="relative z-10 flex w-full max-w-[640px] flex-col items-center px-6 text-center">
         {/* Logo */}
         <div className="bl-rise" style={{ animationDelay: "0.1s" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src="/images/nepal-frontier-trek-logo-light.png"
             alt="Nepal Frontier Trek"
+            width={360}
+            height={104}
+            priority
             className="h-20 w-auto object-contain drop-shadow-[0_8px_24px_rgba(0,0,0,0.6)] sm:h-24 md:h-28"
             draggable={false}
           />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { ArrowRight, MapPin } from "lucide-react";
+import { SafeImage } from "@/components/ui/SafeImage";
 import prisma from "@/lib/prisma";
 
 export const instant = false;
@@ -58,12 +59,13 @@ export default async function GuidesIndexPage() {
                 className="group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xs hover:border-[#3f6e15]/35 hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-stone-100">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-100">
+                    <SafeImage
                       src={g.heroImage || "/images/trips/kathmandu.jpg"}
                       alt={g.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
                   <div className="p-5 space-y-2.5">

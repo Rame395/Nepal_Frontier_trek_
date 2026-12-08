@@ -92,7 +92,7 @@ export default function AdminMfaVerifyClient({
 
   async function handleLogout() {
     await authFetch("/api/admin/auth/logout", { method: "POST" });
-    router.push("/admin/login");
+    router.push("/");
     router.refresh();
   }
 

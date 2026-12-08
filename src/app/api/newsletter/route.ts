@@ -1,6 +1,13 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
+import {
+  enforceEmailRateLimit,
+  enforceIpRateLimit,
+  honeypotFakeSuccess,
+  isHoneypotTriggered,
+} from "@/lib/auth/public-form-guard";
+import { verifyCsrf } from "@/lib/auth/request";
 
 const newsletterSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address").max(160),
@@ -9,8 +16,25 @@ const newsletterSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  const csrf = await verifyCsrf(request);
+  if (!csrf.ok) {
+    return NextResponse.json({ ok: false, error: csrf.error }, { status: 403 });
+  }
+
+  const ipBlocked = await enforceIpRateLimit(
+    request,
+    "newsletter",
+    15,
+    15 * 60 * 1000,
+    "Too many subscription requests. Please wait a few minutes."
+  );
+  if (ipBlocked) return ipBlocked;
+
   try {
     const json = await request.json();
+    if (isHoneypotTriggered(json)) {
+      return honeypotFakeSuccess({ alreadySubscribed: false });
+    }
     const parsed = newsletterSchema.safeParse(json);
 
     if (!parsed.success) {
@@ -24,6 +48,15 @@ export async function POST(request: Request) {
     }
 
     const emailNormalized = parsed.data.email.toLowerCase();
+    const emailBlocked = await enforceEmailRateLimit(
+      emailNormalized,
+      "newsletter",
+      6,
+      15 * 60 * 1000,
+      "Too many subscription attempts for this email. Please try again later."
+    );
+    if (emailBlocked) return emailBlocked;
+
     const existing = await prisma.newsletterSubscriber.findUnique({
       where: { email: emailNormalized },
     });

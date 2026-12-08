@@ -631,7 +631,7 @@ model SiteSetting {
   id                     String   @id @default("default")
   siteName               String   @default("Nepal Frontier Trek")
   tagline                String   @default("Himalayan Field Journal & Premium Expeditions")
-  contactEmail           String   @default("info@brothersholidays.com")
+  contactEmail           String   @default("info@nepalfrontiertrek.com")
   contactPhone           String   @default("+977-1-4700000")
   whatsappNumber         String   @default("+9779800000000")
   officeAddress          String   @default("Thamel, Kathmandu 44600, Nepal")
@@ -862,4 +862,18 @@ model TeamMember {
   updatedAt   DateTime @updatedAt
 
   @@index([isPublished, sortOrder])
+}
+
+model UrlRedirect {
+  id              String   @id @default(cuid())
+  sourcePath      String   @unique
+  destinationPath String
+  statusCode      Int      @default(301)
+  isActive        Boolean  @default(true)
+  note            String?
+  hitCount        Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([isActive, sourcePath])
 }

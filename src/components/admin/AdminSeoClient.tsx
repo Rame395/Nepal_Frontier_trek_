@@ -4,14 +4,19 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  Activity,
+  AlertTriangle,
+  ArrowRight,
   ArrowUpRight,
   Check,
   Globe,
   Loader2,
   Plus,
+  Route,
   Search,
   Share2,
   Sparkles,
+  Trash2,
   X,
 } from "lucide-react";
 import { authFetch } from "@/lib/auth/client";
@@ -19,7 +24,28 @@ import { HERO_IMAGE_PRESETS } from "@/lib/admin-presets";
 import type { PageSeoDTO, SiteSettingDTO } from "@/lib/types";
 import AdminShell, { type AdminIdentityDTO } from "./AdminShell";
 
-type SeoTab = "global" | "pages";
+type SeoTab = "global" | "pages" | "redirects" | "audit";
+
+export interface UrlRedirectDTO {
+  id: string;
+  sourcePath: string;
+  destinationPath: string;
+  statusCode: number;
+  isActive: boolean;
+  note: string | null;
+  hitCount: number;
+  createdAt: string;
+}
+
+export interface SeoAuditItemDTO {
+  key: string;
+  entityType: "Trip" | "Blog" | "Region" | "Guide";
+  title: string;
+  publicPath: string;
+  editPath: string;
+  metaTitle: string | null;
+  issues: string[];
+}
 
 const CORE_ROUTES: { routePath: string; label: string }[] = [
   { routePath: "/", label: "Homepage" },
@@ -90,12 +116,16 @@ export default function AdminSeoClient({
   permissions,
   initialSettings,
   initialPageSeos,
+  initialRedirects,
+  auditItems,
   siteUrl,
 }: {
   admin: AdminIdentityDTO;
   permissions: readonly string[];
   initialSettings: SiteSettingDTO;
   initialPageSeos: PageSeoDTO[];
+  initialRedirects: UrlRedirectDTO[];
+  auditItems: SeoAuditItemDTO[];
   siteUrl: string;
 }) {
   const router = useRouter();
@@ -105,6 +135,20 @@ export default function AdminSeoClient({
     type: "ok" | "err";
     text: string;
   } | null>(null);
+
+  // Redirect Manager state
+  const [redirects, setRedirects] = useState<UrlRedirectDTO[]>(initialRedirects);
+  const [redirectForm, setRedirectForm] = useState({
+    sourcePath: "",
+    destinationPath: "",
+    statusCode: 301,
+    note: "",
+  });
+
+  // SEO Health Audit filter
+  const [auditFilter, setAuditFilter] = useState<
+    "ALL" | "ISSUES" | "Trip" | "Blog" | "Region" | "Guide"
+  >("ISSUES");
 
   // Global Site SEO & Analytics state (Company & Social live in /admin/company)
   const [settings, setSettings] = useState({
@@ -253,6 +297,91 @@ export default function AdminSeoClient({
     }
   }
 
+  async function createRedirectRule(e: React.FormEvent) {
+    e.preventDefault();
+    setSaving(true);
+    setStatusMsg(null);
+    try {
+      const res = await authFetch("/api/admin/redirects", {
+        method: "POST",
+        body: JSON.stringify(redirectForm),
+      });
+      const json = (await res.json()) as {
+        ok: boolean;
+        redirect?: UrlRedirectDTO;
+        error?: string;
+      };
+      if (!res.ok || !json.ok || !json.redirect) {
+        setStatusMsg({
+          type: "err",
+          text: json.error || "Unable to create redirect rule.",
+        });
+        return;
+      }
+      setRedirects((prev) => [json.redirect!, ...prev]);
+      setRedirectForm({ sourcePath: "", destinationPath: "", statusCode: 301, note: "" });
+      setStatusMsg({
+        type: "ok",
+        text: `Redirect ${json.redirect.sourcePath} -> ${json.redirect.destinationPath} (${json.redirect.statusCode}) activated.`,
+      });
+    } catch {
+      setStatusMsg({ type: "err", text: "Network error creating redirect." });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function toggleRedirectActive(rule: UrlRedirectDTO) {
+    setStatusMsg(null);
+    try {
+      const res = await authFetch(`/api/admin/redirects/${rule.id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ isActive: !rule.isActive }),
+      });
+      const json = (await res.json()) as {
+        ok: boolean;
+        redirect?: UrlRedirectDTO;
+        error?: string;
+      };
+      if (!res.ok || !json.ok || !json.redirect) {
+        setStatusMsg({
+          type: "err",
+          text: json.error || "Unable to update redirect status.",
+        });
+        return;
+      }
+      setRedirects((prev) =>
+        prev.map((r) => (r.id === rule.id ? json.redirect! : r))
+      );
+    } catch {
+      setStatusMsg({ type: "err", text: "Network error updating redirect." });
+    }
+  }
+
+  async function deleteRedirectRule(rule: UrlRedirectDTO) {
+    setStatusMsg(null);
+    try {
+      const res = await authFetch(`/api/admin/redirects/${rule.id}`, {
+        method: "DELETE",
+      });
+      const json = (await res.json()) as { ok: boolean; error?: string };
+      if (!res.ok || !json.ok) {
+        setStatusMsg({
+          type: "err",
+          text: json.error || "Unable to delete redirect rule.",
+        });
+        return;
+      }
+      setRedirects((prev) => prev.filter((r) => r.id !== rule.id));
+      setStatusMsg({
+        type: "ok",
+        text: `Deleted redirect rule for ${rule.sourcePath}.`,
+      });
+    } catch {
+      setStatusMsg({ type: "err", text: "Network error deleting redirect." });
+    }
+  }
+
   const extraSavedRoutes = pageSeoList.filter(
     (p) => !CORE_ROUTES.some((c) => c.routePath === p.routePath)
   );
@@ -314,6 +443,56 @@ export default function AdminSeoClient({
             }`}
           >
             {pageSeoList.length}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            setTab("redirects");
+            setStatusMsg(null);
+          }}
+          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold cursor-pointer transition-colors ${
+            tab === "redirects"
+              ? "bg-[#f7841e] text-white shadow-xs"
+              : "border border-[#e2dfd7] bg-white text-[#4e5e56] hover:border-[#f7841e] hover:text-[#f7841e]"
+          }`}
+        >
+          <Route className="h-4 w-4" />
+          <span>301 / 302 Redirects</span>
+          <span
+            className={`rounded-full px-2 py-0.5 text-xs tabular-nums ${
+              tab === "redirects"
+                ? "bg-white/20 text-white"
+                : "bg-[#f2efe9] text-[#4e5e56]"
+            }`}
+          >
+            {redirects.length}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            setTab("audit");
+            setStatusMsg(null);
+          }}
+          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold cursor-pointer transition-colors ${
+            tab === "audit"
+              ? "bg-[#f7841e] text-white shadow-xs"
+              : "border border-[#e2dfd7] bg-white text-[#4e5e56] hover:border-[#f7841e] hover:text-[#f7841e]"
+          }`}
+        >
+          <Activity className="h-4 w-4" />
+          <span>SEO Health Audit</span>
+          <span
+            className={`rounded-full px-2 py-0.5 text-xs tabular-nums ${
+              tab === "audit"
+                ? "bg-white/20 text-white"
+                : "bg-amber-50 text-amber-800"
+            }`}
+          >
+            {auditItems.filter((i) => i.issues.length > 0).length} issues
           </span>
         </button>
       </div>
@@ -916,6 +1095,293 @@ export default function AdminSeoClient({
               </button>
             </div>
           </form>
+        </div>
+      )}
+
+      {/* TAB 3: 301 / 302 REDIRECT MANAGER */}
+      {tab === "redirects" && (
+        <div className="space-y-6">
+          <form
+            onSubmit={createRedirectRule}
+            className="rounded-2xl border border-[#e2dfd7] bg-white p-6 shadow-xs space-y-4"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#eae6dd] pb-3">
+              <div>
+                <h2 className="font-heading text-xl font-bold uppercase text-[#102019]">
+                  Add 301 / 302 Redirect Rule
+                </h2>
+                <p className="text-xs text-[#4e5e56]">
+                  Cached in memory for 30s in Next.js Proxy for near-zero latency
+                  without hitting PostgreSQL on every page request.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-12">
+              <div className="sm:col-span-4">
+                <label className={LABEL_CLS}>Old Source Path *</label>
+                <input
+                  type="text"
+                  required
+                  value={redirectForm.sourcePath}
+                  onChange={(e) =>
+                    setRedirectForm((p) => ({ ...p, sourcePath: e.target.value }))
+                  }
+                  placeholder="/old-everest-trek"
+                  className={`${INPUT_CLS} font-mono text-xs`}
+                />
+              </div>
+
+              <div className="sm:col-span-5">
+                <label className={LABEL_CLS}>New Destination Path or URL *</label>
+                <input
+                  type="text"
+                  required
+                  value={redirectForm.destinationPath}
+                  onChange={(e) =>
+                    setRedirectForm((p) => ({
+                      ...p,
+                      destinationPath: e.target.value,
+                    }))
+                  }
+                  placeholder="/destinations/everest-base-camp-trek"
+                  className={`${INPUT_CLS} font-mono text-xs`}
+                />
+              </div>
+
+              <div className="sm:col-span-3">
+                <label className={LABEL_CLS}>HTTP Status</label>
+                <select
+                  value={redirectForm.statusCode}
+                  onChange={(e) =>
+                    setRedirectForm((p) => ({
+                      ...p,
+                      statusCode: Number(e.target.value),
+                    }))
+                  }
+                  className={INPUT_CLS}
+                >
+                  <option value={301}>301 Permanent</option>
+                  <option value={302}>302 Temporary</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div className="flex-1 min-w-[220px]">
+                <label className={LABEL_CLS}>Internal Note (Optional)</label>
+                <input
+                  type="text"
+                  value={redirectForm.note}
+                  onChange={(e) =>
+                    setRedirectForm((p) => ({ ...p, note: e.target.value }))
+                  }
+                  placeholder="Migrated legacy trip URL"
+                  className={INPUT_CLS}
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={saving}
+                className="inline-flex h-[42px] items-center gap-2 rounded-xl bg-[#f7841e] hover:bg-[#de7110] px-5 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer"
+              >
+                <Plus className="h-4 w-4" />
+                <span>Add Redirect</span>
+              </button>
+            </div>
+          </form>
+
+          <div className="rounded-2xl border border-[#e2dfd7] bg-white overflow-hidden shadow-xs">
+            <div className="border-b border-[#eae6dd] px-6 py-4 flex items-center justify-between">
+              <h3 className="font-heading text-lg font-bold uppercase text-[#102019]">
+                Configured Redirect Rules ({redirects.length})
+              </h3>
+            </div>
+
+            {redirects.length === 0 ? (
+              <p className="p-6 text-sm text-[#4e5e56]">
+                No custom redirect rules configured yet.
+              </p>
+            ) : (
+              <div className="divide-y divide-[#eae6dd]">
+                {redirects.map((rule) => (
+                  <div
+                    key={rule.id}
+                    className="px-6 py-4 flex flex-wrap items-center justify-between gap-4"
+                  >
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+                        <span className="font-semibold text-[#102019]">
+                          {rule.sourcePath}
+                        </span>
+                        <ArrowRight className="h-3.5 w-3.5 text-[#f7841e]" />
+                        <span className="text-[#113224]">{rule.destinationPath}</span>
+                        <span className="rounded-full border border-[#d2cec4] bg-[#f7f6f2] px-2 py-0.5 text-[11px] font-semibold">
+                          {rule.statusCode}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#4e5e56] tabular-nums">
+                        {rule.hitCount} hits
+                        {rule.note ? ` · ${rule.note}` : ""}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => toggleRedirectActive(rule)}
+                        className={`rounded-full px-3 py-1 text-xs font-semibold cursor-pointer border ${
+                          rule.isActive
+                            ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                            : "border-[#d2cec4] bg-[#f7f6f2] text-[#4e5e56]"
+                        }`}
+                      >
+                        {rule.isActive ? "Active" : "Paused"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => deleteRedirectRule(rule)}
+                        aria-label={`Delete redirect ${rule.sourcePath}`}
+                        className="rounded-lg border border-rose-200 bg-rose-50 p-2 text-rose-700 hover:bg-rose-100 cursor-pointer"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 4: SEO HEALTH AUDIT */}
+      {tab === "audit" && (
+        <div className="space-y-6">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-2xl border border-[#e2dfd7] bg-white p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#4e5e56]">
+                Total Pages Audited
+              </p>
+              <p className="mt-1 font-heading text-3xl font-bold text-[#102019] tabular-nums">
+                {auditItems.length}
+              </p>
+            </div>
+            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-emerald-800">
+                Healthy (0 Issues)
+              </p>
+              <p className="mt-1 font-heading text-3xl font-bold text-emerald-900 tabular-nums">
+                {auditItems.filter((i) => i.issues.length === 0).length}
+              </p>
+            </div>
+            <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-amber-800">
+                Pages Needing Fixes
+              </p>
+              <p className="mt-1 font-heading text-3xl font-bold text-amber-900 tabular-nums">
+                {auditItems.filter((i) => i.issues.length > 0).length}
+              </p>
+            </div>
+            <div className="rounded-2xl border border-rose-200 bg-rose-50/70 p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-rose-800">
+                Duplicate Meta Titles
+              </p>
+              <p className="mt-1 font-heading text-3xl font-bold text-rose-900 tabular-nums">
+                {
+                  auditItems.filter((i) =>
+                    i.issues.includes("Duplicate Meta Title")
+                  ).length
+                }
+              </p>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-[#e2dfd7] bg-white overflow-hidden shadow-xs">
+            <div className="border-b border-[#eae6dd] px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+              <h3 className="font-heading text-lg font-bold uppercase text-[#102019]">
+                Published Content Metadata Scan
+              </h3>
+              <div className="flex flex-wrap gap-1.5">
+                {(["ISSUES", "ALL", "Trip", "Blog", "Region", "Guide"] as const).map(
+                  (f) => (
+                    <button
+                      key={f}
+                      type="button"
+                      onClick={() => setAuditFilter(f)}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+                        auditFilter === f
+                          ? "bg-[#102019] text-white"
+                          : "border border-[#e2dfd7] bg-[#f7f6f2] text-[#4e5e56] hover:border-[#f7841e]"
+                      }`}
+                    >
+                      {f === "ISSUES" ? "Issues Only" : f === "ALL" ? "All" : f}
+                    </button>
+                  )
+                )}
+              </div>
+            </div>
+
+            <div className="divide-y divide-[#eae6dd]">
+              {auditItems
+                .filter((item) => {
+                  if (auditFilter === "ALL") return true;
+                  if (auditFilter === "ISSUES") return item.issues.length > 0;
+                  return item.entityType === auditFilter;
+                })
+                .map((item) => (
+                  <div
+                    key={item.key}
+                    className="px-6 py-4 flex flex-wrap items-center justify-between gap-4"
+                  >
+                    <div className="min-w-0 space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-md bg-[#102019] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                          {item.entityType}
+                        </span>
+                        <span className="font-semibold text-sm text-[#102019]">
+                          {item.title}
+                        </span>
+                        <Link
+                          href={item.publicPath}
+                          target="_blank"
+                          className="font-mono text-xs text-[#4e5e56] hover:text-[#f7841e]"
+                        >
+                          {item.publicPath}
+                        </Link>
+                      </div>
+
+                      {item.issues.length > 0 ? (
+                        <div className="flex flex-wrap gap-1.5">
+                          {item.issues.map((issue) => (
+                            <span
+                              key={issue}
+                              className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800"
+                            >
+                              <AlertTriangle className="h-3 w-3" />
+                              {issue}
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                          <Check className="h-3 w-3" />
+                          All SEO fields complete
+                        </span>
+                      )}
+                    </div>
+
+                    <Link
+                      href={item.editPath}
+                      className="inline-flex items-center gap-1 rounded-xl border border-[#e2dfd7] bg-[#f7f6f2] px-3 py-1.5 text-xs font-semibold text-[#102019] hover:border-[#f7841e] hover:text-[#f7841e]"
+                    >
+                      <span>Edit</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                ))}
+            </div>
+          </div>
         </div>
       )}
     </AdminShell>

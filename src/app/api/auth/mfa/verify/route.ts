@@ -22,11 +22,20 @@ export async function POST(request: Request) {
   const userAgent = getUserAgent(request);
 
   const rlKey = `cust_mfa_verify:${ipAddress}:${auth.customer.id}`;
-  const rl = await checkRateLimit(rlKey, 10, 15 * 60 * 1000, 15 * 60 * 1000);
-  if (!rl.allowed) {
+  const actorRlKey = `cust_mfa_verify_actor:${auth.customer.id}`;
+  const [rl, actorRl] = await Promise.all([
+    checkRateLimit(rlKey, 10, 15 * 60 * 1000, 15 * 60 * 1000, {
+      failClosed: true,
+    }),
+    checkRateLimit(actorRlKey, 10, 15 * 60 * 1000, 15 * 60 * 1000, {
+      failClosed: true,
+    }),
+  ]);
+  if (!rl.allowed || !actorRl.allowed) {
+    const retryAfter = Math.max(rl.retryAfterSec, actorRl.retryAfterSec);
     return NextResponse.json(
       { ok: false, error: "Too many attempts. Please wait and try again." },
-      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+      { status: 429, headers: { "Retry-After": String(retryAfter) } }
     );
   }
 
@@ -102,7 +111,7 @@ export async function POST(request: Request) {
       );
     }
 
-    await clearRateLimit(rlKey);
+    await Promise.all([clearRateLimit(rlKey), clearRateLimit(actorRlKey)]);
 
     await prisma.customer.update({
       where: { id: row.id },

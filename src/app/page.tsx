@@ -15,7 +15,12 @@ import {
 import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return buildPageMetadata("/");
+  return buildPageMetadata("/", {
+    title:
+      "Nepal Frontier Trek | Himalayan Trekking, Peak Climbing & Expeditions in Nepal",
+    description:
+      "Kathmandu-based Himalayan trekking operator leading small-group treks across Everest, Annapurna, Manaslu, Langtang, Tibet, and Bhutan with licensed local guides.",
+  });
 }
 
 export default async function HomePage() {

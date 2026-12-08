@@ -2,10 +2,21 @@ import crypto from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { NextResponse } from "next/server";
+import sharp from "sharp";
 import { requireAdminApi } from "@/lib/auth/guards";
+import { checkRateLimit } from "@/lib/auth/rate-limit";
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
-const ALLOWED_FOLDERS = new Set(["trips", "maps", "blog", "reviews", "legal", "team", "hero"]);
+const MAX_UPLOAD_DIMENSION = 2048;
+const ALLOWED_FOLDERS = new Set([
+  "trips",
+  "maps",
+  "blog",
+  "reviews",
+  "legal",
+  "team",
+  "hero",
+]);
 
 function detectImageExtension(
   buffer: Buffer,
@@ -61,6 +72,22 @@ export async function POST(request: Request) {
   const auth = await requireAdminApi(request, { permission: "trips:write" });
   if (!auth.ok) return auth.response;
 
+  const rl = await checkRateLimit(
+    `admin_upload:${auth.admin.id}`,
+    60,
+    15 * 60 * 1000,
+    15 * 60 * 1000
+  );
+  if (!rl.allowed) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "Upload rate limit exceeded. Please wait before uploading more images.",
+      },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   try {
     const formData = await request.formData();
     const rawFile = formData.get("file");
@@ -73,7 +100,11 @@ export async function POST(request: Request) {
 
     if (!ALLOWED_FOLDERS.has(folder)) {
       return NextResponse.json(
-        { ok: false, error: 'Invalid upload folder. Allowed: "trips", "maps", "blog", "reviews", "legal", "team", "hero".' },
+        {
+          ok: false,
+          error:
+            'Invalid upload folder. Allowed: "trips", "maps", "blog", "reviews", "legal", "team", "hero".',
+        },
         { status: 400 }
       );
     }
@@ -99,8 +130,15 @@ export async function POST(request: Request) {
       );
     }
 
-    const buffer = Buffer.from(await rawFile.arrayBuffer());
-    const ext = detectImageExtension(buffer, rawFile.type || "");
+    const inputBuffer = Buffer.from(await rawFile.arrayBuffer());
+    if (inputBuffer.length === 0 || inputBuffer.length > MAX_FILE_BYTES) {
+      return NextResponse.json(
+        { ok: false, error: "File size is invalid or exceeds 5 MB." },
+        { status: 400 }
+      );
+    }
+
+    const ext = detectImageExtension(inputBuffer, rawFile.type || "");
     if (!ext) {
       return NextResponse.json(
         {
@@ -111,17 +149,27 @@ export async function POST(request: Request) {
       );
     }
 
-    const filename = `${crypto.randomUUID()}${ext}`;
+    // Auto-rotate from EXIF orientation, resize within 2048px, strip EXIF/GPS metadata, and encode to WebP
+    const outputBuffer = await sharp(inputBuffer, { limitInputPixels: 40_000_000 })
+      .rotate()
+      .resize(MAX_UPLOAD_DIMENSION, MAX_UPLOAD_DIMENSION, {
+        fit: "inside",
+        withoutEnlargement: true,
+      })
+      .webp({ quality: 84 })
+      .toBuffer();
+
+    const filename = `${crypto.randomUUID()}.webp`;
     const targetDir = path.join(process.cwd(), "public", "uploads", folder);
     await mkdir(targetDir, { recursive: true });
-    await writeFile(path.join(targetDir, filename), buffer);
+    await writeFile(path.join(targetDir, filename), outputBuffer);
 
     return NextResponse.json(
       {
         ok: true,
         url: `/api/uploads/${folder}/${filename}`,
         filename,
-        size: buffer.length,
+        size: outputBuffer.length,
       },
       { status: 201 }
     );

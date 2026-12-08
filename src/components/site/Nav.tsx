@@ -9,9 +9,11 @@ import {
   User,
   X,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { CATEGORIES, REGIONS } from "@/data/trips";
 import type {
   DestinationRegionDTO,
@@ -308,14 +310,16 @@ export function Nav({
             className="flex items-center shrink-0 cursor-pointer"
             aria-label="Nepal Frontier Trek Home"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={
                 useLightOnDarkNav
                   ? "/images/nepal-frontier-trek-logo-light.png"
                   : "/images/nepal-frontier-trek-logo.png"
               }
               alt="Nepal Frontier Trek"
+              width={180}
+              height={52}
+              priority
               className="h-9 xl:h-11 w-auto object-contain"
             />
           </Link>
@@ -578,11 +582,12 @@ export function Nav({
                 <div className="relative min-h-[420px] bg-[#091e15] text-white overflow-hidden">
                   {previewTrip && (
                     <>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                      <SafeImage
                         src={previewTrip.image}
                         alt={previewTrip.name}
-                        className="absolute inset-0 h-full w-full object-cover"
+                        fill
+                        sizes="300px"
+                        className="object-cover"
                       />
                       <div
                         aria-hidden="true"
@@ -713,10 +718,12 @@ export function Nav({
                           onMouseEnter={() => setHoveredTrip(trip)}
                           className="group flex items-center gap-3 rounded-[12px] border border-[#ece6db] bg-[#faf8f4] hover:bg-white hover:border-[#f7841e]/60 p-2 transition-colors"
                         >
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
+                          <SafeImage
                             src={trip.image}
                             alt=""
+                            width={48}
+                            height={48}
+                            sizes="48px"
                             className="h-12 w-12 shrink-0 rounded-[8px] object-cover"
                           />
                           <span className="min-w-0 flex-1">
@@ -870,10 +877,12 @@ export function Nav({
                           onMouseEnter={() => setHoveredTrip(trip)}
                           className="group flex items-center gap-3 rounded-[12px] border border-[#ece6db] bg-[#faf8f4] hover:bg-white hover:border-[#f7841e]/60 p-2 transition-colors"
                         >
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
+                          <SafeImage
                             src={trip.image}
                             alt=""
+                            width={48}
+                            height={48}
+                            sizes="48px"
                             className="h-12 w-12 shrink-0 rounded-[8px] object-cover"
                           />
                           <span className="min-w-0 flex-1">
@@ -929,11 +938,12 @@ export function Nav({
                 <div className="relative min-h-[420px] bg-[#091e15] text-white overflow-hidden">
                   {activityPreviewTrip && (
                     <>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                      <SafeImage
                         src={activityPreviewTrip.image}
                         alt={activityPreviewTrip.name}
-                        className="absolute inset-0 h-full w-full object-cover"
+                        fill
+                        sizes="300px"
+                        className="object-cover"
                       />
                       <div
                         aria-hidden="true"

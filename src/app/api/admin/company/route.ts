@@ -11,6 +11,11 @@ const optionalText = (max: number) =>
     z.string().trim().max(max).nullable().optional()
   );
 
+const safePathOrHttpUrl = (val: string) =>
+  val.startsWith("https://") ||
+  val.startsWith("http://") ||
+  (val.startsWith("/") && !val.startsWith("//"));
+
 const optionalUrl = (max: number) =>
   z.preprocess(
     (val) => (typeof val === "string" && val.trim() === "" ? null : val),
@@ -18,21 +23,20 @@ const optionalUrl = (max: number) =>
       .string()
       .trim()
       .max(max)
-      .refine(
-        (v) =>
-          v.startsWith("https://") ||
-          v.startsWith("http://") ||
-          v.startsWith("/"),
-        "URL must start with https:// or http://"
-      )
+      .refine(safePathOrHttpUrl, "URL must start with https://, http://, or /")
       .nullable()
       .optional()
   );
 
 const heroSlideSchema = z.object({
   id: z.string().trim().min(1).max(80),
-  image: z.string().trim().min(1, "Slide image is required").max(300),
-  mobileImage: optionalText(300),
+  image: z
+    .string()
+    .trim()
+    .min(1, "Slide image is required")
+    .max(300)
+    .refine(safePathOrHttpUrl, "Image URL must start with https://, http://, or /"),
+  mobileImage: optionalUrl(300),
   alt: z.string().trim().min(2).max(240),
   category: z.string().trim().min(1).max(80),
   availability: z.string().trim().min(1).max(120),
@@ -42,7 +46,12 @@ const heroSlideSchema = z.object({
   duration: optionalText(60),
   difficulty: optionalText(60),
   priceFrom: optionalText(60),
-  href: z.string().trim().min(1).max(200),
+  href: z
+    .string()
+    .trim()
+    .min(1)
+    .max(200)
+    .refine(safePathOrHttpUrl, "Link href must start with /, https://, or http://"),
   mapX: z.number().min(0).max(1000).optional(),
   mapY: z.number().min(0).max(592).optional(),
   skyTone: z.enum(["light", "dark"]).optional().default("light"),

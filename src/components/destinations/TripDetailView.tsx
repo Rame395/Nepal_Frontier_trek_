@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { SafeImage } from "@/components/ui/SafeImage";
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -1102,11 +1103,12 @@ export function TripDetailView({
                         : "border-white/15 opacity-55 hover:opacity-100"
                     }`}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <SafeImage
                       src={src}
                       alt={`Thumbnail ${idx + 1}`}
-                      className="h-full w-full object-cover"
+                      fill
+                      sizes="64px"
+                      className="object-cover"
                     />
                   </button>
                 ))}
@@ -1552,11 +1554,12 @@ export function TripDetailView({
                                 }
                                 className="block rounded-[12px] overflow-hidden border border-[#e7e3dc] max-w-[340px] w-full aspect-[16/10] relative group cursor-pointer focus:outline-none"
                               >
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
+                                <SafeImage
                                   src={d.image}
                                   alt={`${stageLabel} — ${d.title}`}
-                                  className="h-full w-full object-cover"
+                                  fill
+                                  sizes="340px"
+                                  className="object-cover"
                                 />
                                 <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-1 text-[11px] font-semibold text-white">
                                   <Expand className="h-3 w-3" />

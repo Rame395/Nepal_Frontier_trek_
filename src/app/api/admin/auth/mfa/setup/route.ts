@@ -8,7 +8,7 @@ import { getClientIp, getUserAgent } from "@/lib/auth/request";
 import { createTotpSetup } from "@/lib/auth/totp";
 
 export async function POST(request: Request) {
-  const auth = await requireAdminApi(request, { allowPendingMfa: true });
+  const auth = await requireAdminApi(request);
   if (!auth.ok) return auth.response;
 
   const ipAddress = getClientIp(request);

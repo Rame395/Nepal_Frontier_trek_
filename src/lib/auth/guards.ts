@@ -1,6 +1,6 @@
 import "server-only";
 import { AdminRole } from "@prisma/client";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { connection, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { verifyCsrf } from "./request";
@@ -71,7 +71,7 @@ export async function requireAdmin(options?: {
   await connection();
   const session = await getAdminSession();
   if (!session) {
-    redirect("/admin/login");
+    notFound();
   }
 
   const admin = session.adminUser;

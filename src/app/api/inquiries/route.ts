@@ -3,6 +3,13 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
 import { getOptionalCustomer } from "@/lib/auth/guards";
+import {
+  enforceEmailRateLimit,
+  enforceIpRateLimit,
+  honeypotFakeSuccess,
+  isHoneypotTriggered,
+} from "@/lib/auth/public-form-guard";
+import { verifyCsrf } from "@/lib/auth/request";
 
 const inquirySchema = z.object({
   type: z
@@ -37,8 +44,25 @@ function buildInquiryRef(): string {
 }
 
 export async function POST(request: Request) {
+  const csrf = await verifyCsrf(request);
+  if (!csrf.ok) {
+    return NextResponse.json({ ok: false, error: csrf.error }, { status: 403 });
+  }
+
+  const ipBlocked = await enforceIpRateLimit(
+    request,
+    "inquiry",
+    15,
+    15 * 60 * 1000,
+    "Too many inquiry requests. Please wait a few minutes and try again."
+  );
+  if (ipBlocked) return ipBlocked;
+
   try {
     const json = await request.json();
+    if (isHoneypotTriggered(json)) {
+      return honeypotFakeSuccess({ inquiryId: "ack" });
+    }
     const parsed = inquirySchema.safeParse(json);
 
     if (!parsed.success) {
@@ -53,6 +77,15 @@ export async function POST(request: Request) {
 
     const data = parsed.data;
     const emailNormalized = data.email.toLowerCase();
+
+    const emailBlocked = await enforceEmailRateLimit(
+      emailNormalized,
+      "inquiry",
+      6,
+      15 * 60 * 1000,
+      "Too many inquiries submitted for this email. Please wait a few minutes."
+    );
+    if (emailBlocked) return emailBlocked;
 
     let resolvedTripId: string | null = null;
     if (data.tripSlug) {

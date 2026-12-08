@@ -11,6 +11,8 @@ import {
   Phone,
 } from "lucide-react";
 import type { SiteSettingDTO } from "@/lib/types";
+import { authFetch } from "@/lib/auth/client";
+import { HoneypotField } from "@/components/auth/HoneypotField";
 
 export default function HomeContactCtaSection({
   settings,
@@ -28,6 +30,7 @@ export default function HomeContactCtaSection({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [reference, setReference] = useState<string | null>(null);
+  const [website, setWebsite] = useState("");
 
   const whatsappDigits = (settings.whatsappNumber || "+9779800000000").replace(
     /[^\d]/g,
@@ -50,9 +53,8 @@ export default function HomeContactCtaSection({
 
     setSubmitting(true);
     try {
-      const res = await fetch("/api/inquiries", {
+      const res = await authFetch("/api/inquiries", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           type: "CUSTOM_TRIP",
           fullName: fullName.trim(),
@@ -62,6 +64,7 @@ export default function HomeContactCtaSection({
           groupSize: Number(groupSize) || 2,
           message: message.trim() || null,
           sourcePage: "/",
+          website,
         }),
       });
       const data = (await res.json()) as {
@@ -204,6 +207,7 @@ export default function HomeContactCtaSection({
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
+                <HoneypotField value={website} onChange={setWebsite} />
                 <div className="space-y-1 pb-2 border-b border-[#efeae0]">
                   <h3 className="font-heading text-xl font-semibold text-[#0f2e21]">
                     Request a custom itinerary or quote

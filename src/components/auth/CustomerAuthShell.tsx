@@ -41,10 +41,11 @@ export default function CustomerAuthShell({
           />
 
           <div className="relative z-10 flex items-center justify-between gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src="/images/nepal-frontier-trek-logo-light.png"
               alt="Nepal Frontier Trek"
+              width={160}
+              height={46}
               className="h-9 w-auto object-contain"
             />
             <span className="rounded-[6px] bg-[#f7841e] px-2.5 py-1 text-[11px] font-semibold text-white">

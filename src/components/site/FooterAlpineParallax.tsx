@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 
 function CloudLayerOneSvg({ gradientId }: { gradientId: string }) {
@@ -106,11 +107,12 @@ export default function FooterAlpineParallax(props: {
     >
       {/* Full-Width Edge-to-Edge Himalayan Peaks & Trekkers Artwork */}
       <div className="relative w-full h-full">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src="/images/footer-trekkers-skyline.jpg"
           alt=""
-          className="w-full h-full object-cover object-bottom sm:object-fill block"
+          fill
+          sizes="100vw"
+          className="object-cover object-bottom sm:object-fill block"
         />
       </div>
 

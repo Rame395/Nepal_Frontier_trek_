@@ -11,16 +11,56 @@ const optionalText = (max: number) =>
     z.string().trim().max(max).nullable().optional()
   );
 
+const safePathOrHttpUrl = (val: string) =>
+  val.startsWith("https://") ||
+  val.startsWith("http://") ||
+  (val.startsWith("/") && !val.startsWith("//"));
+
+const optionalSafeUrl = (max: number) =>
+  z.preprocess(
+    (val) => (typeof val === "string" && val.trim() === "" ? null : val),
+    z
+      .string()
+      .trim()
+      .max(max)
+      .refine(safePathOrHttpUrl, "URL must start with https://, http://, or /")
+      .nullable()
+      .optional()
+  );
+
+const optionalPattern = (max: number, regex: RegExp, msg: string) =>
+  z.preprocess(
+    (val) => (typeof val === "string" && val.trim() === "" ? null : val),
+    z.string().trim().max(max).regex(regex, msg).nullable().optional()
+  );
+
 const settingsPatchSchema = z.object({
   type: z.literal("settings"),
   defaultMetaTitle: z.string().trim().min(5).max(160),
   defaultMetaDescription: z.string().trim().min(10).max(320),
-  defaultOgImage: z.string().trim().min(1).max(300),
+  defaultOgImage: z
+    .string()
+    .trim()
+    .min(1)
+    .max(300)
+    .refine(safePathOrHttpUrl, "Default OG image must start with https://, http://, or /"),
   googleSiteVerification: optionalText(160),
   bingSiteVerification: optionalText(160),
-  gaMeasurementId: optionalText(60),
-  gtmContainerId: optionalText(60),
-  facebookPixelId: optionalText(60),
+  gaMeasurementId: optionalPattern(
+    60,
+    /^(G|AW|DC|UA)-[A-Z0-9-]+$/i,
+    "Invalid GA Measurement ID format (e.g. G-XXXXXXXXXX)"
+  ),
+  gtmContainerId: optionalPattern(
+    60,
+    /^GTM-[A-Z0-9]+$/i,
+    "Invalid GTM Container ID format (e.g. GTM-XXXXXXX)"
+  ),
+  facebookPixelId: optionalPattern(
+    60,
+    /^\d{8,24}$/,
+    "Facebook Pixel ID must contain 8-24 digits"
+  ),
 });
 
 const pageSeoPatchSchema = z.object({
@@ -37,8 +77,8 @@ const pageSeoPatchSchema = z.object({
   metaKeywords: z.array(z.string().trim().min(1).max(80)).max(30).default([]),
   ogTitle: optionalText(160),
   ogDescription: optionalText(320),
-  ogImage: optionalText(300),
-  canonicalUrl: optionalText(300),
+  ogImage: optionalSafeUrl(300),
+  canonicalUrl: optionalSafeUrl(300),
   noIndex: z.boolean().default(false),
 });
 

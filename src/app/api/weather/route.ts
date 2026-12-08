@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { checkRateLimit } from "@/lib/auth/rate-limit";
+import { getClientIp } from "@/lib/auth/request";
 
 export interface WeatherForecastResponse {
   ok: true;
@@ -94,6 +96,15 @@ async function geocodePlaceName(
 }
 
 export async function GET(request: Request) {
+  const ipAddress = getClientIp(request);
+  const rl = await checkRateLimit(`weather_ip:${ipAddress}`, 60, 60 * 1000, 60 * 1000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many weather requests. Please try again shortly." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   const { searchParams } = new URL(request.url);
   const rawLat = searchParams.get("lat");
   const rawLon = searchParams.get("lon");

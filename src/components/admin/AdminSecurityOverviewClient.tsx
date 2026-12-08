@@ -68,7 +68,7 @@ export default function AdminSecurityOverviewClient({
 
   async function handleLogoutAll() {
     await authFetch("/api/admin/auth/logout-all", { method: "POST" });
-    router.push("/admin/login");
+    router.push("/");
     router.refresh();
   }
 
@@ -82,7 +82,7 @@ export default function AdminSecurityOverviewClient({
     };
     if (res.ok && json.ok) {
       if (json.revokedCurrent) {
-        router.push("/admin/login");
+        router.push("/");
         router.refresh();
       } else {
         setSessions((prev) => prev.filter((s) => s.id !== id));

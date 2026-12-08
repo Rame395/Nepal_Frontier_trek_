@@ -10,6 +10,8 @@ import {
   User,
 } from "lucide-react";
 import { getStoredUtmParams, trackGenerateLead } from "@/lib/analytics";
+import { authFetch } from "@/lib/auth/client";
+import { HoneypotField } from "@/components/auth/HoneypotField";
 
 export function HomeEnquiryForm() {
   const [formData, setFormData] = useState({
@@ -21,6 +23,7 @@ export function HomeEnquiryForm() {
   const [enquirySuccess, setEnquirySuccess] = useState(false);
   const [reference, setReference] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
+  const [website, setWebsite] = useState("");
 
   const handleEnquirySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,15 +32,15 @@ export function HomeEnquiryForm() {
 
     try {
       const utm = getStoredUtmParams();
-      const res = await fetch("/api/inquiries", {
+      const res = await authFetch("/api/inquiries", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           type: "TRIP_INQUIRY",
           fullName: formData.name.trim(),
           email: formData.email.trim(),
           interest: formData.interest || "General Expedition Brief",
           sourcePage: "/",
+          website,
           ...utm,
         }),
       });
@@ -69,6 +72,7 @@ export function HomeEnquiryForm() {
     <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 bg-white flex flex-col justify-center">
       {!enquirySuccess ? (
         <form className="space-y-5" onSubmit={handleEnquirySubmit}>
+          <HoneypotField value={website} onChange={setWebsite} />
           <div className="space-y-1.5">
             <label
               htmlFor="enquiry-name"

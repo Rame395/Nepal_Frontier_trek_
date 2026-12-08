@@ -145,7 +145,7 @@ export default function AdminShell({
     try {
       await authFetch("/api/admin/auth/logout", { method: "POST" });
     } finally {
-      router.push("/admin/login");
+      router.push("/");
       router.refresh();
     }
   }

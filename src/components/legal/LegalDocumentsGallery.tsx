@@ -2,6 +2,7 @@
 
 import { ChevronLeft, ChevronRight, Expand, FileCheck2, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { SafeImage } from "@/components/ui/SafeImage";
 import type { LegalDocumentDTO } from "@/lib/types";
 
 export function LegalDocumentsGallery({
@@ -59,11 +60,12 @@ export function LegalDocumentsGallery({
               aria-label={`View full size scan of ${doc.title}`}
               className="relative aspect-[4/3] w-full bg-[#faf9f6] border-b border-[#e7e3dc] p-3 sm:p-4 flex items-center justify-center overflow-hidden cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3f6e15]"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <SafeImage
                 src={doc.imageUrl}
                 alt={doc.title}
-                className="h-full w-full object-contain rounded-[8px] transition-transform duration-300 group-hover:scale-[1.015]"
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="object-contain rounded-[8px] p-3 sm:p-4 transition-transform duration-300 group-hover:scale-[1.015]"
               />
               <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white/95 px-3 py-1 text-[11px] font-semibold text-[#111827] shadow-xs opacity-90 group-hover:opacity-100 group-hover:border-[#3f6e15] group-hover:text-[#3f6e15] transition-all">
                 <Expand className="w-3 h-3" />

@@ -23,6 +23,7 @@ import {
 import { TripCard } from "@/components/destinations/TripCard";
 import { RegionSeoContentSection } from "@/components/destinations/RegionSeoContentSection";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { nprToUsd } from "@/lib/booking";
 import {
   PEAK_BRACKETS,
@@ -374,12 +375,14 @@ export function DestinationsCatalogClient({
           aria-hidden="true"
           className="absolute inset-0 will-change-transform"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <SafeImage
             key={heroImg}
             src={heroImg}
             alt={title}
-            className={`h-full w-full object-cover ${
+            fill
+            priority
+            sizes="100vw"
+            className={`object-cover ${
               reducedMotion ? "" : "animate-ken-burns"
             }`}
           />

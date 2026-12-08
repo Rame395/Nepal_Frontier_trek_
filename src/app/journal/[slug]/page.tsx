@@ -5,13 +5,16 @@ import {
   ArrowLeft,
   ArrowRight,
   Calendar,
+  CheckCircle2,
   Clock,
   Mountain,
+  Sparkles,
   Tag,
 } from "lucide-react";
 import { FieldIcon } from "@/components/site/FieldIcon";
 import { sanitizeRichHtml } from "@/lib/html-sanitize";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SafeImage } from "@/components/ui/SafeImage";
 import {
   ArticleReadingProgress,
   ShareArticleButton,
@@ -24,7 +27,9 @@ import {
 import {
   buildArticleJsonLd,
   buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
   buildJournalMetadata,
+  extractFaqsFromContent,
 } from "@/lib/seo";
 
 function getAuthorInitials(name: string): string {
@@ -167,6 +172,15 @@ async function JournalArticleContent({
     }
   );
   const hasRichHtml = /<[a-z][\s\S]*>/i.test(post.content);
+  const extractedFaqs = extractFaqsFromContent(post.content);
+
+  const keyTakeaways = Array.from(
+    new Set([
+      ...(post.telemetryWarning ? [post.telemetryWarning] : []),
+      ...(post.focusKeyword ? [`Topic: ${post.focusKeyword}`] : []),
+      ...extractedFaqs.slice(0, 3).map((f) => f.question),
+    ])
+  ).slice(0, 4);
 
   return (
     <div className="min-h-screen bg-[#fcfbf9] text-[#102019] pb-20">
@@ -179,6 +193,9 @@ async function JournalArticleContent({
           { name: post.title, path: `/journal/${post.slug}` },
         ])}
       />
+      {extractedFaqs.length > 0 && (
+        <JsonLd data={buildFaqJsonLd(extractedFaqs)} />
+      )}
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 space-y-10">
         {/* Top Navigation Row */}
@@ -251,18 +268,46 @@ async function JournalArticleContent({
 
         {/* Optional Cover Image */}
         {post.image?.trim() && (
-          <div className="max-w-5xl mx-auto overflow-hidden rounded-[14px] border border-[#e7e3dc] bg-white shadow-[0_8px_28px_rgba(16,32,25,0.08)] animate-blog-fade-up">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+          <div className="relative h-[280px] sm:h-[440px] max-w-5xl mx-auto overflow-hidden rounded-[14px] border border-[#e7e3dc] bg-white shadow-[0_8px_28px_rgba(16,32,25,0.08)] animate-blog-fade-up">
+            <SafeImage
               src={post.image}
               alt={post.title}
-              className="w-full max-h-[480px] object-cover"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 1024px"
+              className="object-cover"
             />
           </div>
         )}
 
         {/* Paper Editorial Article Body */}
         <article className="max-w-4xl mx-auto rounded-[14px] border border-[#e7e3dc] bg-white p-6 sm:p-10 lg:p-12 shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-8">
+          {/* Quick Summary & Key Takeaways (AEO / GEO block) */}
+          <div className="rounded-[12px] border border-[#e3ddd3] bg-[#faf8f4] p-5 sm:p-6 space-y-3">
+            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#f7841e]">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Quick Summary &amp; Key Takeaways</span>
+            </div>
+            <p className="text-sm sm:text-[15px] text-[#102019] leading-relaxed font-medium">
+              {post.excerpt}
+            </p>
+            {keyTakeaways.length > 0 && (
+              <ul className="grid gap-2 pt-1 sm:grid-cols-2">
+                {keyTakeaways.map((point) => (
+                  <li
+                    key={point}
+                    className="flex items-start gap-2 text-xs sm:text-[13px] text-[#57534e]"
+                  >
+                    <CheckCircle2
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#113224]"
+                      aria-hidden="true"
+                    />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
           {post.telemetryWarning && (
             <div className="rounded-[10px] border border-amber-500/30 bg-amber-50/70 px-5 py-4 flex items-center gap-3.5">
               <FieldIcon
@@ -338,14 +383,14 @@ async function JournalArticleContent({
                   className="group rounded-[12px] border border-[#e7e3dc] bg-white overflow-hidden hover:border-[#f7841e]/50 transition-colors flex flex-col justify-between"
                 >
                   <div>
-                    <div className="aspect-[16/10] w-full overflow-hidden bg-[#f4f0e8]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f4f0e8]">
                       {rel.image?.trim() ? (
-                        /* eslint-disable-next-line @next/next/no-img-element */
-                        <img
+                        <SafeImage
                           src={rel.image}
                           alt={rel.title}
-                          loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       ) : (
                         <div className="h-full w-full bg-gradient-to-br from-[#091e15] to-[#102019] grid place-items-center p-4">

@@ -19,6 +19,8 @@ import {
   trackGenerateLead,
   trackWhatsAppClick,
 } from "@/lib/analytics";
+import { authFetch } from "@/lib/auth/client";
+import { HoneypotField } from "@/components/auth/HoneypotField";
 
 const DIAL_CODES = [
   { code: "+977", label: "+977 (NP)" },
@@ -74,6 +76,7 @@ export function ContactClient({ settings }: { settings: SiteSettingDTO }) {
   const [successSubmitted, setSuccessSubmitted] = useState(false);
   const [reference, setReference] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
+  const [website, setWebsite] = useState("");
 
   const cleanWhatsapp =
     settings.whatsappNumber.replace(/[^\d]/g, "") || "9779800000000";
@@ -109,9 +112,8 @@ export function ContactClient({ settings }: { settings: SiteSettingDTO }) {
 
     try {
       const utm = getStoredUtmParams();
-      const res = await fetch("/api/inquiries", {
+      const res = await authFetch("/api/inquiries", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           type: "GENERAL",
           fullName: formState.fullName.trim(),
@@ -122,6 +124,7 @@ export function ContactClient({ settings }: { settings: SiteSettingDTO }) {
           interest: selectedInterest,
           message: formattedMessage,
           sourcePage: "/contact",
+          website,
           ...utm,
         }),
       });
@@ -335,6 +338,7 @@ export function ContactClient({ settings }: { settings: SiteSettingDTO }) {
                   onSubmit={handleSubmit}
                   className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-5"
                 >
+                  <HoneypotField value={website} onChange={setWebsite} />
                   {/* Full Name */}
                   <div className="space-y-1.5">
                     <label

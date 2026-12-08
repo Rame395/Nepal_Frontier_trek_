@@ -12,7 +12,7 @@ import { replaceBackupCodes, verifyTotpToken } from "@/lib/auth/totp";
 import { totpCodeSchema } from "@/lib/auth/validation";
 
 export async function POST(request: Request) {
-  const auth = await requireAdminApi(request, { allowPendingMfa: true });
+  const auth = await requireAdminApi(request);
   if (!auth.ok) return auth.response;
 
   const ipAddress = getClientIp(request);

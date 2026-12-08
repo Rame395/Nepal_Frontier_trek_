@@ -123,7 +123,7 @@ export default function AdminMfaSetupClient({
 
   async function handleLogout() {
     await authFetch("/api/admin/auth/logout", { method: "POST" });
-    router.push("/admin/login");
+    router.push("/");
     router.refresh();
   }
 

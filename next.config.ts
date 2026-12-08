@@ -48,12 +48,18 @@ const globalSecurityHeaders = [
 ];
 
 const noStoreHeaders = [{ key: "Cache-Control", value: "no-store, max-age=0" }];
+const staticMediaCacheHeaders = [
+  {
+    key: "Cache-Control",
+    value: "public, max-age=604800, stale-while-revalidate=2592000",
+  },
+];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
-  serverExternalPackages: ["@prisma/client", "bcryptjs", "@node-rs/argon2"],
+  serverExternalPackages: ["@prisma/client", "bcryptjs", "@node-rs/argon2", "sharp"],
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
@@ -68,6 +74,18 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: globalSecurityHeaders,
+      },
+      {
+        source: "/images/:path*",
+        headers: staticMediaCacheHeaders,
+      },
+      {
+        source: "/videos/:path*",
+        headers: staticMediaCacheHeaders,
+      },
+      {
+        source: "/audio/:path*",
+        headers: staticMediaCacheHeaders,
       },
       {
         source: "/admin/:path*",

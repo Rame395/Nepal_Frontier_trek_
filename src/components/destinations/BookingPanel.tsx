@@ -28,6 +28,8 @@ import {
   trackGenerateLead,
   trackWhatsAppClick,
 } from "@/lib/analytics";
+import { authFetch } from "@/lib/auth/client";
+import { HoneypotField } from "@/components/auth/HoneypotField";
 
 const MONTH_NAMES = [
   "January",
@@ -166,6 +168,7 @@ function BookingPanelInner({
   const [submitError, setSubmitError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [reference, setReference] = useState("");
+  const [website, setWebsite] = useState("");
   const [confirmedTotal, setConfirmedTotal] = useState<number | null>(null);
 
   useEffect(() => {
@@ -329,9 +332,8 @@ function BookingPanelInner({
     try {
       const utm = getStoredUtmParams();
       if (step === "inquiry") {
-        const res = await fetch("/api/inquiries", {
+        const res = await authFetch("/api/inquiries", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             type: "TRIP_INQUIRY",
             fullName: form.name.trim(),
@@ -344,6 +346,7 @@ function BookingPanelInner({
             groupSize: travellers,
             message: form.notes.trim() || null,
             sourcePage: `/destinations/${trip.slug}`,
+            website,
             ...utm,
           }),
         });
@@ -371,9 +374,8 @@ function BookingPanelInner({
         return;
       }
 
-      const res = await fetch("/api/bookings", {
+      const res = await authFetch("/api/bookings", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           tripSlug: trip.slug,
           departureId: matchedDeparture?.id ?? null,
@@ -385,6 +387,7 @@ function BookingPanelInner({
           phone: form.phone.trim() || null,
           notes: form.notes.trim() || null,
           sourcePage: `/destinations/${trip.slug}`,
+          website,
           ...utm,
         }),
       });
@@ -666,6 +669,7 @@ function BookingPanelInner({
 
       {(step === "details" || step === "inquiry") && (
         <form onSubmit={submitForm} className="p-6 space-y-4" noValidate>
+          <HoneypotField value={website} onChange={setWebsite} />
           <div className="rounded-[10px] bg-[#f8fafc] border border-[#e3ddd3] px-3.5 py-2.5 text-xs text-[#57534e] flex items-center justify-between gap-2">
             <span className="truncate font-medium">
               {activeDateIso ? fmtDisplayDate(activeDateIso) : "Flexible date"}{" "}

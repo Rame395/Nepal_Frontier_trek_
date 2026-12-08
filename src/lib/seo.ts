@@ -6,12 +6,11 @@ import type {
   SiteSettingDTO,
   TrekRouteDTO,
   TripDTO,
-  TripFaqDTO,
 } from "@/lib/types";
 
 export function getSiteUrl(): string {
   const raw =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://brothersholidays.com";
+    process.env.NEXT_PUBLIC_SITE_URL || "https://nepalfrontiertrek.com";
   return raw.replace(/\/+$/, "");
 }
 
@@ -250,10 +249,16 @@ export function buildOrganizationJsonLd(settings: SiteSettingDTO) {
     "@context": "https://schema.org",
     "@type": ["TravelAgency", "LocalBusiness"],
     name: settings.siteName,
+    alternateName: [
+      "Nepal Frontier",
+      "Nepal Frontier Treks",
+      "Nepal Frontier Trekking",
+    ],
     description: settings.defaultMetaDescription,
     url: getSiteUrl(),
     logo: absoluteUrl("/images/nepal-frontier-trek-logo.png"),
     image: absoluteUrl(settings.defaultOgImage),
+    identifier: settings.registrationNo,
     telephone: settings.contactPhone,
     email: settings.contactEmail,
     address: {
@@ -264,6 +269,28 @@ export function buildOrganizationJsonLd(settings: SiteSettingDTO) {
       postalCode: "44600",
       addressCountry: "NP",
     },
+    knowsAbout: [
+      "Himalayan Trekking",
+      "Everest Base Camp Trek",
+      "Annapurna Base Camp & Circuit",
+      "Manaslu Circuit Restricted Area Trek",
+      "High-Altitude Mountaineering & Peak Climbing",
+      "Nepal, Tibet, and Bhutan Cultural Expeditions",
+    ],
+    memberOf: [
+      {
+        "@type": "Organization",
+        name: "TAAN (Trekking Agencies' Association of Nepal)",
+      },
+      {
+        "@type": "Organization",
+        name: "NMA (Nepal Mountaineering Association)",
+      },
+      {
+        "@type": "Organization",
+        name: "NTB (Nepal Tourism Board)",
+      },
+    ],
     priceRange: "$$$",
     ...(sameAs.length > 0 ? { sameAs } : {}),
   };
@@ -274,6 +301,11 @@ export function buildWebSiteJsonLd(settings: SiteSettingDTO) {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: settings.siteName,
+    alternateName: [
+      "Nepal Frontier",
+      "Nepal Frontier Treks",
+      "Nepal Frontier Trekking",
+    ],
     url: getSiteUrl(),
     potentialAction: {
       "@type": "SearchAction",
@@ -441,7 +473,9 @@ export function buildCollectionItemListJsonLd({
   };
 }
 
-export function buildFaqJsonLd(faqs: TripFaqDTO[]) {
+export function buildFaqJsonLd(
+  faqs: Array<{ question: string; answer: string }>
+) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -454,6 +488,64 @@ export function buildFaqJsonLd(faqs: TripFaqDTO[]) {
       },
     })),
   };
+}
+
+function stripTagsToPlain(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Auto-extracts Q&A pairs from question headings ending in `?` (HTML or Markdown)
+ * for Answer Engine Optimization (FAQPage schema).
+ */
+export function extractFaqsFromContent(
+  content: string
+): Array<{ question: string; answer: string }> {
+  if (!content || !content.trim()) return [];
+  const faqs: Array<{ question: string; answer: string }> = [];
+  const seen = new Set<string>();
+
+  if (/<(h[2-4])\b/i.test(content)) {
+    const htmlHeadingRegex = /<h[2-4][^>]*>([\s\S]*?)<\/h[2-4]>\s*(<p[^>]*>[\s\S]*?<\/p>)/gi;
+    let m: RegExpExecArray | null;
+    while ((m = htmlHeadingRegex.exec(content)) !== null) {
+      const q = stripTagsToPlain(m[1] || "");
+      const a = stripTagsToPlain(m[2] || "");
+      if (q.endsWith("?") && q.length >= 12 && a.length >= 20 && !seen.has(q.toLowerCase())) {
+        seen.add(q.toLowerCase());
+        faqs.push({ question: q, answer: a });
+      }
+      if (faqs.length >= 8) break;
+    }
+    if (faqs.length > 0) return faqs;
+  }
+
+  const blocks = content.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
+  for (let i = 0; i < blocks.length - 1; i++) {
+    const cur = blocks[i];
+    if (/^#{2,4}\s+.+\?$/.test(cur)) {
+      const q = cur.replace(/^#{2,4}\s+/, "").trim();
+      const next = blocks[i + 1];
+      if (!/^#{1,4}\s+/.test(next)) {
+        const a = next.replace(/^[-*]\s+/gm, "").replace(/\*\*/g, "").trim();
+        if (q.length >= 12 && a.length >= 20 && !seen.has(q.toLowerCase())) {
+          seen.add(q.toLowerCase());
+          faqs.push({ question: q, answer: a });
+        }
+      }
+      if (faqs.length >= 8) break;
+    }
+  }
+
+  return faqs;
 }
 
 export function buildArticleJsonLd(

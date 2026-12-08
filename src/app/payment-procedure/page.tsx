@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Banknote, Building2, CreditCard, Info } from "lucide-react";
 import { CompanyPageHero } from "@/components/company/CompanyPageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Payment Procedure & Details",
@@ -64,6 +64,24 @@ const PAYMENT_METHODS = [
 ];
 
 export default function PaymentProcedurePage() {
+  const paymentFaqs = [
+    {
+      question: "What payment methods does Nepal Frontier Trek accept?",
+      answer:
+        "We accept international bank wire (SWIFT) in USD, Visa, MasterCard, American Express, UnionPay, and cash on arrival in Kathmandu (USD, EUR, GBP, AUD, JPY, or NPR).",
+    },
+    {
+      question: "When is the remaining 80% trek balance due?",
+      answer:
+        "Only a 20% advance deposit is required to lock in dates and permits. The remaining 80% balance is settled during your pre-trek briefing in Kathmandu before departure.",
+    },
+    {
+      question: "Is there a card processing fee in Nepal?",
+      answer:
+        "Yes, Nepali merchant card gateways apply a standard 3.5% surcharge on card settlements. Paying the arrival balance in cash incurs zero card or bank transfer fee.",
+    },
+  ];
+
   return (
     <>
       <JsonLd
@@ -73,6 +91,7 @@ export default function PaymentProcedurePage() {
           { name: "Payment Procedure & Details", path: "/payment-procedure" },
         ])}
       />
+      <JsonLd data={buildFaqJsonLd(paymentFaqs)} />
 
       <main className="min-h-screen bg-[#fcfbf9] text-[#102019]">
         <CompanyPageHero

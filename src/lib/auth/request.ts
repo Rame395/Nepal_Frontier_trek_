@@ -3,13 +3,24 @@ import { getCsrfCookie } from "./cookies";
 import { timingSafeEqualHex } from "./crypto";
 
 export function getClientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) return first.slice(0, 64);
-  }
+  // Prefer X-Real-IP when set directly by a trusted single reverse proxy (e.g., Nginx $remote_addr).
   const realIp = request.headers.get("x-real-ip")?.trim();
   if (realIp) return realIp.slice(0, 64);
+
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    // Use the rightmost entry appended by the immediate reverse proxy when TRUST_PROXY_RIGHTMOST=true,
+    // otherwise fall back to the first hop.
+    const hops = forwarded
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const chosen =
+      process.env.TRUST_PROXY_RIGHTMOST === "true"
+        ? hops[hops.length - 1]
+        : hops[0];
+    if (chosen) return chosen.slice(0, 64);
+  }
   return "127.0.0.1";
 }
 

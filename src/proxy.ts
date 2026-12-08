@@ -1,11 +1,16 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { getAdminPortalBasePath } from "@/lib/auth/admin-portal";
+import { lookupActiveRedirect, recordRedirectHit } from "@/lib/redirects-cache";
 
-const ADMIN_PUBLIC_PATHS = new Set([
+const ADMIN_DIRECT_AUTH_PATHS = new Set([
   "/admin/login",
   "/admin/forgot-password",
   "/admin/reset-password",
 ]);
+
+const STATIC_EXT_REGEX =
+  /\.(?:png|jpe?g|webp|avif|gif|svg|ico|css|js|map|woff2?|ttf|eot|mp4|webm|mp3|ogg|pdf|xml|txt)$/i;
 
 function generateRandomHex(byteLength = 32): string {
   const bytes = new Uint8Array(byteLength);
@@ -57,18 +62,35 @@ function applyCsrfCookieIfMissing(
   });
 }
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+  const portalBase = getAdminPortalBasePath();
 
-  if (pathname.startsWith("/admin") && !ADMIN_PUBLIC_PATHS.has(pathname)) {
-    if (!hasAdminCookie(request)) {
-      const loginUrl = new URL("/admin/login", request.url);
-      if (pathname !== "/admin") {
-        loginUrl.searchParams.set("next", `${pathname}${search}`);
-      }
-      const redirectResponse = NextResponse.redirect(loginUrl);
-      applyCsrfCookieIfMissing(request, redirectResponse);
-      return redirectResponse;
+  // Secret non-predictable admin login/recovery portal routes
+  if (pathname === portalBase || pathname === `${portalBase}/login`) {
+    const res = NextResponse.rewrite(new URL(`/admin/login${search}`, request.url));
+    applyCsrfCookieIfMissing(request, res);
+    return res;
+  }
+  if (pathname === `${portalBase}/forgot-password`) {
+    const res = NextResponse.rewrite(
+      new URL(`/admin/forgot-password${search}`, request.url)
+    );
+    applyCsrfCookieIfMissing(request, res);
+    return res;
+  }
+  if (pathname === `${portalBase}/reset-password`) {
+    const res = NextResponse.rewrite(
+      new URL(`/admin/reset-password${search}`, request.url)
+    );
+    applyCsrfCookieIfMissing(request, res);
+    return res;
+  }
+
+  // Hide predictable /admin, /admin/login, /admin/forgot-password, /admin/reset-password behind stealth 404
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    if (ADMIN_DIRECT_AUTH_PATHS.has(pathname) || !hasAdminCookie(request)) {
+      return NextResponse.rewrite(new URL("/__not_found__", request.url));
     }
   }
 
@@ -82,6 +104,28 @@ export function proxy(request: NextRequest) {
     }
   }
 
+  // Dynamic 301/302 Redirect Manager lookup (30s in-memory cache; skip API & static paths)
+  if (
+    (request.method === "GET" || request.method === "HEAD") &&
+    !pathname.startsWith("/api/") &&
+    !pathname.startsWith("/_next/") &&
+    !pathname.startsWith("/admin") &&
+    !pathname.startsWith(portalBase) &&
+    !pathname.startsWith("/images/") &&
+    !pathname.startsWith("/videos/") &&
+    !pathname.startsWith("/audio/") &&
+    !STATIC_EXT_REGEX.test(pathname)
+  ) {
+    const rule = await lookupActiveRedirect(pathname);
+    if (rule) {
+      recordRedirectHit(rule.id);
+      const targetUrl = rule.destinationPath.startsWith("http")
+        ? rule.destinationPath
+        : new URL(`${rule.destinationPath}${search}`, request.url);
+      return NextResponse.redirect(targetUrl, rule.statusCode === 302 ? 302 : 301);
+    }
+  }
+
   const response = NextResponse.next();
   applyCsrfCookieIfMissing(request, response);
   return response;
@@ -89,15 +133,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/admin/:path*",
-    "/account/:path*",
-    "/login/:path*",
-    "/signup",
-    "/forgot-password",
-    "/reset-password",
-    "/verify-email",
-    "/api/auth/:path*",
-    "/api/admin/:path*",
-    "/api/account/:path*",
+    "/((?!_next/static|_next/image|favicon.ico|images/|videos/|audio/).*)",
   ],
 };

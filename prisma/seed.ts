@@ -180,28 +180,41 @@ const PAGE_SEO_DEFAULTS = [
 async function main() {
   console.log("Starting idempotent database seed...");
 
-  // 1. Seed Default Super Admin
-  const adminPasswordHash = await argon2Hash("Admin@12345", {
-    algorithm: 2, // 2 = Argon2id
-    memoryCost: 19456,
-    timeCost: 2,
-    parallelism: 1,
-  });
-  await prisma.adminUser.upsert({
-    where: { email: "admin@brothersholidays.com" },
-    update: {
-      name: "Super Admin",
-      role: AdminRole.SUPER_ADMIN,
-      isActive: true,
-    },
-    create: {
-      email: "admin@brothersholidays.com",
-      name: "Super Admin",
-      passwordHash: adminPasswordHash,
-      role: AdminRole.SUPER_ADMIN,
-      isActive: true,
-    },
-  });
+  // 1. Seed Default Super Admin (uses env vars in production; avoids hardcoding weak defaults)
+  const seedAdminEmail =
+    process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase() ||
+    (process.env.NODE_ENV !== "production" ? "admin@nepalfrontiertrek.com" : "");
+  const seedAdminPassword =
+    process.env.SEED_ADMIN_PASSWORD?.trim() ||
+    (process.env.NODE_ENV !== "production" ? "Admin@12345" : "");
+
+  if (seedAdminEmail && seedAdminPassword) {
+    const adminPasswordHash = await argon2Hash(seedAdminPassword, {
+      algorithm: 2, // 2 = Argon2id
+      memoryCost: 19456,
+      timeCost: 2,
+      parallelism: 1,
+    });
+    await prisma.adminUser.upsert({
+      where: { email: seedAdminEmail },
+      update: {
+        name: "Super Admin",
+        role: AdminRole.SUPER_ADMIN,
+        isActive: true,
+      },
+      create: {
+        email: seedAdminEmail,
+        name: "Super Admin",
+        passwordHash: adminPasswordHash,
+        role: AdminRole.SUPER_ADMIN,
+        isActive: true,
+      },
+    });
+  } else {
+    console.log(
+      "Skipping AdminUser seed (set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD to seed an admin in production)."
+    );
+  }
 
   // 1b. Seed Dynamic Destination Taxonomy (Countries, Categories, Regions)
   const seededCountries = new Map<string, string>();
@@ -686,7 +699,7 @@ async function main() {
       id: "default",
       siteName: "Nepal Frontier Trek",
       tagline: "Himalayan Field Journal & Premium Expeditions",
-      contactEmail: "info@brothersholidays.com",
+      contactEmail: "info@nepalfrontiertrek.com",
       contactPhone: "+977-1-4700000",
       whatsappNumber: "+9779800000000",
       officeAddress: "Thamel, Kathmandu 44600, Nepal",

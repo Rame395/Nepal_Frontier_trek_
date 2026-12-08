@@ -3,12 +3,15 @@
 import { useState } from "react";
 import { ArrowRight, Check, Mail } from "lucide-react";
 import { trackNewsletterSignup } from "@/lib/analytics";
+import { authFetch } from "@/lib/auth/client";
+import { HoneypotField } from "@/components/auth/HoneypotField";
 
 export function QuickDispatchForm() {
   const [quickEmail, setQuickEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [quickSuccess, setQuickSuccess] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [website, setWebsite] = useState("");
 
   const handleQuickSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -17,12 +20,12 @@ export function QuickDispatchForm() {
     setErrorMsg("");
 
     try {
-      const res = await fetch("/api/newsletter", {
+      const res = await authFetch("/api/newsletter", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: quickEmail.trim(),
           source: "home-cta",
+          website,
         }),
       });
       const json = (await res.json()) as { ok: boolean; error?: string };
@@ -51,6 +54,7 @@ export function QuickDispatchForm() {
           className="relative flex items-center rounded-xl border border-white/20 bg-[#0b181f]/85 px-4 py-1.5 shadow-lg transition-colors focus-within:border-[#c89b4b]"
           onSubmit={handleQuickSubmit}
         >
+          <HoneypotField value={website} onChange={setWebsite} />
           <Mail className="w-4 h-4 text-[#e5b96b] shrink-0 mr-3" />
           <input
             className="bg-transparent text-white placeholder-white/45 text-sm focus:outline-none flex-1 min-w-0 pr-2 py-2"

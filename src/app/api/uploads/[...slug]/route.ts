@@ -34,15 +34,21 @@ export async function GET(
       return NextResponse.json({ error: "Invalid path" }, { status: 400 });
     }
 
-    const bytes = await readFile(resolved);
     const ext = path.extname(resolved).toLowerCase();
-    const contentType = MIME_BY_EXT[ext] ?? "application/octet-stream";
+    const contentType = MIME_BY_EXT[ext];
+    if (!contentType) {
+      return NextResponse.json({ error: "Not found" }, { status: 404 });
+    }
+
+    const bytes = await readFile(resolved);
 
     return new NextResponse(new Uint8Array(bytes), {
       status: 200,
       headers: {
         "Content-Type": contentType,
+        "Content-Disposition": "inline",
         "X-Content-Type-Options": "nosniff",
+        "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox",
         "Cache-Control": "public, max-age=31536000, immutable",
       },
     });

@@ -3,6 +3,13 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
 import { getOptionalCustomer } from "@/lib/auth/guards";
+import {
+  enforceEmailRateLimit,
+  enforceIpRateLimit,
+  honeypotFakeSuccess,
+  isHoneypotTriggered,
+} from "@/lib/auth/public-form-guard";
+import { verifyCsrf } from "@/lib/auth/request";
 import { bookingReference, clampTravellers, nprToUsd } from "@/lib/booking";
 import { parsePriceTiers, resolveTierPrice } from "@/lib/weather-locations";
 
@@ -23,8 +30,25 @@ const bookingSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  const csrf = await verifyCsrf(request);
+  if (!csrf.ok) {
+    return NextResponse.json({ ok: false, error: csrf.error }, { status: 403 });
+  }
+
+  const ipBlocked = await enforceIpRateLimit(
+    request,
+    "booking",
+    10,
+    15 * 60 * 1000,
+    "Too many booking requests. Please wait a few minutes and try again."
+  );
+  if (ipBlocked) return ipBlocked;
+
   try {
     const json = await request.json();
+    if (isHoneypotTriggered(json)) {
+      return honeypotFakeSuccess({ bookingId: "ack", totalAmount: 0 });
+    }
     const parsed = bookingSchema.safeParse(json);
 
     if (!parsed.success) {
@@ -56,6 +80,15 @@ export async function POST(request: Request) {
     );
     const travellers = clampTravellers(data.travellers, maxGroupCap);
     const emailNormalized = data.email.toLowerCase();
+
+    const emailBlocked = await enforceEmailRateLimit(
+      emailNormalized,
+      "booking",
+      5,
+      15 * 60 * 1000,
+      "Too many booking requests for this email. Please wait a few minutes."
+    );
+    if (emailBlocked) return emailBlocked;
 
     let departureRecord = null;
     if (data.departureId) {
@@ -147,17 +180,26 @@ export async function POST(request: Request) {
       });
 
       if (departureRecord) {
-        const nextSeatsBooked = departureRecord.seatsBooked + travellers;
-        const remaining = departureRecord.seatsTotal - nextSeatsBooked;
+        const freshDeparture = await tx.tripDeparture.findUnique({
+          where: { id: departureRecord.id },
+        });
+        if (!freshDeparture || freshDeparture.status === "CANCELLED") {
+          throw new Error("DEPARTURE_UNAVAILABLE");
+        }
+        if (freshDeparture.seatsBooked + travellers > freshDeparture.seatsTotal) {
+          throw new Error("INSUFFICIENT_SEATS");
+        }
+        const nextSeatsBooked = freshDeparture.seatsBooked + travellers;
+        const remaining = freshDeparture.seatsTotal - nextSeatsBooked;
         const nextStatus =
           remaining <= 0
             ? "SOLD_OUT"
-            : remaining <= 2 && departureRecord.status === "OPEN"
+            : remaining <= 2 && freshDeparture.status === "OPEN"
             ? "LIMITED"
-            : departureRecord.status;
+            : freshDeparture.status;
 
         await tx.tripDeparture.update({
-          where: { id: departureRecord.id },
+          where: { id: freshDeparture.id },
           data: {
             seatsBooked: nextSeatsBooked,
             status: nextStatus,
@@ -189,6 +231,21 @@ export async function POST(request: Request) {
       { status: 201 }
     );
   } catch (err) {
+    if (err instanceof Error && err.message === "INSUFFICIENT_SEATS") {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: "Not enough seats remaining on this departure. Please pick a custom date or fewer travellers.",
+        },
+        { status: 409 }
+      );
+    }
+    if (err instanceof Error && err.message === "DEPARTURE_UNAVAILABLE") {
+      return NextResponse.json(
+        { ok: false, error: "This departure is no longer available." },
+        { status: 409 }
+      );
+    }
     console.error("POST /api/bookings error:", err);
     return NextResponse.json(
       { ok: false, error: "Unable to create booking request right now" },

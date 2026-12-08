@@ -8,11 +8,25 @@ export async function checkRateLimit(
   bucketKey: string,
   maxAttempts: number,
   windowMs: number,
-  blockMs = 15 * 60 * 1000
+  blockMs = 15 * 60 * 1000,
+  options?: { failClosed?: boolean }
 ): Promise<{ allowed: boolean; remaining: number; retryAfterSec: number }> {
   const now = new Date();
 
   try {
+    // Opportunistic lightweight pruning of stale unblocked buckets (~1% of checks)
+    if (Math.random() < 0.01) {
+      const cutoff = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+      prisma.rateLimitAttempt
+        .deleteMany({
+          where: {
+            windowStart: { lt: cutoff },
+            OR: [{ blockedUntil: null }, { blockedUntil: { lt: now } }],
+          },
+        })
+        .catch(() => {});
+    }
+
     return await prisma.$transaction(async (tx) => {
       const existing = await tx.rateLimitAttempt.findUnique({
         where: { bucketKey },
@@ -77,7 +91,10 @@ export async function checkRateLimit(
       };
     });
   } catch (err) {
-    console.error("Rate limit check fallback allow:", err);
+    console.error("Rate limit check error:", err);
+    if (options?.failClosed) {
+      return { allowed: false, remaining: 0, retryAfterSec: 60 };
+    }
     return { allowed: true, remaining: 1, retryAfterSec: 0 };
   }
 }

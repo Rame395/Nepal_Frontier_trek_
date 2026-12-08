@@ -26,6 +26,9 @@ import {
 } from "lucide-react";
 import type { TrekRouteDTO } from "@/lib/types";
 import { getStoredUtmParams, trackGenerateLead } from "@/lib/analytics";
+import { authFetch } from "@/lib/auth/client";
+import { HoneypotField } from "@/components/auth/HoneypotField";
+import { SafeImage } from "@/components/ui/SafeImage";
 
 export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
@@ -51,6 +54,7 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
     return () => observer.disconnect();
   }, []);
 
+  const [website, setWebsite] = useState("");
   const [bookingForm, setBookingForm] = useState({
     name: "",
     email: "",
@@ -66,9 +70,8 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
     try {
       const utm = getStoredUtmParams();
       const parsedSize = parseInt(bookingForm.partySize, 10);
-      const res = await fetch("/api/inquiries", {
+      const res = await authFetch("/api/inquiries", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           type: "TRIP_INQUIRY",
           fullName: bookingForm.name.trim(),
@@ -79,6 +82,7 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
           groupSize: Number.isFinite(parsedSize) ? parsedSize : 1,
           message: `Route reservation request for ${trek.name} (${bookingForm.partySize} climbers, target window: ${bookingForm.date}).`,
           sourcePage: `/route/${trek.slug}`,
+          website,
           ...utm,
         }),
       });
@@ -693,10 +697,12 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
 
             {/* Archival Expedition Photo Card */}
             <div className="bg-surface-container-low p-5 rounded-DEFAULT shadow-sm flex items-center gap-4 border border-outline-variant/20">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <SafeImage
                 className="w-20 h-20 rounded-DEFAULT object-cover shadow-sm shrink-0"
                 alt="Mani Stone Trail"
+                width={80}
+                height={80}
+                sizes="80px"
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuA70EGZ9NDO--OG1BeBOsjzDh98eRe3G_aP4ZL68f6h5eQLRixILpy9sCg3tT67wBKHuF7pmjI5MR_0IoEZuIVaHeKHv6hkQBSdLGpIm4Zwj6MNzb90dNYV7yRHhZSNz6Y-0l6avhigjCm790Wju0EuhXMCupShLWNwsPJKhW6QvHiwOvEoPqSPUJx-NR1w3BnBbv-X4ksIPXuuKd8XkDV5b0Yy0G6t_ovOj3ogj_I"
               />
               <div className="flex flex-col">
@@ -1122,6 +1128,7 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
 
             {!bookingSuccess ? (
               <form onSubmit={handleBookingSubmit} className="space-y-5">
+                <HoneypotField value={website} onChange={setWebsite} />
                 <div>
                   <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">
                     Expedition Reservation

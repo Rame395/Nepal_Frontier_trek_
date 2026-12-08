@@ -8,6 +8,7 @@ import WriteReviewModal, {
   type ReviewTripChoice,
 } from "@/components/reviews/WriteReviewModal";
 import { getReviewerInitials } from "@/lib/review-utils";
+import { SafeImage } from "@/components/ui/SafeImage";
 import type { ReviewSource, TripReviewDTO } from "@/lib/types";
 
 function formatReviewDateSentenceUTC(isoOrDate?: string | null): string | null {
@@ -92,17 +93,17 @@ function ReviewerAvatar({
   avatarUrl?: string | null;
   verified: boolean;
 }) {
-  const [imgFailed, setImgFailed] = useState(false);
   const initials = getReviewerInitials(name);
 
   return (
     <div className="relative h-10 w-10 shrink-0">
-      {avatarUrl && !imgFailed ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+      {avatarUrl ? (
+        <SafeImage
           src={avatarUrl}
           alt={name}
-          onError={() => setImgFailed(true)}
+          width={40}
+          height={40}
+          sizes="40px"
           className="h-10 w-10 rounded-full object-cover border border-[#e7e3dc] bg-[#f5f3ef]"
         />
       ) : (

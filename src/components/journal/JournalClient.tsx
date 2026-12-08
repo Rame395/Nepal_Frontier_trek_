@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import type { JournalPostDTO } from "@/lib/types";
+import { SafeImage } from "@/components/ui/SafeImage";
 
 function formatPublishedDate(iso: string): string {
   try {
@@ -47,9 +48,7 @@ function BlogCoverInner({
   readingTimeMin: number;
   priority?: boolean;
 }) {
-  const [failed, setFailed] = useState(false);
-
-  if (!src.trim() || failed) {
+  if (!src.trim()) {
     return (
       <div className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#091e15] to-[#102019] flex flex-col items-center justify-center p-6 text-center select-none">
         <Mountain
@@ -67,13 +66,13 @@ function BlogCoverInner({
   }
 
   return (
-    /* eslint-disable-next-line @next/next/no-img-element */
-    <img
+    <SafeImage
       src={src}
       alt={alt}
-      loading={priority ? "eager" : "lazy"}
-      onError={() => setFailed(true)}
-      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+      fill
+      priority={priority}
+      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
     />
   );
 }

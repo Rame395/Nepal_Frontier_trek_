@@ -10,7 +10,11 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata("/booking-policy");
@@ -65,6 +69,29 @@ const TERMS = [
 ];
 
 export default function BookingPolicyPage() {
+  const bookingFaqs = [
+    {
+      question: "How much deposit is required to book a trek with Nepal Frontier Trek?",
+      answer:
+        "You can reserve your trek, peak climbing permit, or private tour with a 20% advance deposit, and settle the remaining 80% balance upon arrival in Kathmandu before departure.",
+    },
+    {
+      question: "Can I reschedule my trek dates without losing my deposit?",
+      answer:
+        "Yes. You can reschedule departure dates free of charge up to 15 days before arrival, and 100% of your advance deposit remains valid as a lifetime trip credit.",
+    },
+    {
+      question: "What happens if Lukla mountain flights are delayed by weather?",
+      answer:
+        "Our Kathmandu flight desk manages priority helicopter options, Ramechhap transfers, or flexible itinerary adjustments at zero extra service markup.",
+    },
+    {
+      question: "Are confirmed departures ever cancelled for small group sizes?",
+      answer:
+        "No. Once booked, your departure is guaranteed to run on schedule whether you travel solo or in a group.",
+    },
+  ];
+
   return (
     <>
       <JsonLd
@@ -73,6 +100,7 @@ export default function BookingPolicyPage() {
           { name: "Risk-Free Booking Policy", path: "/booking-policy" },
         ])}
       />
+      <JsonLd data={buildFaqJsonLd(bookingFaqs)} />
 
       <div className="min-h-screen bg-[#f8f7f4] text-[#111827] pb-20">
         {/* Header */}
