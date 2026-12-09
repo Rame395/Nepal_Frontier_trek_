@@ -126,6 +126,7 @@ async function DestinationDetailContent({
         related={related}
         comparableTrips={comparableTrips}
         whatsappNumber={settings.whatsappNumber}
+        contactEmail={settings.contactEmail}
         travelGuides={travelGuides}
       />
     </>

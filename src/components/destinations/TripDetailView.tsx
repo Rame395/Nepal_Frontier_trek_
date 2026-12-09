@@ -446,12 +446,14 @@ export function TripDetailView({
   related,
   comparableTrips = [],
   whatsappNumber,
+  contactEmail,
   travelGuides = [],
 }: {
   trip: TripDTO;
   related: TripDTO[];
   comparableTrips?: ComparableTripDTO[];
   whatsappNumber?: string;
+  contactEmail?: string;
   travelGuides?: TravelGuideSummaryDTO[];
 }) {
   const [activePhotoIndex, setActivePhotoIndex] = useState<number>(0);
@@ -2304,9 +2306,13 @@ export function TripDetailView({
           id="booking"
           className="min-w-0 scroll-mt-[136px] lg:scroll-mt-[144px] lg:sticky lg:top-[142px] lg:self-start lg:max-h-[calc(100vh-156px)] lg:overflow-y-auto no-scrollbar"
         >
-          <BookingPanel trip={trip} whatsappNumber={whatsappNumber} />
+          <BookingPanel
+            trip={trip}
+            whatsappNumber={whatsappNumber}
+            contactEmail={contactEmail}
+          />
 
-          <div className="mt-5 rounded-[12px] border border-[#e7e3dc] bg-[#faf8f4] p-5 space-y-3.5">
+          <div className="mt-5 rounded-[12px] border border-[#e7e3dc] bg-[#faf8f4] p-5 space-y-3">
             <div className="text-center space-y-1">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b665f]">
                 Direct Assistance
@@ -2317,56 +2323,53 @@ export function TripDetailView({
               </h3>
             </div>
 
-            <Link
-              href="/contact"
-              className="flex items-center justify-between w-full rounded-[8px] bg-[#f7841e] hover:bg-[#de7110] px-4 py-3 text-white transition-colors"
-            >
-              <div>
-                <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-white/85">
-                  Quick Response
-                </span>
-                <span className="block text-sm font-bold leading-snug">
-                  Inquire Now
-                </span>
-              </div>
-              <ArrowUpRight className="h-4 w-4 shrink-0" />
-            </Link>
-
             <a
               href={`https://wa.me/${(whatsappNumber && whatsappNumber.replace(/\D/g, "") !== "9779800000000" ? whatsappNumber : "9779849762294").replace(/\D/g, "")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 rounded-[8px] border border-[#e7e3dc] bg-white hover:border-[#f7841e]/50 px-4 py-3 transition-colors"
+              className="flex items-center gap-3 rounded-[8px] border border-[#e7e3dc] bg-white hover:border-[#25D366]/60 px-4 py-3 transition-colors"
             >
               <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[6px] bg-emerald-50 text-emerald-600">
                 <MessageCircle className="h-4 w-4" />
               </span>
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <span className="block text-[10px] font-semibold uppercase tracking-[0.1em] text-[#6b665f]">
-                  WhatsApp
+                  WhatsApp Desk
                 </span>
                 <span className="block text-[13px] font-semibold text-[#102019] tabular-nums truncate">
                   {whatsappNumber && whatsappNumber.replace(/\D/g, "") !== "9779800000000" ? whatsappNumber : "+977 984-9762294"}
                 </span>
               </div>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#6b665f]" />
             </a>
 
             <a
-              href="mailto:info@nepalfrontiertrek.com"
+              href={`mailto:${contactEmail && contactEmail !== "info@nepalfrontiertrek.com" && !/brothersholidays/i.test(contactEmail) ? contactEmail : "info@nepalfrontiertreks.com"}`}
               className="flex items-center gap-3 rounded-[8px] border border-[#e7e3dc] bg-white hover:border-[#f7841e]/50 px-4 py-3 transition-colors"
             >
               <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[6px] bg-[#fdf4ec] text-[#f7841e]">
                 <Mail className="h-4 w-4" />
               </span>
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <span className="block text-[10px] font-semibold uppercase tracking-[0.1em] text-[#6b665f]">
                   Official Email
                 </span>
                 <span className="block text-[13px] font-semibold text-[#102019] truncate">
-                  info@nepalfrontiertrek.com
+                  {contactEmail && contactEmail !== "info@nepalfrontiertrek.com" && !/brothersholidays/i.test(contactEmail) ? contactEmail : "info@nepalfrontiertreks.com"}
                 </span>
               </div>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#6b665f]" />
             </a>
+
+            <Link
+              href="/contact"
+              className="flex items-center justify-between w-full rounded-[8px] bg-[#102019] hover:bg-[#f7841e] px-4 py-2.5 text-white transition-colors"
+            >
+              <span className="text-xs font-semibold uppercase tracking-[0.1em]">
+                Custom Trek Request
+              </span>
+              <ArrowUpRight className="h-4 w-4 shrink-0" />
+            </Link>
           </div>
         </aside>
         </div>

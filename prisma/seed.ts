@@ -699,7 +699,7 @@ async function main() {
       id: "default",
       siteName: "Nepal Frontier Trek",
       tagline: "Himalayan Field Journal & Premium Expeditions",
-      contactEmail: "info@nepalfrontiertrek.com",
+      contactEmail: "info@nepalfrontiertreks.com",
       contactPhone: "+977-1-4700000",
       whatsappNumber: "+977 984-9762294",
       officeAddress: "Thamel, Kathmandu 44600, Nepal",

@@ -204,9 +204,11 @@ export default function Footer({ settings }: { settings?: SiteSettingDTO }) {
 
   const rawEmail = settings?.contactEmail?.trim();
   const contactEmail =
-    rawEmail && !rawEmail.toLowerCase().includes("brothersholidays")
+    rawEmail &&
+    rawEmail !== "info@nepalfrontiertrek.com" &&
+    !rawEmail.toLowerCase().includes("brothersholidays")
       ? rawEmail
-      : "info@nepalfrontiertrek.com";
+      : "info@nepalfrontiertreks.com";
   const contactPhone = settings?.contactPhone || "+977-1-4700000";
   const rawWhatsapp = settings?.whatsappNumber?.trim();
   const whatsappNumber =

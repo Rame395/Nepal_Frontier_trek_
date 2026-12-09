@@ -6,10 +6,11 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  Mail,
   MessageCircle,
   Minus,
-  Mountain,
   Plus,
+  ShieldCheck,
 } from "lucide-react";
 import {
   useEffect,
@@ -24,7 +25,6 @@ import { resolveTierPrice } from "@/lib/weather-locations";
 import {
   getStoredUtmParams,
   trackBeginBooking,
-  trackCompleteBooking,
   trackGenerateLead,
   trackWhatsAppClick,
 } from "@/lib/analytics";
@@ -96,15 +96,18 @@ function toUtcDate(iso: string): Date {
 export function BookingPanel({
   trip,
   whatsappNumber,
+  contactEmail,
 }: {
   trip: TripDTO;
   whatsappNumber?: string;
+  contactEmail?: string;
 }) {
   return (
     <BookingPanelInner
       key={trip.slug}
       trip={trip}
       whatsappNumber={whatsappNumber}
+      contactEmail={contactEmail}
     />
   );
 }
@@ -112,9 +115,11 @@ export function BookingPanel({
 function BookingPanelInner({
   trip,
   whatsappNumber,
+  contactEmail,
 }: {
   trip: TripDTO;
   whatsappNumber?: string;
+  contactEmail?: string;
 }) {
   const clientDay = useSyncExternalStore(
     emptySubscribe,
@@ -129,7 +134,6 @@ function BookingPanelInner({
     return (trip.departures || [])
       .filter((d) => d.status !== "CANCELLED" && d.status !== "SOLD_OUT")
       .map((d) => ({
-        id: d.id,
         isoDate: d.startDate.slice(0, 10),
         priceOverride: d.priceOverride ?? null,
       }));
@@ -155,9 +159,9 @@ function BookingPanelInner({
   const [travellers, setTravellers] = useState(() =>
     clampTravellers(1, maxGroupCapacity)
   );
-  const [step, setStep] = useState<
-    "quote" | "details" | "inquiry" | "done" | "inquiry_done"
-  >("quote");
+  const [step, setStep] = useState<"quote" | "inquiry" | "inquiry_done">(
+    "quote"
+  );
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -169,7 +173,6 @@ function BookingPanelInner({
   const [submitting, setSubmitting] = useState(false);
   const [reference, setReference] = useState("");
   const [website, setWebsite] = useState("");
-  const [confirmedTotal, setConfirmedTotal] = useState<number | null>(null);
 
   useEffect(() => {
     if (!calendarOpen) return;
@@ -238,6 +241,18 @@ function BookingPanelInner({
     return cells;
   }, [viewYear, viewMonth]);
 
+  const cleanEmail = useMemo(() => {
+    const raw = (contactEmail || "").trim();
+    if (
+      !raw ||
+      raw === "info@nepalfrontiertrek.com" ||
+      /brothersholidays/i.test(raw)
+    ) {
+      return "info@nepalfrontiertreks.com";
+    }
+    return raw;
+  }, [contactEmail]);
+
   const cleanWhatsapp = useMemo(() => {
     const raw = (whatsappNumber || "").replace(/[^0-9]/g, "");
     if (!raw || raw === "9779800000000") return "9779849762294";
@@ -245,7 +260,7 @@ function BookingPanelInner({
   }, [whatsappNumber]);
 
   const whatsappHref = `https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(
-    `Hi Nepal Frontier Trek, I have a question about ${trip.name}.`
+    `Hi Nepal Frontier Treks, I have a question about ${trip.name}.`
   )}`;
 
   const handleToggleCalendar = () => {
@@ -285,19 +300,33 @@ function BookingPanelInner({
     }
   };
 
-  const handleProceedToDetails = () => {
-    if (!activeDateIso) return;
-    setCalendarOpen(false);
-    trackBeginBooking({
-      slug: trip.slug,
-      name: trip.name,
-      totalAmount: total,
-      travellers,
-    });
-    setErrors({});
-    setSubmitError("");
-    setStep("details");
-  };
+  const formattedSelectedDate = activeDateIso
+    ? fmtDisplayDate(activeDateIso)
+    : "Flexible Dates";
+
+  const whatsappBookingHref = `https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(
+    `Hi Nepal Frontier Treks, I would like to book ${trip.name} (${trip.days} ${
+      trip.days === 1 ? "Day" : "Days"
+    }).\n• Departure Date: ${formattedSelectedDate}\n• Travellers: ${travellers}\n• Rate: ${formatUsd(
+      activeUnitPrice
+    )}/person\n• Total Quote: ${formatUsd(
+      total
+    )}\nPlease confirm availability and booking steps.`
+  )}`;
+
+  const emailEnquiryHref = `mailto:${cleanEmail}?subject=${encodeURIComponent(
+    `Trip enquiry: ${trip.name} (${formattedSelectedDate})`
+  )}&body=${encodeURIComponent(
+    `Hi Nepal Frontier Treks Team,\n\nI would like to learn more about ${
+      trip.name
+    } (${trip.days} ${
+      trip.days === 1 ? "Day" : "Days"
+    }).\n\n• Preferred departure: ${formattedSelectedDate}\n• Travellers: ${travellers}\n• Estimated total: ${formatUsd(
+      total
+    )} (${formatUsd(
+      activeUnitPrice
+    )}/person)\n\nPlease confirm availability and next steps.`
+  )}`;
 
   const handleOpenInquiry = () => {
     setCalendarOpen(false);
@@ -327,65 +356,23 @@ function BookingPanelInner({
     setSubmitError("");
     setSubmitting(true);
 
-    const chosenUtcDate = activeDateIso ? toUtcDate(activeDateIso) : null;
-
     try {
       const utm = getStoredUtmParams();
-      if (step === "inquiry") {
-        const res = await authFetch("/api/inquiries", {
-          method: "POST",
-          body: JSON.stringify({
-            type: "TRIP_INQUIRY",
-            fullName: form.name.trim(),
-            email: form.email.trim(),
-            phone: form.phone.trim() || null,
-            whatsapp: form.phone.trim() || null,
-            routeName: trip.name,
-            tripSlug: trip.slug,
-            preferredDate: chosenUtcDate ? chosenUtcDate.toISOString() : null,
-            groupSize: travellers,
-            message: form.notes.trim() || null,
-            sourcePage: `/destinations/${trip.slug}`,
-            website,
-            ...utm,
-          }),
-        });
-
-        const json = (await res.json()) as {
-          ok: boolean;
-          reference?: string;
-          error?: string;
-        };
-
-        if (!res.ok || !json.ok || !json.reference) {
-          setSubmitError(
-            json.error || "Unable to send your enquiry right now."
-          );
-          return;
-        }
-
-        setReference(json.reference);
-        trackGenerateLead({
-          leadType: "trip_inquiry",
-          interest: trip.name,
-          sourcePage: `/destinations/${trip.slug}`,
-        });
-        setStep("inquiry_done");
-        return;
-      }
-
-      const res = await authFetch("/api/bookings", {
+      const res = await authFetch("/api/inquiries", {
         method: "POST",
         body: JSON.stringify({
-          tripSlug: trip.slug,
-          departureId: matchedDeparture?.id ?? null,
-          departureDate: chosenUtcDate ? chosenUtcDate.toISOString() : null,
-          isCustomDate: !matchedDeparture,
-          travellers,
-          name: form.name.trim(),
+          type: "TRIP_INQUIRY",
+          fullName: form.name.trim(),
           email: form.email.trim(),
           phone: form.phone.trim() || null,
-          notes: form.notes.trim() || null,
+          whatsapp: form.phone.trim() || null,
+          routeName: trip.name,
+          tripSlug: trip.slug,
+          preferredDate: activeDateIso
+            ? toUtcDate(activeDateIso).toISOString()
+            : null,
+          groupSize: travellers,
+          message: form.notes.trim() || null,
           sourcePage: `/destinations/${trip.slug}`,
           website,
           ...utm,
@@ -395,28 +382,23 @@ function BookingPanelInner({
       const json = (await res.json()) as {
         ok: boolean;
         reference?: string;
-        totalAmount?: number;
         error?: string;
       };
 
       if (!res.ok || !json.ok || !json.reference) {
         setSubmitError(
-          json.error || "Unable to complete booking request right now."
+          json.error || "Unable to send your enquiry right now."
         );
         return;
       }
 
-      const finalTotal = json.totalAmount ?? total;
       setReference(json.reference);
-      setConfirmedTotal(finalTotal);
-      trackCompleteBooking({
-        reference: json.reference,
-        tripSlug: trip.slug,
-        tripName: trip.name,
-        totalAmount: finalTotal,
-        travellers,
+      trackGenerateLead({
+        leadType: "trip_inquiry",
+        interest: trip.name,
+        sourcePage: `/destinations/${trip.slug}`,
       });
-      setStep("done");
+      setStep("inquiry_done");
     } catch {
       setSubmitError("Network error. Please try again.");
     } finally {
@@ -431,10 +413,16 @@ function BookingPanelInner({
     >
       {/* Top Header */}
       <div className="rounded-t-[16px] bg-[#091e15] px-6 py-5 flex items-center justify-between gap-3 text-white">
-        <h2 className="font-heading text-2xl font-bold tracking-tight text-white">
-          Start Booking
-        </h2>
-        <span className="rounded-[8px] bg-[#f7841e]/20 border border-[#f7841e]/40 px-2.5 py-1 text-xs font-semibold text-[#f7841e] tabular-nums">
+        <div>
+          <h2 className="font-heading text-2xl font-bold tracking-tight text-white">
+            Start Booking
+          </h2>
+          <p className="mt-1 text-xs text-white/70">
+            Choose your date and group size. Our team will confirm availability
+            on WhatsApp.
+          </p>
+        </div>
+        <span className="rounded-[8px] bg-[#f7841e]/20 border border-[#f7841e]/40 px-2.5 py-1 text-xs font-semibold text-[#f7841e] tabular-nums shrink-0">
           {trip.days} {trip.days === 1 ? "Day" : "Days"}
         </span>
       </div>
@@ -586,39 +574,44 @@ function BookingPanelInner({
 
           {/* Travellers Stepper + Price Per Person */}
           <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                aria-label="Fewer travellers"
-                onClick={() =>
-                  setTravellers((t) =>
-                    clampTravellers(t - 1, maxGroupCapacity)
-                  )
-                }
-                disabled={travellers <= 1}
-                className="grid h-10 w-10 place-items-center rounded-full border border-[#e3ddd3] bg-white text-[#102019] hover:border-[#f7841e] hover:text-[#f7841e] disabled:opacity-35 cursor-pointer transition-colors"
-              >
-                <Minus className="h-3.5 w-3.5" />
-              </button>
-              <span
-                className="grid h-10 w-10 place-items-center rounded-full border border-[#e3ddd3] bg-white text-sm font-semibold text-[#102019] tabular-nums"
-                aria-live="polite"
-              >
-                {travellers}
-              </span>
-              <button
-                type="button"
-                aria-label="More travellers"
-                onClick={() =>
-                  setTravellers((t) =>
-                    clampTravellers(t + 1, maxGroupCapacity)
-                  )
-                }
-                disabled={travellers >= maxGroupCapacity}
-                className="grid h-10 w-10 place-items-center rounded-full border border-[#e3ddd3] bg-white text-[#102019] hover:border-[#f7841e] hover:text-[#f7841e] disabled:opacity-35 cursor-pointer transition-colors"
-              >
-                <Plus className="h-3.5 w-3.5" />
-              </button>
+            <div>
+              <p className="mb-1.5 text-xs font-medium text-[#57534e]">
+                Travellers
+              </p>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Fewer travellers"
+                  onClick={() =>
+                    setTravellers((t) =>
+                      clampTravellers(t - 1, maxGroupCapacity)
+                    )
+                  }
+                  disabled={travellers <= 1}
+                  className="grid h-10 w-10 place-items-center rounded-full border border-[#e3ddd3] bg-white text-[#102019] hover:border-[#f7841e] hover:text-[#f7841e] disabled:opacity-35 cursor-pointer transition-colors"
+                >
+                  <Minus className="h-3.5 w-3.5" />
+                </button>
+                <span
+                  className="grid h-10 w-10 place-items-center rounded-full border border-[#e3ddd3] bg-white text-sm font-semibold text-[#102019] tabular-nums"
+                  aria-live="polite"
+                >
+                  {travellers}
+                </span>
+                <button
+                  type="button"
+                  aria-label="More travellers"
+                  onClick={() =>
+                    setTravellers((t) =>
+                      clampTravellers(t + 1, maxGroupCapacity)
+                    )
+                  }
+                  disabled={travellers >= maxGroupCapacity}
+                  className="grid h-10 w-10 place-items-center rounded-full border border-[#e3ddd3] bg-white text-[#102019] hover:border-[#f7841e] hover:text-[#f7841e] disabled:opacity-35 cursor-pointer transition-colors"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </div>
 
             <div className="text-right">
@@ -637,37 +630,63 @@ function BookingPanelInner({
           </div>
 
           {/* Total Row */}
-          <div className="border-t border-[#e3ddd3] pt-4 flex items-baseline justify-between gap-3">
-            <span className="text-[15px] font-medium text-[#57534e]">
-              Total
-            </span>
-            <span className="text-2xl font-bold text-[#f7841e] tabular-nums">
-              {formatUsd(total)}
-            </span>
+          <div className="border-t border-[#e3ddd3] pt-4 space-y-1">
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="text-[15px] font-medium text-[#57534e]">
+                Total Quote
+              </span>
+              <span className="text-2xl font-bold text-[#f7841e] tabular-nums">
+                {formatUsd(total)}
+              </span>
+            </div>
+            <p className="flex items-center gap-1.5 text-[11px] text-[#6b665f]">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+              <span>Local Kathmandu team · No payment required to enquire</span>
+            </p>
           </div>
 
           {/* Action Buttons */}
-          <div className="grid grid-cols-2 gap-3 pt-1">
-            <button
-              type="button"
-              onClick={handleOpenInquiry}
-              className="rounded-full border border-[#f7841e]/35 bg-white hover:bg-[#f7841e]/8 px-4 py-3 text-sm font-semibold text-[#f7841e] transition-colors shadow-xs cursor-pointer"
+          <div className="space-y-2.5 pt-1">
+            <a
+              href={whatsappBookingHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                trackBeginBooking({
+                  slug: trip.slug,
+                  name: trip.name,
+                  totalAmount: total,
+                  travellers,
+                });
+                trackWhatsAppClick(`booking_panel_${trip.slug}`);
+              }}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1ebe57] px-5 py-3.5 text-sm font-semibold text-white transition-colors shadow-sm"
             >
-              Trip Enquiry
-            </button>
-            <button
-              type="button"
-              onClick={handleProceedToDetails}
-              disabled={!activeDateIso}
-              className="rounded-full bg-[#f7841e] hover:bg-[#de7110] px-4 py-3 text-sm font-semibold text-white transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
-            >
-              Book Now
-            </button>
+              <MessageCircle className="h-4 w-4 shrink-0" />
+              <span>Book via WhatsApp</span>
+            </a>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={handleOpenInquiry}
+                className="rounded-full border border-[#f7841e]/40 bg-white hover:bg-[#f7841e]/8 px-3 py-2.5 text-xs sm:text-sm font-semibold text-[#f7841e] transition-colors cursor-pointer"
+              >
+                Trip Enquiry
+              </button>
+              <a
+                href={emailEnquiryHref}
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#e3ddd3] bg-[#faf8f4] hover:border-[#102019]/40 px-3 py-2.5 text-xs sm:text-sm font-semibold text-[#102019] transition-colors"
+              >
+                <Mail className="h-3.5 w-3.5 text-[#f7841e] shrink-0" />
+                <span>Email the team</span>
+              </a>
+            </div>
           </div>
         </div>
       )}
 
-      {(step === "details" || step === "inquiry") && (
+      {step === "inquiry" && (
         <form onSubmit={submitForm} className="p-6 space-y-4" noValidate>
           <HoneypotField value={website} onChange={setWebsite} />
           <div className="rounded-[10px] bg-[#f8fafc] border border-[#e3ddd3] px-3.5 py-2.5 text-xs text-[#57534e] flex items-center justify-between gap-2">
@@ -681,9 +700,7 @@ function BookingPanelInner({
           </div>
 
           <p className="text-sm font-semibold text-[#102019]">
-            {step === "inquiry"
-              ? "Ask a question about this trip"
-              : "Complete your booking request"}
+            Ask a question about this trip
           </p>
 
           {(
@@ -713,11 +730,7 @@ function BookingPanelInner({
           ))}
 
           <textarea
-            placeholder={
-              step === "inquiry"
-                ? "What would you like to know? (dates, custom itinerary, fitness, permits…)"
-                : "Any notes? (dietary needs, hotel preference, prior altitude experience…)"
-            }
+            placeholder="What would you like to know? (dates, custom itinerary, fitness, permits…)"
             aria-label="Notes"
             rows={2}
             value={form.notes}
@@ -748,28 +761,24 @@ function BookingPanelInner({
               disabled={submitting}
               className="flex-1 rounded-full bg-[#f7841e] hover:bg-[#de7110] py-2.5 text-sm font-semibold text-white shadow-xs cursor-pointer transition-colors disabled:opacity-60"
             >
-              {submitting
-                ? "Sending..."
-                : step === "inquiry"
-                ? "Send Enquiry"
-                : "Confirm Booking"}
+              {submitting ? "Sending..." : "Send Enquiry"}
             </button>
           </div>
         </form>
       )}
 
-      {(step === "done" || step === "inquiry_done") && (
+      {step === "inquiry_done" && (
         <div className="p-6 text-center space-y-3">
           <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-emerald-600 text-white shadow-xs">
             <Check className="h-6 w-6" />
           </div>
           <h3 className="font-heading text-2xl font-bold text-[#102019]">
-            {step === "inquiry_done" ? "Enquiry Received" : "Booking Request Sent"}
+            Enquiry Received
           </h3>
           <p className="text-sm text-[#57534e] leading-relaxed">
             Thank you, {form.name.split(" ")[0]}. Our Kathmandu team has
             received your{" "}
-            {step === "inquiry_done" ? "question about" : "booking request for"}{" "}
+            question about{" "}
             <strong className="text-[#102019]">{trip.name}</strong>
             {activeDateIso ? ` (${fmtDisplayDate(activeDateIso)})` : ""} and
             will reply shortly.
@@ -779,11 +788,6 @@ function BookingPanelInner({
               Ref: {reference}
             </span>
           </div>
-          {step === "done" && (
-            <p className="text-lg font-bold text-[#f7841e] tabular-nums">
-              Total: {formatUsd(confirmedTotal ?? total)}
-            </p>
-          )}
           <button
             type="button"
             onClick={() => setStep("quote")}
@@ -794,32 +798,38 @@ function BookingPanelInner({
         </div>
       )}
 
-      {/* Bottom Expert Help Strip */}
-      <div className="rounded-b-[16px] border-t border-slate-100 bg-[#f8fafc] px-6 py-4 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="h-11 w-11 rounded-full border border-[#f7841e]/20 bg-white grid place-items-center shrink-0 shadow-2xs">
-            <Mountain className="h-5 w-5 text-[#f7841e]" />
-          </div>
-          <div className="min-w-0">
-            <p className="text-xs text-[#57534e] leading-tight">Quick help?</p>
-            <Link
-              href="/contact"
-              className="text-[15px] font-semibold text-[#102019] hover:text-[#f7841e] transition-colors truncate block"
-            >
-              Expert Advice
-            </Link>
-          </div>
+      {/* Bottom Official Contact Strip */}
+      <div className="rounded-b-[16px] border-t border-slate-100 bg-[#f8fafc] px-5 py-4 flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6b665f] leading-tight">
+            Official Booking Desk
+          </p>
+          <a
+            href={`mailto:${cleanEmail}`}
+            className="mt-0.5 text-xs sm:text-[13px] font-semibold text-[#102019] hover:text-[#f7841e] transition-colors truncate block"
+          >
+            {cleanEmail}
+          </a>
         </div>
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => trackWhatsAppClick(`booking_panel_${trip.slug}`)}
-          aria-label="Chat with a trek expert on WhatsApp"
-          className="h-11 w-11 rounded-full bg-[#f7841e]/10 text-[#f7841e] hover:bg-[#f7841e] hover:text-white grid place-items-center transition-colors shrink-0"
-        >
-          <MessageCircle className="h-5 w-5" />
-        </a>
+        <div className="flex items-center gap-2 shrink-0">
+          <Link
+            href="/contact"
+            aria-label="Send us an inquiry"
+            className="h-9 px-3 rounded-full border border-[#e3ddd3] bg-white hover:border-[#f7841e] text-xs font-semibold text-[#102019] hover:text-[#f7841e] inline-flex items-center transition-colors"
+          >
+            Contact
+          </Link>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick(`booking_panel_help_${trip.slug}`)}
+            aria-label="Chat with a trek expert on WhatsApp"
+            className="h-9 w-9 rounded-full bg-[#25D366]/12 text-[#16a34a] hover:bg-[#25D366] hover:text-white grid place-items-center transition-colors"
+          >
+            <MessageCircle className="h-4 w-4" />
+          </a>
+        </div>
       </div>
     </div>
   );

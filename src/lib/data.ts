@@ -90,7 +90,7 @@ const DEFAULT_SITE_SETTINGS: SiteSettingDTO = {
   id: "default",
   siteName: "Nepal Frontier Trek",
   tagline: "Himalayan Field Journal & Premium Expeditions",
-  contactEmail: "info@nepalfrontiertrek.com",
+  contactEmail: "info@nepalfrontiertreks.com",
   contactPhone: "+977-1-4700000",
   whatsappNumber: "+977 984-9762294",
   officeAddress: "Thamel, Kathmandu 44600, Nepal",
@@ -258,7 +258,12 @@ export async function getAdminSiteSettings(): Promise<SiteSettingDTO> {
     id: row.id,
     siteName: row.siteName,
     tagline: row.tagline,
-    contactEmail: row.contactEmail,
+    contactEmail:
+      row.contactEmail &&
+      row.contactEmail !== "info@nepalfrontiertrek.com" &&
+      !/brothersholidays/i.test(row.contactEmail)
+        ? row.contactEmail
+        : DEFAULT_SITE_SETTINGS.contactEmail,
     contactPhone: row.contactPhone,
     whatsappNumber:
       row.whatsappNumber &&

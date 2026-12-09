@@ -631,7 +631,7 @@ model SiteSetting {
   id                     String   @id @default("default")
   siteName               String   @default("Nepal Frontier Trek")
   tagline                String   @default("Himalayan Field Journal & Premium Expeditions")
-  contactEmail           String   @default("info@nepalfrontiertrek.com")
+  contactEmail           String   @default("info@nepalfrontiertreks.com")
   contactPhone           String   @default("+977-1-4700000")
   whatsappNumber         String   @default("+977 984-9762294")
   officeAddress          String   @default("Thamel, Kathmandu 44600, Nepal")

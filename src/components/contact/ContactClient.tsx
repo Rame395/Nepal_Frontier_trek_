@@ -86,9 +86,11 @@ export function ContactClient({ settings }: { settings: SiteSettingDTO }) {
   const whatsappUrl = `https://wa.me/${cleanWhatsapp}`;
   const cleanPhoneHref = settings.contactPhone.replace(/[^+\d]/g, "");
   const displayEmail =
-    settings.contactEmail && !/brothersholidays/i.test(settings.contactEmail)
+    settings.contactEmail &&
+    settings.contactEmail !== "info@nepalfrontiertrek.com" &&
+    !/brothersholidays/i.test(settings.contactEmail)
       ? settings.contactEmail
-      : "info@nepalfrontiertrek.com";
+      : "info@nepalfrontiertreks.com";
 
   // Live Nepal Time (UTC+5:45), refreshed every 30s
   useEffect(() => {
