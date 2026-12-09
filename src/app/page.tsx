@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/hero/Hero";
 import FeaturedRegionsAndPackages from "@/components/home/FeaturedRegionsAndPackages";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
+import AssociatedPartners from "@/components/AssociatedPartners";
 import BestSellingPackagesSection from "@/components/home/BestSellingPackagesSection";
 import ReviewsAndGallerySection from "@/components/home/ReviewsAndGallerySection";
 import TrailResourcesAndJournal from "@/components/home/TrailResourcesAndJournal";
@@ -56,6 +57,9 @@ export default async function HomePage() {
 
         {/* 4. Why Trek With Us & Safety Trust Signals */}
         <WhyChooseUs />
+
+        {/* 4b. Official Partnerships & Accreditations */}
+        <AssociatedPartners variant="light" />
 
         {/* 5. Our Best-Selling Packages */}
         <BestSellingPackagesSection trips={allTrips} />

@@ -16,6 +16,7 @@ import {
 import type { SiteSettingDTO } from "@/lib/types";
 import { authFetch } from "@/lib/auth/client";
 import { HoneypotField } from "@/components/auth/HoneypotField";
+import AssociatedPartners from "@/components/AssociatedPartners";
 
 const TREK_LINKS = [
   { name: "Everest Base Camp", href: "/destinations/everest-base-camp-trek" },
@@ -519,8 +520,11 @@ export default function Footer({ settings }: { settings?: SiteSettingDTO }) {
             </div>
           </div>
 
+          {/* Official Partnerships & Accreditations */}
+          <AssociatedPartners variant="dark" />
+
           {/* Minimal Bottom Bar */}
-          <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+          <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
             <p className="text-center sm:text-left">
               © 2026 {settings?.siteName || "Nepal Frontier Trek"} ·{" "}
               {registrationNo}
