@@ -3,6 +3,7 @@ import { Inter, Oswald, Outfit } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import RouteLoadingIndicator from "@/components/RouteLoadingIndicator";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -127,6 +128,9 @@ export default async function RootLayout({
         <main className="w-full flex-1">{children}</main>
         <Suspense fallback={null}>
           <Footer settings={settings} />
+        </Suspense>
+        <Suspense fallback={null}>
+          <FloatingWhatsApp whatsappNumber={settings.whatsappNumber} />
         </Suspense>
       </body>
     </html>

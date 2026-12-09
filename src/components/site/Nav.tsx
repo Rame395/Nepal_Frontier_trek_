@@ -6,7 +6,6 @@ import {
   ChevronRight,
   Mail,
   Menu,
-  User,
   X,
 } from "lucide-react";
 import Image from "next/image";
@@ -145,7 +144,6 @@ export function Nav({
     "everest"
   );
   const [scrolled, setScrolled] = useState(false);
-  const [customerName, setCustomerName] = useState<string | null>(null);
   const closeTimer = useRef<number | null>(null);
 
   const pathname = usePathname();
@@ -190,40 +188,6 @@ export function Nav({
       window.removeEventListener("scroll", updateScroll);
       window.removeEventListener("keydown", onKeyDown);
       if (closeTimer.current) window.clearTimeout(closeTimer.current);
-    };
-  }, []);
-
-  useEffect(() => {
-    let activeFetch = true;
-    const checkSession = () => {
-      fetch("/api/auth/me", { cache: "no-store", credentials: "same-origin" })
-        .then((r) => (r.ok ? r.json() : null))
-        .then(
-          (
-            data: {
-              authenticated?: boolean;
-              customer?: { fullName?: string } | null;
-            } | null
-          ) => {
-            if (!activeFetch) return;
-            if (data?.authenticated && data.customer?.fullName) {
-              setCustomerName(
-                data.customer.fullName.trim().split(/\s+/)[0] || "Account"
-              );
-            } else {
-              setCustomerName(null);
-            }
-          }
-        )
-        .catch(() => {
-          if (activeFetch) setCustomerName(null);
-        });
-    };
-    checkSession();
-    window.addEventListener("bha-auth-changed", checkSession);
-    return () => {
-      activeFetch = false;
-      window.removeEventListener("bha-auth-changed", checkSession);
     };
   }, []);
 
@@ -503,26 +467,8 @@ export function Nav({
             </div>
           </div>
 
-          {/* Right Desktop Actions: Clean Text Sign in + Primary Orange Contact */}
+          {/* Right Desktop Actions: Primary Orange Contact */}
           <div className="hidden lg:flex items-center gap-4 shrink-0">
-            <Link
-              href={customerName ? "/account" : "/login"}
-              onClick={closeAllMenus}
-              onMouseEnter={scheduleCloseMenu}
-              className={`inline-flex items-center gap-1.5 py-2 text-[13px] font-semibold whitespace-nowrap transition-colors ${
-                useLightOnDarkNav
-                  ? "text-white/90 hover:text-[#f7841e]"
-                  : "text-[#0f2e21] hover:text-[#f7841e]"
-              }`}
-            >
-              {customerName ? (
-                <span className="h-2 w-2 rounded-full bg-[#f7841e] shrink-0" />
-              ) : (
-                <User className="h-3.5 w-3.5 stroke-[2] shrink-0" />
-              )}
-              <span>{customerName ?? "Sign in"}</span>
-            </Link>
-
             <Link
               href="/contact"
               onClick={closeAllMenus}
@@ -536,15 +482,6 @@ export function Nav({
 
           {/* Mobile Actions */}
           <div className="flex lg:hidden items-center gap-2">
-            <Link
-              href={customerName ? "/account" : "/login"}
-              onClick={closeAllMenus}
-              aria-label={customerName ? "Account" : "Sign in"}
-              className="w-9 h-9 rounded-md border border-[#0f2e21]/15 bg-white text-[#0f2e21] hover:bg-[#f7f6f2] shadow-sm flex items-center justify-center"
-            >
-              <User className="h-4 w-4 stroke-[1.8]" />
-            </Link>
-
             <Link
               href="/contact"
               onClick={closeAllMenus}
@@ -1245,19 +1182,11 @@ export function Nav({
               </div>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-[#e2dfd7] grid grid-cols-2 gap-2.5">
-              <Link
-                href={customerName ? "/account" : "/login"}
-                onClick={closeAllMenus}
-                className="flex items-center justify-center gap-2 rounded-md border border-[#0f2e21]/15 bg-[#f7f6f2] text-[#0f2e21] py-2.5 text-[13.5px] font-semibold hover:border-[#0f2e21]/40"
-              >
-                <User className="w-4 h-4" />
-                <span>{customerName ?? "Sign in"}</span>
-              </Link>
+            <div className="mt-4 pt-3 border-t border-[#e2dfd7]">
               <Link
                 href="/contact"
                 onClick={closeAllMenus}
-                className="flex items-center justify-center gap-2 rounded-md bg-[#f7841e] hover:bg-[#de7110] text-white py-2.5 text-[13.5px] font-semibold"
+                className="flex items-center justify-center gap-2 rounded-md bg-[#f7841e] hover:bg-[#de7110] text-white py-2.5 text-[13.5px] font-semibold w-full"
               >
                 <Mail className="w-4 h-4" />
                 <span>Contact</span>
