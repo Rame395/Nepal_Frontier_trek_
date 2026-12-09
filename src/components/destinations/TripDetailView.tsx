@@ -1275,16 +1275,14 @@ export function TripDetailView({
               {logisticsFacts.map((item) => (
                 <div
                   key={item.label}
-                  className="flex items-start gap-4 rounded-[12px] border border-[#e2dfd7] bg-[#faf9f5] hover:border-[#84a96c] px-4 py-3.5 sm:px-5 sm:py-4 transition-colors"
+                  className="flex items-start gap-3 rounded-[8px] border border-[#e7e3dc] bg-white px-4 py-3.5 min-w-0"
                 >
-                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] border border-[#e7e3dc] bg-white text-[#3b6e19] mt-0.5">
-                    <item.icon className="h-[18px] w-[18px] stroke-[1.75]" />
-                  </div>
+                  <item.icon className="h-5 w-5 shrink-0 text-[#f7841e] stroke-[1.6] mt-0.5" />
                   <div className="min-w-0 flex-1">
-                    <dt className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#3b6e19] leading-snug">
+                    <dt className="text-[13px] font-bold text-[#102019] leading-snug">
                       {item.label}
                     </dt>
-                    <dd className="mt-1 text-[14px] sm:text-[14.5px] text-[#102019] leading-relaxed break-words">
+                    <dd className="mt-0.5 text-[13px] text-[#57534e] leading-snug break-words">
                       {item.value}
                     </dd>
                   </div>
