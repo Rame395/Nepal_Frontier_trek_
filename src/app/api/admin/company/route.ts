@@ -5,10 +5,10 @@ import { getAdminSiteSettings } from "@/lib/data";
 import { requireAdminApi } from "@/lib/auth/guards";
 import { revalidateSeoAndSettings } from "@/lib/admin-cache";
 
-const optionalText = (max: number) =>
+const optionalText = () =>
   z.preprocess(
     (val) => (typeof val === "string" && val.trim() === "" ? null : val),
-    z.string().trim().max(max).nullable().optional()
+    z.string().trim().nullable().optional()
   );
 
 const safePathOrHttpUrl = (val: string) =>
@@ -16,41 +16,38 @@ const safePathOrHttpUrl = (val: string) =>
   val.startsWith("http://") ||
   (val.startsWith("/") && !val.startsWith("//"));
 
-const optionalUrl = (max: number) =>
+const optionalUrl = () =>
   z.preprocess(
     (val) => (typeof val === "string" && val.trim() === "" ? null : val),
     z
       .string()
       .trim()
-      .max(max)
       .refine(safePathOrHttpUrl, "URL must start with https://, http://, or /")
       .nullable()
       .optional()
   );
 
 const heroSlideSchema = z.object({
-  id: z.string().trim().min(1).max(80),
+  id: z.string().trim().min(1),
   image: z
     .string()
     .trim()
     .min(1, "Slide image is required")
-    .max(300)
     .refine(safePathOrHttpUrl, "Image URL must start with https://, http://, or /"),
-  mobileImage: optionalUrl(300),
-  alt: z.string().trim().min(2).max(240),
-  category: z.string().trim().min(1).max(80),
-  availability: z.string().trim().min(1).max(120),
-  title: z.string().trim().min(2, "Slide title is required").max(120),
-  shortLabel: optionalText(60),
-  elevation: z.string().trim().max(40).default(""),
-  duration: optionalText(60),
-  difficulty: optionalText(60),
-  priceFrom: optionalText(60),
+  mobileImage: optionalUrl(),
+  alt: z.string().trim().min(2),
+  category: z.string().trim().min(1),
+  availability: z.string().trim().min(1),
+  title: z.string().trim().min(2, "Slide title is required"),
+  shortLabel: optionalText(),
+  elevation: z.string().trim().default(""),
+  duration: optionalText(),
+  difficulty: optionalText(),
+  priceFrom: optionalText(),
   href: z
     .string()
     .trim()
     .min(1)
-    .max(200)
     .refine(safePathOrHttpUrl, "Link href must start with /, https://, or http://"),
   mapX: z.number().min(0).max(1000).optional(),
   mapY: z.number().min(0).max(592).optional(),
@@ -58,27 +55,26 @@ const heroSlideSchema = z.object({
 });
 
 const companyPatchSchema = z.object({
-  siteName: z.string().trim().min(2, "Company name is required").max(120),
-  tagline: z.string().trim().min(2, "Tagline is required").max(200),
-  footerDescription: z.string().trim().min(5).max(500),
-  registrationNo: z.string().trim().min(2).max(200),
+  siteName: z.string().trim().min(2, "Company name is required"),
+  tagline: z.string().trim().min(2, "Tagline is required"),
+  footerDescription: z.string().trim().min(5),
+  registrationNo: z.string().trim().min(2),
   contactEmail: z
     .string()
     .trim()
-    .email("Valid contact email is required")
-    .max(120),
-  contactPhone: z.string().trim().min(4).max(60),
-  whatsappNumber: z.string().trim().min(4).max(60),
-  officeAddress: z.string().trim().min(3).max(200),
-  officeHours: z.string().trim().min(2).max(120),
-  australiaWhatsapp: optionalText(60),
-  japanWhatsapp: optionalText(60),
-  facebookUrl: optionalUrl(300),
-  instagramUrl: optionalUrl(300),
-  tiktokUrl: optionalUrl(300),
-  youtubeUrl: optionalUrl(300),
-  tripadvisorUrl: optionalUrl(300),
-  announcementBanner: optionalText(280),
+    .email("Valid contact email is required"),
+  contactPhone: z.string().trim().min(4),
+  whatsappNumber: z.string().trim().min(4),
+  officeAddress: z.string().trim().min(3),
+  officeHours: z.string().trim().min(2),
+  australiaWhatsapp: optionalText(),
+  japanWhatsapp: optionalText(),
+  facebookUrl: optionalUrl(),
+  instagramUrl: optionalUrl(),
+  tiktokUrl: optionalUrl(),
+  youtubeUrl: optionalUrl(),
+  tripadvisorUrl: optionalUrl(),
+  announcementBanner: optionalText(),
   announcementActive: z.boolean(),
   heroSlides: z.array(heroSlideSchema).min(1).max(8).optional(),
 });

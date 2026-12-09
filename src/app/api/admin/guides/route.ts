@@ -10,22 +10,20 @@ const guideCreateSchema = z.object({
   title: z
     .string()
     .trim()
-    .min(2, "Guide title must be at least 2 characters")
-    .max(180),
-  slug: z.string().trim().max(96).optional().nullable(),
-  subtitle: z.string().trim().max(500).optional().default(""),
-  location: z.string().trim().min(1).max(120).optional().default("Nepal"),
+    .min(2, "Guide title must be at least 2 characters"),
+  slug: z.string().trim().optional().nullable(),
+  subtitle: z.string().trim().optional().default(""),
+  location: z.string().trim().min(1).optional().default("Nepal"),
   heroImage: z
     .string()
     .trim()
     .min(1)
-    .max(300)
     .optional()
     .default("/images/trips/kathmandu.jpg"),
-  content: z.string().max(250000).optional().default(""),
-  focusKeyword: z.string().trim().max(120).optional().nullable(),
-  metaTitle: z.string().trim().max(180).optional().nullable(),
-  metaDescription: z.string().trim().max(320).optional().nullable(),
+  content: z.string().optional().default(""),
+  focusKeyword: z.string().trim().optional().nullable(),
+  metaTitle: z.string().trim().optional().nullable(),
+  metaDescription: z.string().trim().optional().nullable(),
   isPublished: z.boolean().optional().default(true),
 });
 

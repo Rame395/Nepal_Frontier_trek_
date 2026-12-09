@@ -6,16 +6,16 @@ import { revalidatePublicCatalog, slugify } from "@/lib/admin-cache";
 import { sanitizeRichHtml } from "@/lib/html-sanitize";
 
 const regionPatchSchema = z.object({
-  name: z.string().trim().min(2).max(100).optional(),
+  name: z.string().trim().min(2).optional(),
   countryId: z.string().trim().min(1).optional(),
-  slug: z.string().trim().max(96).optional(),
-  blurb: z.string().trim().max(500).optional(),
-  heroImage: z.string().trim().min(1).max(300).optional(),
-  seoContent: z.string().max(150000).optional(),
-  metaTitle: z.string().trim().max(160).optional().nullable(),
-  metaDescription: z.string().trim().max(320).optional().nullable(),
-  focusKeyword: z.string().trim().max(100).optional().nullable(),
-  sortOrder: z.coerce.number().int().min(0).max(9999).optional(),
+  slug: z.string().trim().optional(),
+  blurb: z.string().trim().optional(),
+  heroImage: z.string().trim().min(1).optional(),
+  seoContent: z.string().optional(),
+  metaTitle: z.string().trim().optional().nullable(),
+  metaDescription: z.string().trim().optional().nullable(),
+  focusKeyword: z.string().trim().optional().nullable(),
+  sortOrder: z.coerce.number().int().min(0).optional(),
   isActive: z.boolean().optional(),
 });
 

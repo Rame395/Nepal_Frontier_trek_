@@ -646,7 +646,6 @@ export default function AdminTaxonomyClient({
                       </div>
                       <input
                         type="text"
-                        maxLength={160}
                         placeholder="e.g. Annapurna Region Trekking Guide: Routes, Permits & Best Seasons"
                         value={form.metaTitle}
                         onChange={(e) =>
@@ -670,7 +669,6 @@ export default function AdminTaxonomyClient({
                       </div>
                       <textarea
                         rows={2}
-                        maxLength={320}
                         placeholder="Compelling search result summary highlighting routes, altitudes, acclimatization, and local Sherpa expertise..."
                         value={form.metaDescription}
                         onChange={(e) =>

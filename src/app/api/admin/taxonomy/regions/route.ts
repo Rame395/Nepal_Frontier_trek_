@@ -6,16 +6,16 @@ import { revalidatePublicCatalog, slugify } from "@/lib/admin-cache";
 import { sanitizeRichHtml } from "@/lib/html-sanitize";
 
 const regionCreateSchema = z.object({
-  name: z.string().trim().min(2, "Region name must be at least 2 characters").max(100),
+  name: z.string().trim().min(2, "Region name must be at least 2 characters"),
   countryId: z.string().trim().min(1, "Parent country is required"),
-  slug: z.string().trim().max(96).optional().nullable(),
-  blurb: z.string().trim().max(500).optional().default(""),
-  heroImage: z.string().trim().min(1).max(300).optional().default("/images/trips/everest.jpg"),
-  seoContent: z.string().max(150000).optional().default(""),
-  metaTitle: z.string().trim().max(160).optional().nullable(),
-  metaDescription: z.string().trim().max(320).optional().nullable(),
-  focusKeyword: z.string().trim().max(100).optional().nullable(),
-  sortOrder: z.coerce.number().int().min(0).max(9999).optional().default(0),
+  slug: z.string().trim().optional().nullable(),
+  blurb: z.string().trim().optional().default(""),
+  heroImage: z.string().trim().min(1).optional().default("/images/trips/everest.jpg"),
+  seoContent: z.string().optional().default(""),
+  metaTitle: z.string().trim().optional().nullable(),
+  metaDescription: z.string().trim().optional().nullable(),
+  focusKeyword: z.string().trim().optional().nullable(),
+  sortOrder: z.coerce.number().int().min(0).optional().default(0),
   isActive: z.boolean().optional().default(true),
 });
 

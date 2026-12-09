@@ -5,12 +5,12 @@ import { requireAdminApi } from "@/lib/auth/guards";
 import { revalidatePublicCatalog, slugify } from "@/lib/admin-cache";
 
 const categoryPatchSchema = z.object({
-  name: z.string().trim().min(2).max(80).optional(),
-  slug: z.string().trim().max(96).optional(),
-  blurb: z.string().trim().max(500).optional(),
-  heroImage: z.string().trim().min(1).max(300).optional(),
+  name: z.string().trim().min(2).optional(),
+  slug: z.string().trim().optional(),
+  blurb: z.string().trim().optional(),
+  heroImage: z.string().trim().min(1).optional(),
   groupByRegion: z.boolean().optional(),
-  sortOrder: z.coerce.number().int().min(0).max(9999).optional(),
+  sortOrder: z.coerce.number().int().min(0).optional(),
   isActive: z.boolean().optional(),
 });
 

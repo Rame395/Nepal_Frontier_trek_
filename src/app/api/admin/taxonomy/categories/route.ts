@@ -5,12 +5,12 @@ import { requireAdminApi } from "@/lib/auth/guards";
 import { revalidatePublicCatalog, slugify } from "@/lib/admin-cache";
 
 const categoryCreateSchema = z.object({
-  name: z.string().trim().min(2, "Category name must be at least 2 characters").max(80),
-  slug: z.string().trim().max(96).optional().nullable(),
-  blurb: z.string().trim().max(500).optional().default(""),
-  heroImage: z.string().trim().min(1).max(300).optional().default("/images/trips/everest.jpg"),
+  name: z.string().trim().min(2, "Category name must be at least 2 characters"),
+  slug: z.string().trim().optional().nullable(),
+  blurb: z.string().trim().optional().default(""),
+  heroImage: z.string().trim().min(1).optional().default("/images/trips/everest.jpg"),
   groupByRegion: z.boolean().optional().default(false),
-  sortOrder: z.coerce.number().int().min(0).max(9999).optional().default(0),
+  sortOrder: z.coerce.number().int().min(0).optional().default(0),
   isActive: z.boolean().optional().default(true),
 });
 

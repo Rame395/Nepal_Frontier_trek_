@@ -5,11 +5,11 @@ import { requireAdminApi } from "@/lib/auth/guards";
 import { revalidatePublicCatalog, slugify } from "@/lib/admin-cache";
 
 const countryCreateSchema = z.object({
-  name: z.string().trim().min(2, "Country name must be at least 2 characters").max(80),
-  slug: z.string().trim().max(96).optional().nullable(),
-  blurb: z.string().trim().max(500).optional().default(""),
-  heroImage: z.string().trim().min(1).max(300).optional().default("/images/trips/everest.jpg"),
-  sortOrder: z.coerce.number().int().min(0).max(9999).optional().default(0),
+  name: z.string().trim().min(2, "Country name must be at least 2 characters"),
+  slug: z.string().trim().optional().nullable(),
+  blurb: z.string().trim().optional().default(""),
+  heroImage: z.string().trim().min(1).optional().default("/images/trips/everest.jpg"),
+  sortOrder: z.coerce.number().int().min(0).optional().default(0),
   isActive: z.boolean().optional().default(true),
 });
 

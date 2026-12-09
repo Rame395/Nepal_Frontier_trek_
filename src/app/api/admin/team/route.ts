@@ -5,12 +5,12 @@ import { requireAdminApi } from "@/lib/auth/guards";
 import { revalidateTeamMembers } from "@/lib/admin-cache";
 
 const createTeamMemberSchema = z.object({
-  name: z.string().trim().min(2, "Name must be at least 2 characters.").max(140),
-  role: z.string().trim().min(2, "Role is required.").max(180),
-  experience: z.string().trim().max(180).nullable().optional(),
-  quote: z.string().trim().max(600).nullable().optional(),
-  imageUrl: z.string().trim().min(1, "Portrait image is required.").max(500),
-  sortOrder: z.number().int().min(0).max(9999).default(0),
+  name: z.string().trim().min(2, "Name must be at least 2 characters."),
+  role: z.string().trim().min(2, "Role is required."),
+  experience: z.string().trim().nullable().optional(),
+  quote: z.string().trim().nullable().optional(),
+  imageUrl: z.string().trim().min(1, "Portrait image is required."),
+  sortOrder: z.number().int().min(0).default(0),
   isPublished: z.boolean().default(true),
 });
 

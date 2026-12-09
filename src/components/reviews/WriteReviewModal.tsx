@@ -362,7 +362,6 @@ function WriteReviewDialog({
                     type="text"
                     required
                     minLength={2}
-                    maxLength={100}
                     value={authorName}
                     onChange={(e) => setAuthorName(e.target.value)}
                     placeholder="Your display name"
@@ -379,7 +378,6 @@ function WriteReviewDialog({
                   <input
                     id="review-author-country"
                     type="text"
-                    maxLength={80}
                     value={authorCountry}
                     onChange={(e) => setAuthorCountry(e.target.value)}
                     placeholder="e.g. United States"
@@ -400,7 +398,6 @@ function WriteReviewDialog({
                   <input
                     id="review-title"
                     type="text"
-                    maxLength={140}
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="e.g. Unforgettable Sherpa team"
@@ -434,14 +431,13 @@ function WriteReviewDialog({
                     Your Comment <span className="text-[#3f6e15]">*</span>
                   </label>
                   <span className="text-[11px] text-[#374151] tabular-nums">
-                    {comment.length} / 1400
+                    {comment.length} chars
                   </span>
                 </div>
                 <textarea
                   id="review-comment"
                   required
                   minLength={10}
-                  maxLength={1400}
                   rows={4}
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}

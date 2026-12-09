@@ -691,13 +691,12 @@ export default function AdminReviewsClient({
                   Review Quote <span className="text-[#f7841e]">*</span>
                 </label>
                 <span className="text-[11px] text-stone-400">
-                  {form.comment.length} / 1400
+                  {form.comment.length} chars
                 </span>
               </div>
               <textarea
                 required
                 rows={4}
-                maxLength={1400}
                 value={form.comment}
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, comment: e.target.value }))

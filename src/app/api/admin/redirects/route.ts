@@ -12,7 +12,6 @@ const redirectCreateSchema = z.object({
     .string()
     .trim()
     .min(1, "Source path is required")
-    .max(300)
     .refine(
       (p) => !p.startsWith("/admin") && !p.startsWith("/api"),
       "Cannot create redirects from /admin or /api paths"
@@ -21,7 +20,6 @@ const redirectCreateSchema = z.object({
     .string()
     .trim()
     .min(1, "Destination path or URL is required")
-    .max(500)
     .refine(
       (d) =>
         (d.startsWith("/") && !d.startsWith("//")) ||
@@ -35,7 +33,7 @@ const redirectCreateSchema = z.object({
     .refine((c) => c === 301 || c === 302, "Status code must be 301 or 302")
     .default(301),
   isActive: z.boolean().optional().default(true),
-  note: z.string().trim().max(240).optional().nullable(),
+  note: z.string().trim().optional().nullable(),
 });
 
 export async function GET(request: Request) {

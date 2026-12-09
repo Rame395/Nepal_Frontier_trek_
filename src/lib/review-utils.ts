@@ -53,11 +53,10 @@ export function formatReviewDateUTC(isoOrDate?: string | null): string | null {
     .toUpperCase();
 }
 
-const optionalTrimmedString = (maxLen: number) =>
+const optionalTrimmedString = () =>
   z
     .string()
     .trim()
-    .max(maxLen)
     .optional()
     .nullable()
     .transform((v) => (v && v.length > 0 ? v : null));
@@ -65,7 +64,6 @@ const optionalTrimmedString = (maxLen: number) =>
 const optionalAvatarUrl = z
   .string()
   .trim()
-  .max(600)
   .optional()
   .nullable()
   .transform((v) => (v && v.length > 0 ? v : null))
@@ -93,20 +91,18 @@ export const createReviewSchema = z.object({
   authorName: z
     .string()
     .trim()
-    .min(2, "Reviewer name must be at least 2 characters.")
-    .max(100, "Reviewer name cannot exceed 100 characters."),
-  authorCountry: optionalTrimmedString(80),
+    .min(2, "Reviewer name must be at least 2 characters."),
+  authorCountry: optionalTrimmedString(),
   avatarUrl: optionalAvatarUrl,
   rating: z.coerce.number().int().min(1).max(5).default(5),
-  title: optionalTrimmedString(140),
+  title: optionalTrimmedString(),
   comment: z
     .string()
     .trim()
-    .min(10, "Review comment must be at least 10 characters.")
-    .max(1400, "Review comment cannot exceed 1400 characters."),
+    .min(10, "Review comment must be at least 10 characters."),
   source: z.enum(["google", "tripadvisor", "website"]).default("website"),
-  tripId: optionalTrimmedString(64),
-  tripName: optionalTrimmedString(140),
+  tripId: optionalTrimmedString(),
+  tripName: optionalTrimmedString(),
   tripDate: optionalTripDate,
   verified: z.boolean().default(true),
   isPublished: z.boolean().default(true),
@@ -121,16 +117,15 @@ export const publicReviewSchema = z.object({
     .int()
     .min(1, "Please select a rating between 1 and 5.")
     .max(5, "Rating cannot exceed 5."),
-  authorName: optionalTrimmedString(100),
-  authorCountry: optionalTrimmedString(80),
-  title: optionalTrimmedString(140),
+  authorName: optionalTrimmedString(),
+  authorCountry: optionalTrimmedString(),
+  title: optionalTrimmedString(),
   comment: z
     .string()
     .trim()
-    .min(10, "Please write at least 10 characters about your experience.")
-    .max(1400, "Review comment cannot exceed 1400 characters."),
-  tripId: optionalTrimmedString(64),
-  tripName: optionalTrimmedString(140),
+    .min(10, "Please write at least 10 characters about your experience."),
+  tripId: optionalTrimmedString(),
+  tripName: optionalTrimmedString(),
   tripDate: optionalTripDate,
 });
 

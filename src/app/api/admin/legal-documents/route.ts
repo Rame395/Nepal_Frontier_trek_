@@ -5,12 +5,12 @@ import { requireAdminApi } from "@/lib/auth/guards";
 import { revalidateLegalDocuments } from "@/lib/admin-cache";
 
 const createLegalDocumentSchema = z.object({
-  title: z.string().trim().min(2, "Title must be at least 2 characters.").max(180),
-  imageUrl: z.string().trim().min(1, "Document image is required.").max(500),
-  authority: z.string().trim().max(180).nullable().optional(),
-  regNumber: z.string().trim().max(120).nullable().optional(),
-  description: z.string().trim().max(1000).nullable().optional(),
-  sortOrder: z.number().int().min(0).max(9999).default(0),
+  title: z.string().trim().min(2, "Title must be at least 2 characters."),
+  imageUrl: z.string().trim().min(1, "Document image is required."),
+  authority: z.string().trim().nullable().optional(),
+  regNumber: z.string().trim().nullable().optional(),
+  description: z.string().trim().nullable().optional(),
+  sortOrder: z.number().int().min(0).default(0),
   isPublished: z.boolean().default(true),
 });
 

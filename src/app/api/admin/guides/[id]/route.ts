@@ -7,15 +7,15 @@ import { revalidatePublicCatalog, slugify } from "@/lib/admin-cache";
 import { sanitizeRichHtml } from "@/lib/html-sanitize";
 
 const guidePatchSchema = z.object({
-  title: z.string().trim().min(2).max(180).optional(),
-  slug: z.string().trim().max(96).optional(),
-  subtitle: z.string().trim().max(500).optional(),
-  location: z.string().trim().min(1).max(120).optional(),
-  heroImage: z.string().trim().min(1).max(300).optional(),
-  content: z.string().max(250000).optional(),
-  focusKeyword: z.string().trim().max(120).optional().nullable(),
-  metaTitle: z.string().trim().max(180).optional().nullable(),
-  metaDescription: z.string().trim().max(320).optional().nullable(),
+  title: z.string().trim().min(2).optional(),
+  slug: z.string().trim().optional(),
+  subtitle: z.string().trim().optional(),
+  location: z.string().trim().min(1).optional(),
+  heroImage: z.string().trim().min(1).optional(),
+  content: z.string().optional(),
+  focusKeyword: z.string().trim().optional().nullable(),
+  metaTitle: z.string().trim().optional().nullable(),
+  metaDescription: z.string().trim().optional().nullable(),
   isPublished: z.boolean().optional(),
 });
 

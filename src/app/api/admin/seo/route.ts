@@ -5,10 +5,10 @@ import { getAdminSiteSettings } from "@/lib/data";
 import { requireAdminApi } from "@/lib/auth/guards";
 import { revalidateSeoAndSettings } from "@/lib/admin-cache";
 
-const optionalText = (max: number) =>
+const optionalText = () =>
   z.preprocess(
     (val) => (typeof val === "string" && val.trim() === "" ? null : val),
-    z.string().trim().max(max).nullable().optional()
+    z.string().trim().nullable().optional()
   );
 
 const safePathOrHttpUrl = (val: string) =>
@@ -16,36 +16,34 @@ const safePathOrHttpUrl = (val: string) =>
   val.startsWith("http://") ||
   (val.startsWith("/") && !val.startsWith("//"));
 
-const optionalSafeUrl = (max: number) =>
+const optionalSafeUrl = () =>
   z.preprocess(
     (val) => (typeof val === "string" && val.trim() === "" ? null : val),
     z
       .string()
       .trim()
-      .max(max)
       .refine(safePathOrHttpUrl, "URL must start with https://, http://, or /")
       .nullable()
       .optional()
   );
 
-const optionalPattern = (max: number, regex: RegExp, msg: string) =>
+const optionalPattern = (_max: number, regex: RegExp, msg: string) =>
   z.preprocess(
     (val) => (typeof val === "string" && val.trim() === "" ? null : val),
-    z.string().trim().max(max).regex(regex, msg).nullable().optional()
+    z.string().trim().regex(regex, msg).nullable().optional()
   );
 
 const settingsPatchSchema = z.object({
   type: z.literal("settings"),
-  defaultMetaTitle: z.string().trim().min(5).max(160),
-  defaultMetaDescription: z.string().trim().min(10).max(320),
+  defaultMetaTitle: z.string().trim().min(5),
+  defaultMetaDescription: z.string().trim().min(10),
   defaultOgImage: z
     .string()
     .trim()
     .min(1)
-    .max(300)
     .refine(safePathOrHttpUrl, "Default OG image must start with https://, http://, or /"),
-  googleSiteVerification: optionalText(160),
-  bingSiteVerification: optionalText(160),
+  googleSiteVerification: optionalText(),
+  bingSiteVerification: optionalText(),
   gaMeasurementId: optionalPattern(
     60,
     /^(G|AW|DC|UA)-[A-Z0-9-]+$/i,
@@ -69,16 +67,15 @@ const pageSeoPatchSchema = z.object({
     .string()
     .trim()
     .min(1)
-    .max(160)
     .refine((p) => p.startsWith("/"), "Route path must start with '/'"),
-  pageLabel: z.string().trim().min(1).max(120),
-  metaTitle: z.string().trim().min(3).max(160),
-  metaDescription: z.string().trim().min(10).max(320),
-  metaKeywords: z.array(z.string().trim().min(1).max(80)).max(30).default([]),
-  ogTitle: optionalText(160),
-  ogDescription: optionalText(320),
-  ogImage: optionalSafeUrl(300),
-  canonicalUrl: optionalSafeUrl(300),
+  pageLabel: z.string().trim().min(1),
+  metaTitle: z.string().trim().min(3),
+  metaDescription: z.string().trim().min(10),
+  metaKeywords: z.array(z.string().trim().min(1)).default([]),
+  ogTitle: optionalText(),
+  ogDescription: optionalText(),
+  ogImage: optionalSafeUrl(),
+  canonicalUrl: optionalSafeUrl(),
   noIndex: z.boolean().default(false),
 });
 
