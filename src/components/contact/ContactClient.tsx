@@ -78,8 +78,11 @@ export function ContactClient({ settings }: { settings: SiteSettingDTO }) {
   const [errorMsg, setErrorMsg] = useState("");
   const [website, setWebsite] = useState("");
 
+  const rawWhatsappDigits = settings.whatsappNumber.replace(/[^\d]/g, "");
   const cleanWhatsapp =
-    settings.whatsappNumber.replace(/[^\d]/g, "") || "9779800000000";
+    rawWhatsappDigits && rawWhatsappDigits !== "9779800000000"
+      ? rawWhatsappDigits
+      : "9779849762294";
   const whatsappUrl = `https://wa.me/${cleanWhatsapp}`;
   const cleanPhoneHref = settings.contactPhone.replace(/[^+\d]/g, "");
   const displayEmail =

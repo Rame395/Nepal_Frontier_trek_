@@ -240,7 +240,7 @@ function BookingPanelInner({
 
   const cleanWhatsapp = useMemo(() => {
     const raw = (whatsappNumber || "").replace(/[^0-9]/g, "");
-    if (!raw || raw === "9779800000000") return "61426378149";
+    if (!raw || raw === "9779800000000") return "9779849762294";
     return raw;
   }, [whatsappNumber]);
 

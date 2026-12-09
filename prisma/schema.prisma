@@ -633,7 +633,7 @@ model SiteSetting {
   tagline                String   @default("Himalayan Field Journal & Premium Expeditions")
   contactEmail           String   @default("info@nepalfrontiertrek.com")
   contactPhone           String   @default("+977-1-4700000")
-  whatsappNumber         String   @default("+9779800000000")
+  whatsappNumber         String   @default("+977 984-9762294")
   officeAddress          String   @default("Thamel, Kathmandu 44600, Nepal")
   officeHours            String   @default("Sun–Fri · 9 AM – 6 PM NPT")
   footerDescription      String   @default("Kathmandu-based trekking and mountaineering outfitter leading small groups across Nepal, Tibet, and Bhutan with local Sherpa leadership.") @db.Text

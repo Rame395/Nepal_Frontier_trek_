@@ -3,10 +3,12 @@ import type { NextRequest } from "next/server";
 import { getAdminPortalBasePath } from "@/lib/auth/admin-portal";
 import { lookupActiveRedirect, recordRedirectHit } from "@/lib/redirects-cache";
 
-const ADMIN_DIRECT_AUTH_PATHS = new Set([
+const ADMIN_PUBLIC_AUTH_PATHS = new Set([
   "/admin/login",
   "/admin/forgot-password",
   "/admin/reset-password",
+  "/admin/mfa-setup",
+  "/admin/mfa-verify",
 ]);
 
 const STATIC_EXT_REGEX =
@@ -66,31 +68,39 @@ export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const portalBase = getAdminPortalBasePath();
 
-  // Secret non-predictable admin login/recovery portal routes
-  if (pathname === portalBase || pathname === `${portalBase}/login`) {
-    const res = NextResponse.rewrite(new URL(`/admin/login${search}`, request.url));
-    applyCsrfCookieIfMissing(request, res);
-    return res;
-  }
-  if (pathname === `${portalBase}/forgot-password`) {
-    const res = NextResponse.rewrite(
-      new URL(`/admin/forgot-password${search}`, request.url)
-    );
-    applyCsrfCookieIfMissing(request, res);
-    return res;
-  }
-  if (pathname === `${portalBase}/reset-password`) {
-    const res = NextResponse.rewrite(
-      new URL(`/admin/reset-password${search}`, request.url)
-    );
-    applyCsrfCookieIfMissing(request, res);
-    return res;
+  // Optional custom admin portal prefix if ADMIN_PORTAL_SLUG is overridden
+  if (portalBase !== "/admin") {
+    if (pathname === portalBase || pathname === `${portalBase}/login`) {
+      const res = NextResponse.rewrite(new URL(`/admin/login${search}`, request.url));
+      applyCsrfCookieIfMissing(request, res);
+      return res;
+    }
+    if (pathname === `${portalBase}/forgot-password`) {
+      const res = NextResponse.rewrite(
+        new URL(`/admin/forgot-password${search}`, request.url)
+      );
+      applyCsrfCookieIfMissing(request, res);
+      return res;
+    }
+    if (pathname === `${portalBase}/reset-password`) {
+      const res = NextResponse.rewrite(
+        new URL(`/admin/reset-password${search}`, request.url)
+      );
+      applyCsrfCookieIfMissing(request, res);
+      return res;
+    }
   }
 
-  // Hide predictable /admin, /admin/login, /admin/forgot-password, /admin/reset-password behind stealth 404
+  // Redirect unauthenticated /admin requests cleanly to /admin/login
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
-    if (ADMIN_DIRECT_AUTH_PATHS.has(pathname) || !hasAdminCookie(request)) {
-      return NextResponse.rewrite(new URL("/__not_found__", request.url));
+    if (!ADMIN_PUBLIC_AUTH_PATHS.has(pathname) && !hasAdminCookie(request)) {
+      const loginUrl = new URL("/admin/login", request.url);
+      if (pathname !== "/admin") {
+        loginUrl.searchParams.set("next", `${pathname}${search}`);
+      }
+      const redirectResponse = NextResponse.redirect(loginUrl);
+      applyCsrfCookieIfMissing(request, redirectResponse);
+      return redirectResponse;
     }
   }
 

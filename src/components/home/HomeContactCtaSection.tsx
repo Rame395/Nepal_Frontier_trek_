@@ -32,10 +32,11 @@ export default function HomeContactCtaSection({
   const [reference, setReference] = useState<string | null>(null);
   const [website, setWebsite] = useState("");
 
-  const whatsappDigits = (settings.whatsappNumber || "+9779800000000").replace(
-    /[^\d]/g,
-    ""
-  );
+  const rawWhatsappDigits = (settings.whatsappNumber || "").replace(/[^\d]/g, "");
+  const whatsappDigits =
+    rawWhatsappDigits && rawWhatsappDigits !== "9779800000000"
+      ? rawWhatsappDigits
+      : "9779849762294";
   const whatsappUrl = whatsappDigits ? `https://wa.me/${whatsappDigits}` : "";
 
   const handleSubmit = async (e: FormEvent) => {
@@ -123,7 +124,10 @@ export default function HomeContactCtaSection({
                 <div>
                   <span className="block text-xs text-white/60">WhatsApp</span>
                   <span className="font-medium tabular-nums">
-                    {settings.whatsappNumber}
+                    {settings.whatsappNumber &&
+                    settings.whatsappNumber.replace(/[^\d]/g, "") !== "9779800000000"
+                      ? settings.whatsappNumber
+                      : "+977 984-9762294"}
                   </span>
                 </div>
               </a>

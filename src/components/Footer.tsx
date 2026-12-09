@@ -207,7 +207,11 @@ export default function Footer({ settings }: { settings?: SiteSettingDTO }) {
       ? rawEmail
       : "info@nepalfrontiertrek.com";
   const contactPhone = settings?.contactPhone || "+977-1-4700000";
-  const whatsappNumber = settings?.whatsappNumber || "+9779800000000";
+  const rawWhatsapp = settings?.whatsappNumber?.trim();
+  const whatsappNumber =
+    rawWhatsapp && rawWhatsapp.replace(/[^\d]/g, "") !== "9779800000000"
+      ? rawWhatsapp
+      : "+977 984-9762294";
   const whatsappDigits = whatsappNumber.replace(/[^\d]/g, "");
   const whatsappUrl = whatsappDigits ? `https://wa.me/${whatsappDigits}` : "";
   const officeAddress =

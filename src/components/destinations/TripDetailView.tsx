@@ -2311,7 +2311,7 @@ export function TripDetailView({
             </Link>
 
             <a
-              href={`https://wa.me/${(whatsappNumber || "9779800000000").replace(/\D/g, "")}`}
+              href={`https://wa.me/${(whatsappNumber && whatsappNumber.replace(/\D/g, "") !== "9779800000000" ? whatsappNumber : "9779849762294").replace(/\D/g, "")}`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 rounded-[8px] border border-[#e7e3dc] bg-white hover:border-[#f7841e]/50 px-4 py-3 transition-colors"
@@ -2324,7 +2324,7 @@ export function TripDetailView({
                   WhatsApp
                 </span>
                 <span className="block text-[13px] font-semibold text-[#102019] tabular-nums truncate">
-                  {whatsappNumber || "+977-9800000000"}
+                  {whatsappNumber && whatsappNumber.replace(/\D/g, "") !== "9779800000000" ? whatsappNumber : "+977 984-9762294"}
                 </span>
               </div>
             </a>

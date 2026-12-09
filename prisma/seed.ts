@@ -701,7 +701,7 @@ async function main() {
       tagline: "Himalayan Field Journal & Premium Expeditions",
       contactEmail: "info@nepalfrontiertrek.com",
       contactPhone: "+977-1-4700000",
-      whatsappNumber: "+9779800000000",
+      whatsappNumber: "+977 984-9762294",
       officeAddress: "Thamel, Kathmandu 44600, Nepal",
       registrationNo: "Govt. Regd. 58177/068/069 · TAAN · NMA · NTB",
       defaultCurrency: "USD",

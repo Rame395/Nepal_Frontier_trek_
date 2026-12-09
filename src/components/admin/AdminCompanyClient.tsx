@@ -562,7 +562,7 @@ export default function AdminCompanyClient({
                         whatsappNumber: e.target.value,
                       }))
                     }
-                    placeholder="+9779800000000"
+                    placeholder="+977 984-9762294"
                     className="w-full rounded-none border border-[#e2dfd7] bg-white pl-10 pr-3.5 py-2.5 text-sm font-mono text-[#102019] focus:border-[#f7841e] focus:outline-none"
                   />
                 </div>
