@@ -4,6 +4,7 @@ import {
   ArrowRight,
   ChevronDown,
   ChevronRight,
+  Heart,
   Mail,
   Menu,
   X,
@@ -15,6 +16,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { SafeImage } from "@/components/ui/SafeImage";
 import SiteSearch from "@/components/site/SiteSearch";
 import SavedTripsDrawer from "@/components/site/SavedTripsDrawer";
+import { useSavedTripSlugs } from "@/lib/trip-client-store";
 import { CATEGORIES, REGIONS } from "@/data/trips";
 import type {
   DestinationRegionDTO,
@@ -111,6 +113,7 @@ export function Nav({
     [countries]
   );
   const regions = taxonomy ? taxonomy.regions : FALLBACK_REGIONS;
+  const savedSlugs = useSavedTripSlugs();
   const nepalRegions = useMemo(
     () => regions.filter((r) => r.countrySlug === "nepal"),
     [regions]
@@ -271,7 +274,7 @@ export function Nav({
       <div className="max-w-7xl mx-auto relative">
         <nav
           aria-label="Primary Navigation"
-          className="w-full px-4 sm:px-6 lg:px-8 h-[72px] lg:h-[78px] flex items-center justify-between gap-4"
+          className="w-full px-3 sm:px-6 lg:px-8 h-[72px] lg:h-[78px] flex items-center justify-between gap-2 sm:gap-4"
         >
           {/* Left: Nepal Frontier Trek Logo */}
           <Link
@@ -291,7 +294,7 @@ export function Nav({
               width={180}
               height={52}
               priority
-              className="h-9 xl:h-11 w-auto object-contain"
+              className="h-8 sm:h-9 xl:h-11 w-auto object-contain"
             />
           </Link>
 
@@ -475,7 +478,7 @@ export function Nav({
           </div>
 
           {/* Right Actions: Search + Saved + Contact + Mobile Menu */}
-          <div className="flex items-center gap-2 sm:gap-2.5 lg:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3 shrink-0">
             <SiteSearch
               navTrips={navTrips}
               taxonomy={taxonomy}
@@ -493,7 +496,7 @@ export function Nav({
               href="/contact"
               onClick={closeAllMenus}
               onMouseEnter={scheduleCloseMenu}
-              className="bg-[#f7841e] hover:bg-[#de7110] text-white shadow-sm rounded-md px-3.5 lg:px-4 py-2 text-[13px] font-semibold inline-flex items-center gap-2 whitespace-nowrap transition-colors"
+              className="bg-[#f7841e] hover:bg-[#de7110] text-white shadow-sm rounded-md px-2.5 sm:px-3.5 lg:px-4 py-2 text-[12px] sm:text-[13px] font-semibold inline-flex items-center gap-1.5 lg:gap-2 whitespace-nowrap transition-colors"
             >
               <Mail className="hidden lg:inline-block h-3.5 w-3.5 stroke-[2] shrink-0" />
               <span>Contact</span>
@@ -939,6 +942,32 @@ export function Nav({
         {open && (
           <div className="border-t border-[#e2dfd7] bg-white text-[#102019] px-4 sm:px-6 py-4 lg:hidden shadow-xl max-h-[82vh] overflow-y-auto">
             <div className="divide-y divide-[#e2dfd7]">
+              {/* Quick Saved Trips Action inside Mobile Drawer */}
+              <div className="pb-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    window.dispatchEvent(new Event("nft:open-saved-trips"));
+                  }}
+                  className="flex w-full items-center justify-between rounded-xl border border-[#e7e3dc] bg-[#faf8f4] px-3.5 py-2.5 text-left text-[13.5px] font-semibold text-[#102019] hover:border-[#f7841e] transition-colors cursor-pointer"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Heart
+                      className={`h-4 w-4 ${
+                        savedSlugs.length > 0
+                          ? "fill-[#f7841e] text-[#f7841e]"
+                          : "text-[#f7841e]"
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <span>Saved Trips</span>
+                  </span>
+                  <span className="rounded-full bg-white border border-[#e3ddd3] px-2 py-0.5 text-[11px] font-bold text-[#102019] tabular-nums">
+                    {savedSlugs.length}
+                  </span>
+                </button>
+              </div>
               {/* Mobile Accordion 1: Treks in Nepal */}
               <div>
                 <button

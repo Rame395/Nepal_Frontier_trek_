@@ -2,7 +2,7 @@
 
 import { ArrowUpRight, Heart, Trash2, X } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { formatPriceUsd } from "@/lib/booking";
@@ -31,6 +31,12 @@ export default function SavedTripsDrawer({
   const closeDrawer = useCallback(() => setIsOpen(false), []);
   useModalFocusTrap(isOpen, drawerRef, closeDrawer);
 
+  useEffect(() => {
+    const handleOpen = () => setIsOpen(true);
+    window.addEventListener("nft:open-saved-trips", handleOpen);
+    return () => window.removeEventListener("nft:open-saved-trips", handleOpen);
+  }, []);
+
   const savedTrips = useMemo(() => {
     const bySlug = new Map(navTrips.map((t) => [t.slug, t]));
     return savedSlugs
@@ -52,7 +58,7 @@ export default function SavedTripsDrawer({
         onClick={() => setIsOpen(true)}
         aria-label={`Saved trips (${savedTrips.length})`}
         title="View saved trips"
-        className={`relative inline-flex h-9 shrink-0 items-center justify-center rounded-md border px-2.5 gap-1.5 transition-colors cursor-pointer ${
+        className={`relative hidden lg:inline-flex h-9 shrink-0 items-center justify-center rounded-md border px-2.5 gap-1.5 transition-colors cursor-pointer ${
           lightOnDark
             ? "border-white/25 bg-white/12 text-white hover:bg-white/22 hover:border-white/40"
             : "border-[#e3ddd3] bg-[#faf8f4] text-[#374151] hover:border-[#f7841e]/60 hover:bg-white hover:text-[#102019]"
