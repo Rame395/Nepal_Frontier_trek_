@@ -1689,7 +1689,15 @@ export function TripDetailView({
                 <div className="inline-flex items-baseline gap-1.5 rounded-full border border-[#e7e3dc] bg-[#faf9f6] px-4 py-1.5">
                   <span className="text-xs font-medium text-[#6b665f]">From</span>
                   <span className="text-base sm:text-lg font-bold text-[#102019] tabular-nums">
-                    {formatPriceUsd(trip.price, trip.priceUsd, usdExchangeRate)}
+                    $
+                    {(trip.priceTiers.length > 0
+                      ? Math.min(
+                          ...trip.priceTiers.map((t) =>
+                            nprToUsd(t.price, t.priceUsd, usdExchangeRate)
+                          )
+                        )
+                      : nprToUsd(trip.price, trip.priceUsd, usdExchangeRate)
+                    ).toLocaleString("en-US")}
                   </span>
                   <span className="text-xs font-medium text-[#f7841e]">USD</span>
                 </div>
@@ -1773,7 +1781,12 @@ export function TripDetailView({
                     Group Size
                   </p>
                   <p className="mt-0.5 text-sm font-semibold text-[#102019]">
-                    Up to {trip.groupMax} travellers
+                    Up to{" "}
+                    {Math.max(
+                      trip.groupMax,
+                      ...trip.priceTiers.map((t) => t.maxGroup)
+                    )}{" "}
+                    travellers
                   </p>
                 </div>
                 <div>
@@ -1861,12 +1874,28 @@ export function TripDetailView({
                                 Full
                               </span>
                             ) : (
-                              <a
-                                href="#booking"
-                                className="rounded-[10px] bg-[#f7841e] hover:bg-[#de7110] px-4 py-2 text-xs font-semibold text-white transition-colors"
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  document
+                                    .getElementById("booking")
+                                    ?.scrollIntoView({
+                                      behavior: "smooth",
+                                      block: "start",
+                                    });
+                                  window.dispatchEvent(
+                                    new CustomEvent("nft:booking-action", {
+                                      detail: {
+                                        isoDate: dep.startDate.slice(0, 10),
+                                        openCalendar: false,
+                                      },
+                                    })
+                                  );
+                                }}
+                                className="rounded-[10px] bg-[#f7841e] hover:bg-[#de7110] px-4 py-2 text-xs font-semibold text-white transition-colors cursor-pointer"
                               >
                                 Book Now
-                              </a>
+                              </button>
                             )}
                           </div>
                         </div>
@@ -1885,12 +1914,22 @@ export function TripDetailView({
                       calendar.
                     </p>
                   </div>
-                  <a
-                    href="#booking"
-                    className="shrink-0 text-center rounded-[10px] bg-[#f7841e] hover:bg-[#de7110] px-5 py-2.5 text-xs font-semibold text-white transition-colors"
+                  <button
+                    type="button"
+                    onClick={() => {
+                      document
+                        .getElementById("booking")
+                        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                      window.dispatchEvent(
+                        new CustomEvent("nft:booking-action", {
+                          detail: { openCalendar: true },
+                        })
+                      );
+                    }}
+                    className="shrink-0 text-center rounded-[10px] bg-[#f7841e] hover:bg-[#de7110] px-5 py-2.5 text-xs font-semibold text-white transition-colors cursor-pointer"
                   >
                     Select Date →
-                  </a>
+                  </button>
                 </div>
               )}
               </div>

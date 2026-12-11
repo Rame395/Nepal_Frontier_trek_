@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { TaxonomyLandingView } from "@/components/destinations/TaxonomyLandingView";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { REGIONS } from "@/data/trips";
 import {
   getDestinationTaxonomy,
   getPublishedTripsByFilter,
@@ -35,33 +36,36 @@ export async function generateMetadata({
     getRegionBySlug(slug),
     getSiteSettings(),
   ]);
+  const fallbackRegion = !region ? REGIONS.find((r) => r.id === slug) : null;
 
-  if (!region) {
+  if (!region && !fallbackRegion) {
     return {
       title: "Region Not Found",
       robots: { index: false, follow: false },
     };
   }
 
+  const regionName = region?.name ?? fallbackRegion!.label;
+  const countryName = region?.country.name ?? "Nepal";
   const title =
-    region.metaTitle?.trim() ||
-    `${region.name} Treks & Guided Routes in ${region.country.name} | ${settings.siteName}`;
+    region?.metaTitle?.trim() ||
+    `${regionName} Treks & Guided Routes in ${countryName} | ${settings.siteName}`;
   const description =
-    region.metaDescription?.trim() ||
-    region.blurb?.trim() ||
-    `Discover acclimatization-first trekking itineraries, altitudes, permits, and Sherpa-guided departures across ${region.name}, ${region.country.name}.`;
-  const canonical = absoluteUrl(`/destinations/region/${region.slug}`);
-  const ogImage = absoluteUrl(region.heroImage || settings.defaultOgImage);
-  const focusKw = region.focusKeyword?.trim();
+    region?.metaDescription?.trim() ||
+    region?.blurb?.trim() ||
+    `Discover acclimatization-first trekking itineraries, altitudes, permits, and Sherpa-guided departures across ${regionName}, ${countryName}.`;
+  const canonical = absoluteUrl(`/destinations/region/${region?.slug ?? slug}`);
+  const ogImage = absoluteUrl(region?.heroImage || settings.defaultOgImage);
+  const focusKw = region?.focusKeyword?.trim();
 
   return {
     title: { absolute: title },
     description,
     keywords: [
       ...(focusKw ? [focusKw] : []),
-      `${region.name} trek`,
-      `${region.name} trekking`,
-      `${region.country.name} trekking`,
+      `${regionName} trek`,
+      `${regionName} trekking`,
+      `${countryName} trekking`,
       settings.siteName,
     ],
     alternates: { canonical },
@@ -71,7 +75,7 @@ export async function generateMetadata({
       title,
       description,
       url: canonical,
-      images: [{ url: ogImage, alt: region.name }],
+      images: [{ url: ogImage, alt: regionName }],
     },
     twitter: {
       card: "summary_large_image",
@@ -94,21 +98,28 @@ async function RegionLandingContent({
     getDestinationTaxonomy(),
   ]);
 
-  if (!region) {
+  const fallbackRegion = !region ? REGIONS.find((r) => r.id === slug) : null;
+
+  if (!region && !fallbackRegion) {
     notFound();
   }
 
+  const regionName = region?.name ?? fallbackRegion!.label;
+  const regionSlug = region?.slug ?? fallbackRegion!.id;
+  const countryName = region?.country.name ?? "Nepal";
+  const countrySlug = region?.country.slug ?? "nepal";
+
   const siblings = taxonomy.regions
-    .filter((r) => r.countrySlug === region.country.slug)
+    .filter((r) => r.countrySlug === countrySlug)
     .map((r) => ({
       label: r.name,
       href: `/destinations/region/${r.slug}`,
-      active: r.slug === region.slug,
+      active: r.slug === regionSlug,
     }));
 
   const description =
-    region.blurb?.trim() ||
-    `Explore guided treks, high passes, and teahouse itineraries across ${region.name} in ${region.country.name}, led by seasoned Sherpa professionals.`;
+    region?.blurb?.trim() ||
+    `Explore guided treks, high passes, and teahouse itineraries across ${regionName} in ${countryName}, led by seasoned Sherpa professionals.`;
 
   return (
     <>
@@ -117,38 +128,38 @@ async function RegionLandingContent({
           { name: "Home", path: "/" },
           { name: "Destinations", path: "/destinations" },
           {
-            name: region.country.name,
-            path: `/destinations/country/${region.country.slug}`,
+            name: countryName,
+            path: `/destinations/country/${countrySlug}`,
           },
-          { name: region.name, path: `/destinations/region/${region.slug}` },
+          { name: regionName, path: `/destinations/region/${regionSlug}` },
         ])}
       />
       <JsonLd
         data={buildCollectionItemListJsonLd({
-          name: `${region.name} Treks & Routes`,
+          name: `${regionName} Treks & Routes`,
           description,
-          path: `/destinations/region/${region.slug}`,
+          path: `/destinations/region/${regionSlug}`,
           trips,
         })}
       />
       <TaxonomyLandingView
-        eyebrow={`${region.country.name} · Trekking Region`}
-        title={region.name}
+        eyebrow={`${countryName} · Trekking Region`}
+        title={regionName}
         description={description}
-        heroImage={region.heroImage}
+        heroImage={region?.heroImage || "/images/trips/manaslu.jpg"}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Destinations", href: "/destinations" },
           {
-            label: region.country.name,
-            href: `/destinations/country/${region.country.slug}`,
+            label: countryName,
+            href: `/destinations/country/${countrySlug}`,
           },
-          { label: region.name },
+          { label: regionName },
         ]}
         trips={trips}
-        siblingTitle={`Trekking Regions in ${region.country.name}`}
+        siblingTitle={`Trekking Regions in ${countryName}`}
         siblings={siblings}
-        seoContent={region.seoContent}
+        seoContent={region?.seoContent ?? null}
       />
     </>
   );

@@ -14,6 +14,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SafeImage } from "@/components/ui/SafeImage";
 import SiteSearch from "@/components/site/SiteSearch";
+import SavedTripsDrawer from "@/components/site/SavedTripsDrawer";
 import { CATEGORIES, REGIONS } from "@/data/trips";
 import type {
   DestinationRegionDTO,
@@ -473,12 +474,17 @@ export function Nav({
             </div>
           </div>
 
-          {/* Right Actions: Search + Contact + Mobile Menu */}
+          {/* Right Actions: Search + Saved + Contact + Mobile Menu */}
           <div className="flex items-center gap-2 sm:gap-2.5 lg:gap-3 shrink-0">
             <SiteSearch
               navTrips={navTrips}
               taxonomy={taxonomy}
               searchDocs={searchDocs}
+              usdExchangeRate={usdExchangeRate}
+              lightOnDark={useLightOnDarkNav}
+            />
+            <SavedTripsDrawer
+              navTrips={navTrips}
               usdExchangeRate={usdExchangeRate}
               lightOnDark={useLightOnDarkNav}
             />

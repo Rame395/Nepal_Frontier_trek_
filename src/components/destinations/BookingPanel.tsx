@@ -180,6 +180,28 @@ function BookingPanelInner({
   const [website, setWebsite] = useState("");
 
   useEffect(() => {
+    function handleBookingAction(e: Event) {
+      const detail = (
+        e as CustomEvent<{ isoDate?: string; openCalendar?: boolean }>
+      ).detail;
+      if (!detail) return;
+      setStep("quote");
+      if (detail.isoDate) {
+        setSelectedDateIso(detail.isoDate);
+        const parts = parseIsoParts(detail.isoDate);
+        setViewYear(parts.year);
+        setViewMonth(parts.month0);
+      }
+      if (detail.openCalendar !== undefined) {
+        setCalendarOpen(detail.openCalendar);
+      }
+    }
+    window.addEventListener("nft:booking-action", handleBookingAction);
+    return () =>
+      window.removeEventListener("nft:booking-action", handleBookingAction);
+  }, []);
+
+  useEffect(() => {
     if (!calendarOpen) return;
     function handleOutside(e: MouseEvent) {
       if (

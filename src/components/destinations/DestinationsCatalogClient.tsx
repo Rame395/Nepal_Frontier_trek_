@@ -25,6 +25,7 @@ import { RegionSeoContentSection } from "@/components/destinations/RegionSeoCont
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { nprToUsd } from "@/lib/booking";
+import { useSavedTripSlugs } from "@/lib/trip-client-store";
 import {
   PEAK_BRACKETS,
   isPeakBracketId,
@@ -176,6 +177,8 @@ export function DestinationsCatalogClient({
   const rawCountry = searchParams.get("country");
   const rawCategory = searchParams.get("category");
   const rawRegion = searchParams.get("region");
+  const savedOnly = searchParams.get("saved") === "1";
+  const savedSlugs = useSavedTripSlugs();
 
   const country =
     rawCountry && countries.some((c) => c.slug === rawCountry)
@@ -202,6 +205,7 @@ export function DestinationsCatalogClient({
     category?: string | undefined;
     region?: string | undefined;
     peakBand?: PeakBracketId | undefined;
+    saved?: boolean | undefined;
   }) => {
     const next = new URLSearchParams(searchParams.toString());
     const merged = {
@@ -214,6 +218,7 @@ export function DestinationsCatalogClient({
           : "category" in patch && patch.category !== "peak-climbing"
           ? undefined
           : peakBand,
+      saved: "saved" in patch ? patch.saved : savedOnly,
     };
     if (merged.country) next.set("country", merged.country);
     else next.delete("country");
@@ -223,6 +228,8 @@ export function DestinationsCatalogClient({
     else next.delete("region");
     if (merged.peakBand) next.set("peakBand", merged.peakBand);
     else next.delete("peakBand");
+    if (merged.saved) next.set("saved", "1");
+    else next.delete("saved");
 
     const qs = next.toString();
     router.replace(qs ? `/destinations?${qs}` : "/destinations", {
@@ -234,6 +241,7 @@ export function DestinationsCatalogClient({
     const query = q.trim().toLowerCase();
     const filtered = trips.filter(
       (t) =>
+        (!savedOnly || savedSlugs.includes(t.slug)) &&
         (!country || t.country === country) &&
         (!category || t.categories.includes(category)) &&
         (!region || t.region === region) &&
@@ -251,7 +259,7 @@ export function DestinationsCatalogClient({
       return [...filtered].sort((a, b) => a.days - b.days);
     }
     return filtered;
-  }, [trips, country, category, region, peakBand, q, sortBy]);
+  }, [trips, savedOnly, savedSlugs, country, category, region, peakBand, q, sortBy]);
 
   const peakBracketCounts = useMemo(() => {
     const map = new Map<PeakBracketId, number>();
@@ -360,7 +368,7 @@ export function DestinationsCatalogClient({
   }, [results]);
 
   const hasActiveFilters = Boolean(
-    country || category || region || peakBand || q.trim()
+    savedOnly || country || category || region || peakBand || q.trim()
   );
 
   return (
@@ -731,6 +739,22 @@ export function DestinationsCatalogClient({
                   <span className="font-sans font-semibold text-[#6b665f] uppercase tracking-[0.12em] text-[10px]">
                     Active:
                   </span>
+
+                  {(savedSlugs.length > 0 || savedOnly) && (
+                    <span className="inline-flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setFilter({ saved: !savedOnly })}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] border text-xs font-medium transition-colors cursor-pointer ${
+                          savedOnly
+                            ? "bg-[#f7841e] border-[#f7841e] text-white"
+                            : "bg-[#faf8f4] border-[#e3ddd3] text-[#102019] hover:border-[#f7841e]"
+                        }`}
+                      >
+                        <span>Saved Only ({savedSlugs.length})</span>
+                      </button>
+                    </span>
+                  )}
 
                   {country && (
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] bg-[#fdf4ec] border border-[#f7841e]/35 text-[#102019] font-sans font-medium text-xs">

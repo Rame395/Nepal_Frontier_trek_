@@ -48,7 +48,7 @@ export default function TripImportPanel({
         <span className="flex items-center gap-2.5 flex-wrap text-left">
           <Sparkles className="h-5 w-5 text-[#f7841e] shrink-0" />
           <span className="text-sm font-semibold text-[#102019]">
-            Import from ChatGPT
+            KUSHAL&apos;S BOT
           </span>
           <span className="rounded-full bg-[#f2efe9] px-2.5 py-0.5 text-[11px] font-medium text-[#4e5e56]">
             paste tagged text → auto-fills every tab
