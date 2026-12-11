@@ -1,5 +1,7 @@
 "use client";
 
+import { useId } from "react";
+
 export function HoneypotField({
   value,
   onChange,
@@ -7,6 +9,7 @@ export function HoneypotField({
   value: string;
   onChange: (val: string) => void;
 }) {
+  const inputId = useId();
   return (
     <div
       aria-hidden="true"
@@ -20,9 +23,9 @@ export function HoneypotField({
         pointerEvents: "none",
       }}
     >
-      <label htmlFor="hp-website-field">Website</label>
+      <label htmlFor={inputId}>Website</label>
       <input
-        id="hp-website-field"
+        id={inputId}
         name="website"
         type="text"
         tabIndex={-1}

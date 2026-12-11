@@ -52,7 +52,7 @@ const POLICY_SECTIONS = [
     id: "your-rights",
     title: "6. Your Rights & Data Requests",
     body: [
-      "You may access, export, update, or permanently delete your account data anytime from your account dashboard or by emailing our Kathmandu desk directly at info@nepalfrontiertrek.com.",
+      "You may access, export, update, or permanently delete your account data anytime from your account dashboard or by emailing our Kathmandu desk directly at info@nepalfrontiertreks.com.",
     ],
   },
 ];
@@ -68,14 +68,14 @@ export default function PrivacyPolicyPage() {
         ])}
       />
 
-      <main className="min-h-screen bg-[#fcfbf9] text-[#102019]">
+      <div className="min-h-screen bg-[#fcfbf9] text-[#102019]">
         <CompanyPageHero
           eyebrow="Company · Data Protection"
           title="Privacy Policy"
           subtitle="We respect your privacy. Here is exactly what information Nepal Frontier Trek collects for Himalayan trek logistics and how we safeguard it."
           imageSrc="/images/trips/foothills.jpg"
           imageAlt="Forested Himalayan foothills rising toward snow peaks in Nepal"
-          metaNote="Last updated: November 2026 · Contact: info@nepalfrontiertrek.com"
+          metaNote="Last updated: November 2026 · Contact: info@nepalfrontiertreks.com"
         />
 
         <div className="w-full py-12 sm:py-16 px-5 sm:px-8">
@@ -110,11 +110,11 @@ export default function PrivacyPolicyPage() {
                     our Kathmandu office:
                   </p>
                   <a
-                    href="mailto:info@nepalfrontiertrek.com"
+                    href="mailto:info@nepalfrontiertreks.com"
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#102019] hover:text-[#f7841e] break-all"
                   >
                     <Mail className="h-3.5 w-3.5 text-[#f7841e] shrink-0" />
-                    <span>info@nepalfrontiertrek.com</span>
+                    <span>info@nepalfrontiertreks.com</span>
                   </a>
                 </div>
               </aside>
@@ -141,7 +141,7 @@ export default function PrivacyPolicyPage() {
             </div>
           </section>
         </div>
-      </main>
+      </div>
     </>
   );
 }

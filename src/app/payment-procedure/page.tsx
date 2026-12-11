@@ -93,7 +93,7 @@ export default function PaymentProcedurePage() {
       />
       <JsonLd data={buildFaqJsonLd(paymentFaqs)} />
 
-      <main className="min-h-screen bg-[#fcfbf9] text-[#102019]">
+      <div className="min-h-screen bg-[#fcfbf9] text-[#102019]">
         <CompanyPageHero
           eyebrow="Company · Settlement Guide"
           title="Payment Procedure & Details"
@@ -203,7 +203,7 @@ export default function PaymentProcedurePage() {
             </section>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

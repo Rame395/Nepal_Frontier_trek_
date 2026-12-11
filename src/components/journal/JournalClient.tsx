@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import type { JournalPostDTO } from "@/lib/types";
 import { SafeImage } from "@/components/ui/SafeImage";
+import { useModalFocusTrap } from "@/lib/use-modal-focus-trap";
 
 function formatPublishedDate(iso: string): string {
   try {
@@ -138,17 +139,10 @@ export function JournalClient({ stories }: { stories: JournalPostDTO[] }) {
   const [activeStory, setActiveStory] = useState<JournalPostDTO | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
-
-  useEffect(() => {
-    if (!activeStory) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setActiveStory(null);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeStory]);
+  const previewDialogRef = useRef<HTMLDivElement>(null);
+  useModalFocusTrap(Boolean(activeStory), previewDialogRef, () =>
+    setActiveStory(null)
+  );
 
   const categoryCounts = useMemo(() => {
     const map = new Map<string, number>();
@@ -639,8 +633,10 @@ export function JournalClient({ stories }: { stories: JournalPostDTO[] }) {
           className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
         >
           <div
+            ref={previewDialogRef}
+            tabIndex={-1}
             onClick={(e) => e.stopPropagation()}
-            className="animate-blog-scale-in bg-white rounded-[16px] max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-5 relative max-h-[90vh] overflow-y-auto border border-[#e7e3dc]"
+            className="animate-blog-scale-in bg-white rounded-[16px] max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-5 relative max-h-[90vh] overflow-y-auto border border-[#e7e3dc] focus:outline-none"
           >
             <button
               onClick={() => setActiveStory(null)}

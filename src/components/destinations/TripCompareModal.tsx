@@ -21,8 +21,9 @@ import {
   Wallet,
   X,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { formatPriceUsd, nprToUsd } from "@/lib/booking";
+import { useModalFocusTrap } from "@/lib/use-modal-focus-trap";
 import {
   addCompareTripSlug,
   clearCompareTripSlugs,
@@ -85,14 +86,8 @@ export function TripCompareModal({
   const [mobilePickerOpen, setMobilePickerOpen] = useState(false);
   const [mobilePair, setMobilePair] = useState<[number, number]>([0, 1]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, onClose]);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useModalFocusTrap(open, dialogRef, onClose);
 
   const catalogBySlug = useMemo(
     () => new Map(catalog.map((t) => [t.slug, t])),
@@ -181,7 +176,9 @@ export function TripCompareModal({
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[94dvh] sm:max-h-[92vh] w-full max-w-[1220px] flex-col overflow-hidden rounded-t-[20px] sm:rounded-[20px] border border-stone-200/90 bg-white shadow-[0_28px_80px_-20px_rgba(15,23,42,0.45)]"
+        ref={dialogRef}
+        tabIndex={-1}
+        className="relative flex max-h-[94dvh] sm:max-h-[92vh] w-full max-w-[1220px] flex-col overflow-hidden rounded-t-[20px] sm:rounded-[20px] border border-stone-200/90 bg-white shadow-[0_28px_80px_-20px_rgba(15,23,42,0.45)] focus:outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Accent Strip */}

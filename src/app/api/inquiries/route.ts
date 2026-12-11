@@ -110,11 +110,16 @@ export async function POST(request: Request) {
     const inquiry = await prisma.$transaction(async (tx) => {
       const existingCustomer = await tx.customer.findUnique({
         where: { email: emailNormalized },
+        include: { oauthAccounts: { select: { id: true }, take: 1 } },
       });
 
       const isProtectedAccount =
-        Boolean(existingCustomer?.passwordHash) &&
-        loggedIn?.customer.id !== existingCustomer?.id;
+        Boolean(
+          existingCustomer &&
+            (existingCustomer.passwordHash ||
+              existingCustomer.emailVerifiedAt ||
+              existingCustomer.oauthAccounts.length > 0)
+        ) && loggedIn?.customer.id !== existingCustomer?.id;
 
       const customer = existingCustomer
         ? isProtectedAccount

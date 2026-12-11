@@ -2,11 +2,16 @@ import { NextResponse } from "next/server";
 import { AuthActorType } from "@prisma/client";
 import prisma from "@/lib/prisma";
 import { logAuthEvent } from "@/lib/auth/audit";
-import { verifyPassword } from "@/lib/auth/crypto";
+import { decryptSecret, verifyPassword } from "@/lib/auth/crypto";
 import { sendSecurityAlertEmail } from "@/lib/auth/email";
 import { requireCustomerApi } from "@/lib/auth/guards";
 import { checkRateLimit } from "@/lib/auth/rate-limit";
 import { getClientIp, getUserAgent } from "@/lib/auth/request";
+import {
+  revokeAllCustomerSessions,
+  rotateCustomerSession,
+} from "@/lib/auth/session";
+import { verifyAndConsumeBackupCode, verifyTotpToken } from "@/lib/auth/totp";
 
 export async function POST(request: Request) {
   const auth = await requireCustomerApi(request);
@@ -18,7 +23,9 @@ export async function POST(request: Request) {
   const rl = await checkRateLimit(
     `cust_mfa_disable:${auth.customer.id}`,
     8,
-    15 * 60 * 1000
+    15 * 60 * 1000,
+    15 * 60 * 1000,
+    { failClosed: true }
   );
   if (!rl.allowed) {
     return NextResponse.json(
@@ -30,6 +37,7 @@ export async function POST(request: Request) {
   try {
     const body = (await request.json().catch(() => ({}))) as {
       password?: string;
+      code?: string;
     };
 
     const row = await prisma.customer.findUnique({
@@ -40,6 +48,7 @@ export async function POST(request: Request) {
         fullName: true,
         passwordHash: true,
         mfaEnabled: true,
+        mfaSecretEncrypted: true,
       },
     });
 
@@ -67,6 +76,33 @@ export async function POST(request: Request) {
           { status: 400 }
         );
       }
+    } else {
+      const cleanCode = (body.code || "").trim();
+      if (!cleanCode) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: "Enter your authenticator 6-digit code or backup code to disable two-factor authentication",
+          },
+          { status: 400 }
+        );
+      }
+      const secret = row.mfaSecretEncrypted
+        ? decryptSecret(row.mfaSecretEncrypted)
+        : null;
+      const totpOk =
+        Boolean(secret) &&
+        /^\d{6}$/.test(cleanCode) &&
+        verifyTotpToken(secret as string, cleanCode);
+      const backupOk = !totpOk
+        ? await verifyAndConsumeBackupCode("CUSTOMER", row.id, cleanCode)
+        : false;
+      if (!totpOk && !backupOk) {
+        return NextResponse.json(
+          { ok: false, error: "Invalid verification code" },
+          { status: 400 }
+        );
+      }
     }
 
     await prisma.$transaction([
@@ -82,6 +118,15 @@ export async function POST(request: Request) {
         where: { actorType: AuthActorType.CUSTOMER, customerId: row.id },
       }),
     ]);
+
+    await revokeAllCustomerSessions(row.id, auth.sessionId);
+    await rotateCustomerSession({
+      oldSessionId: auth.sessionId,
+      customerId: row.id,
+      mfaVerified: false,
+      ipAddress,
+      userAgent,
+    });
 
     await logAuthEvent({
       actorType: AuthActorType.CUSTOMER,

@@ -369,9 +369,11 @@ export function buildTouristTripJsonLd(
   const lowestUsdPrice =
     trip.priceTiers && trip.priceTiers.length > 0
       ? Math.min(
-          ...trip.priceTiers.map((tier) => nprToUsd(tier.price, tier.priceUsd))
+          ...trip.priceTiers.map((tier) =>
+            nprToUsd(tier.price, tier.priceUsd, settings.usdExchangeRate)
+          )
         )
-      : nprToUsd(trip.price, trip.priceUsd);
+      : nprToUsd(trip.price, trip.priceUsd, settings.usdExchangeRate);
 
   const offers = {
     "@type": "Offer",

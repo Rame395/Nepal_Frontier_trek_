@@ -18,7 +18,9 @@ export async function POST(request: Request) {
   const userAgent = getUserAgent(request);
 
   const rlKey = `admin_mfa_resend:${ipAddress}:${auth.admin.id}`;
-  const rl = await checkRateLimit(rlKey, 5, 10 * 60 * 1000, 10 * 60 * 1000);
+  const rl = await checkRateLimit(rlKey, 5, 10 * 60 * 1000, 10 * 60 * 1000, {
+    failClosed: true,
+  });
   if (!rl.allowed) {
     return NextResponse.json(
       {

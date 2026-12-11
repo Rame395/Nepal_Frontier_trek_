@@ -55,7 +55,7 @@ export default function OurVisionPage() {
         ])}
       />
 
-      <main className="min-h-screen bg-[#fcfbf9] text-[#102019]">
+      <div className="min-h-screen bg-[#fcfbf9] text-[#102019]">
         <CompanyPageHero
           eyebrow="Company · Kathmandu, Nepal"
           title="Our Vision for Himalayan Travel"
@@ -120,7 +120,7 @@ export default function OurVisionPage() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

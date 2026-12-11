@@ -62,6 +62,7 @@ export const faqInputSchema = z.object({
 });
 
 export const reviewInputSchema = z.object({
+  id: z.string().trim().min(1).nullable().optional(),
   authorName: z.string().trim().min(2, "Reviewer name is required"),
   authorCountry: optionalTrimmedString(),
   rating: z.coerce.number().int().min(1).max(5).default(5),
@@ -183,10 +184,27 @@ export const tripCreateSchema = z.object({
   featuredOrder: z.coerce.number().int().min(0).optional().default(0),
   metaTitle: optionalTrimmedString(),
   metaDescription: optionalTrimmedString(),
+  metaKeywords: z.array(z.string().trim().min(1)).optional().default([]),
+  focusKeyword: optionalTrimmedString(),
+  ogImage: optionalTrimmedString(),
+  canonicalUrl: optionalTrimmedString(),
   itinerary: z.array(itineraryDayInputSchema).optional().default([]),
   departures: z.array(departureInputSchema).optional().default([]),
   faqs: z.array(faqInputSchema).optional().default([]),
   reviews: z.array(reviewInputSchema).optional().default([]),
+});
+
+// Lenient schema for DRAFT creates: only name + country are required; the rest may
+// be empty so staff can save an incomplete import and finish it later.
+export const tripDraftSchema = tripCreateSchema.extend({
+  area: z.string().trim().optional().default(""),
+  categories: z.array(z.string().trim().min(1)).optional().default([]),
+  tagline: z.string().trim().optional().default(""),
+  overview: z.string().trim().optional().default(""),
+  price: z.preprocess(
+    (val) => (val === "" || val === null || val === undefined ? 0 : val),
+    z.coerce.number().int().min(0).default(0)
+  ),
 });
 
 export const tripPatchSchema = z.object({
@@ -242,8 +260,24 @@ export const tripPatchSchema = z.object({
   featuredOrder: z.coerce.number().int().min(0).optional(),
   metaTitle: optionalTrimmedString(),
   metaDescription: optionalTrimmedString(),
+  metaKeywords: z.array(z.string().trim().min(1)).optional(),
+  focusKeyword: optionalTrimmedString(),
+  ogImage: optionalTrimmedString(),
+  canonicalUrl: optionalTrimmedString(),
   itinerary: z.array(itineraryDayInputSchema).optional(),
   departures: z.array(departureInputSchema).optional(),
   faqs: z.array(faqInputSchema).optional(),
   reviews: z.array(reviewInputSchema).optional(),
+});
+
+// Lenient schema for DRAFT updates so incomplete drafts can be re-saved in Edit mode.
+export const tripDraftPatchSchema = tripPatchSchema.extend({
+  area: z.string().trim().optional(),
+  categories: z.array(z.string().trim().min(1)).optional(),
+  tagline: z.string().trim().optional(),
+  overview: z.string().trim().optional(),
+  price: z.preprocess(
+    (val) => (val === "" || val === null || val === undefined ? 0 : val),
+    z.coerce.number().int().min(0).optional()
+  ),
 });

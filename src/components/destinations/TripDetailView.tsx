@@ -67,7 +67,7 @@ import {
   useSavedTripSlugs,
 } from "@/lib/trip-client-store";
 import { downloadTripPdf } from "@/lib/trip-pdf";
-import { formatPriceUsd } from "@/lib/booking";
+import { formatPriceUsd, nprToUsd } from "@/lib/booking";
 import { trackViewTrip } from "@/lib/analytics";
 import {
   matchTravelGuideForDayTitle,
@@ -447,6 +447,7 @@ export function TripDetailView({
   comparableTrips = [],
   whatsappNumber,
   contactEmail,
+  usdExchangeRate,
   travelGuides = [],
 }: {
   trip: TripDTO;
@@ -454,6 +455,7 @@ export function TripDetailView({
   comparableTrips?: ComparableTripDTO[];
   whatsappNumber?: string;
   contactEmail?: string;
+  usdExchangeRate?: number;
   travelGuides?: TravelGuideSummaryDTO[];
 }) {
   const [activePhotoIndex, setActivePhotoIndex] = useState<number>(0);
@@ -508,11 +510,11 @@ export function TripDetailView({
     trackViewTrip({
       slug: trip.slug,
       name: trip.name,
-      price: trip.price,
+      price: nprToUsd(trip.price, trip.priceUsd, usdExchangeRate),
       country: trip.country,
       region: trip.region,
     });
-  }, [trip.slug, trip.name, trip.price, trip.country, trip.region]);
+  }, [trip.slug, trip.name, trip.price, trip.priceUsd, usdExchangeRate, trip.country, trip.region]);
 
   const unit = trip.days === 1 ? "Stage" : "Day";
 
@@ -981,7 +983,7 @@ export function TripDetailView({
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 pt-1">
             <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-white/15 backdrop-blur-md border border-white/15 px-3 py-1.5 text-xs sm:text-[13px] font-medium text-white tabular-nums">
               <Banknote className="h-3.5 w-3.5 text-[#f7841e] shrink-0" />
-              <span>From {formatPriceUsd(trip.price, trip.priceUsd)}</span>
+              <span>From {formatPriceUsd(trip.price, trip.priceUsd, usdExchangeRate)}</span>
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-white/15 backdrop-blur-md border border-white/15 px-3 py-1.5 text-xs sm:text-[13px] font-medium text-white tabular-nums">
               <Calendar className="h-3.5 w-3.5 text-[#f7841e] shrink-0" />
@@ -1687,7 +1689,7 @@ export function TripDetailView({
                 <div className="inline-flex items-baseline gap-1.5 rounded-full border border-[#e7e3dc] bg-[#faf9f6] px-4 py-1.5">
                   <span className="text-xs font-medium text-[#6b665f]">From</span>
                   <span className="text-base sm:text-lg font-bold text-[#102019] tabular-nums">
-                    {formatPriceUsd(trip.price, trip.priceUsd)}
+                    {formatPriceUsd(trip.price, trip.priceUsd, usdExchangeRate)}
                   </span>
                   <span className="text-xs font-medium text-[#f7841e]">USD</span>
                 </div>
@@ -1733,7 +1735,7 @@ export function TripDetailView({
                                 </span>
                                 <div className="flex flex-wrap items-center gap-2">
                                   <span className="text-sm sm:text-[15px] font-semibold text-[#102019] tabular-nums">
-                                    {formatPriceUsd(tier.price, tier.priceUsd)}
+                                    {formatPriceUsd(tier.price, tier.priceUsd, usdExchangeRate)}
                                   </span>
                                   <span className="text-xs font-medium text-[#6b665f]">
                                     USD
@@ -1754,7 +1756,7 @@ export function TripDetailView({
                               {trip.groupMax === 1 ? "person" : "people"}
                             </span>
                             <span className="text-sm sm:text-[15px] font-semibold text-[#102019] tabular-nums">
-                              {formatPriceUsd(trip.price, trip.priceUsd)} USD
+                              {formatPriceUsd(trip.price, trip.priceUsd, usdExchangeRate)} USD
                             </span>
                           </div>
                         )}
@@ -1848,7 +1850,8 @@ export function TripDetailView({
                               <span className="text-lg font-bold text-[#f7841e] tabular-nums">
                                 {formatPriceUsd(
                                   effectivePrice,
-                                  dep.priceOverride ? null : trip.priceUsd
+                                  dep.priceOverride ? null : trip.priceUsd,
+                                  usdExchangeRate
                                 )}
                               </span>
                             </div>
@@ -2310,6 +2313,7 @@ export function TripDetailView({
             trip={trip}
             whatsappNumber={whatsappNumber}
             contactEmail={contactEmail}
+            usdExchangeRate={usdExchangeRate}
           />
 
           <div className="mt-5 rounded-[12px] border border-[#e7e3dc] bg-[#faf8f4] p-5 space-y-3">

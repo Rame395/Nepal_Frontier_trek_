@@ -127,16 +127,17 @@ function splitCommaList(value: string): string[] {
 export default function AdminBlogClient({
   admin,
   permissions,
+  canWrite: canWriteProp,
   initialPosts,
 }: {
   admin: { id: string; email: string; name: string; role: AdminRole };
   permissions: readonly AdminPermission[];
+  canWrite?: boolean;
   initialPosts: AdminBlogPostRecord[];
 }) {
   const router = useRouter();
   const canWrite =
-    permissions.includes("journal:write") ||
-    permissions.includes("trips:write");
+    canWriteProp ?? permissions.includes("journal:write");
 
   const [posts, setPosts] = useState<AdminBlogPostRecord[]>(initialPosts);
   const [editingId, setEditingId] = useState<string | null>(null);

@@ -3,7 +3,7 @@ import { Compass, Home, Mail, Map, Mountain } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <main className="min-h-[82vh] bg-[#fcfbf9] px-5 py-24 sm:py-32 flex items-center justify-center">
+    <div className="min-h-[82vh] bg-[#fcfbf9] px-5 py-24 sm:py-32 flex items-center justify-center">
       <div className="max-w-2xl w-full text-center space-y-6 rounded-[16px] border border-[#e7e3dc] bg-white p-8 sm:p-12 shadow-[0_8px_30px_rgba(16,32,25,0.06)]">
         <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#f7841e]/12 text-[#f7841e]">
           <Mountain className="h-7 w-7" aria-hidden="true" />
@@ -53,6 +53,6 @@ export default function NotFound() {
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

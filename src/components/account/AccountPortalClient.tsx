@@ -310,9 +310,11 @@ export default function AccountPortalClient({
     try {
       const res = await authFetch("/api/auth/mfa/disable", {
         method: "POST",
-        body: JSON.stringify({
-          ...(customer.hasPassword ? { password: disableMfaPassword } : {}),
-        }),
+        body: JSON.stringify(
+          customer.hasPassword
+            ? { password: disableMfaPassword }
+            : { code: disableMfaPassword }
+        ),
       });
       const json = (await res.json()) as {
         ok: boolean;
@@ -858,16 +860,18 @@ export default function AccountPortalClient({
                   <p className="text-xs text-white/70">
                     Your account is protected with an authenticator app and one-time backup codes.
                   </p>
-                  {customer.hasPassword && (
-                    <input
-                      type="password"
-                      required
-                      placeholder="Confirm passphrase to disable MFA"
-                      value={disableMfaPassword}
-                      onChange={(e) => setDisableMfaPassword(e.target.value)}
-                      className="w-full rounded-lg border border-white/15 bg-[#061015] px-4 py-2 text-xs text-white focus:border-rose-400 focus:outline-none"
-                    />
-                  )}
+                  <input
+                    type={customer.hasPassword ? "password" : "text"}
+                    required
+                    placeholder={
+                      customer.hasPassword
+                        ? "Confirm passphrase to disable MFA"
+                        : "Enter 6-digit authenticator or backup code"
+                    }
+                    value={disableMfaPassword}
+                    onChange={(e) => setDisableMfaPassword(e.target.value)}
+                    className="w-full rounded-lg border border-white/15 bg-[#061015] px-4 py-2 text-xs text-white focus:border-rose-400 focus:outline-none"
+                  />
                   <button
                     type="submit"
                     disabled={mfaBusy}

@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import prisma from "@/lib/prisma";
 import { HERO_SLIDES } from "@/data/hero-slides";
+import { sanitizeRichHtml } from "@/lib/html-sanitize";
 import { normalizeReviewSource } from "@/lib/review-utils";
 import {
   parseCustomSections,
@@ -15,6 +16,7 @@ import type {
   HeroSlideDTO,
   JournalPostDTO,
   LegalDocumentDTO,
+  NavSearchDocsDTO,
   NavTripDTO,
   PageSeoDTO,
   SiteSettingDTO,
@@ -81,6 +83,14 @@ function parseHeroSlides(raw: unknown): HeroSlideDTO[] {
       mapX: typeof r.mapX === "number" ? r.mapX : undefined,
       mapY: typeof r.mapY === "number" ? r.mapY : undefined,
       skyTone: r.skyTone === "dark" ? "dark" : "light",
+      objectPosition:
+        typeof r.objectPosition === "string" && r.objectPosition.trim()
+          ? r.objectPosition.trim()
+          : undefined,
+      mobileObjectPosition:
+        typeof r.mobileObjectPosition === "string" && r.mobileObjectPosition.trim()
+          ? r.mobileObjectPosition.trim()
+          : undefined,
     });
   }
   return parsed.length > 0 ? parsed : HERO_SLIDES;
@@ -387,7 +397,14 @@ export async function getDestinationTaxonomy(): Promise<DestinationTaxonomyDTO> 
     }),
   ]);
 
-  return { countries, categories, regions };
+  return {
+    countries,
+    categories,
+    regions: regions.map((r) => ({
+      ...r,
+      seoContent: r.seoContent ? sanitizeRichHtml(r.seoContent) : "",
+    })),
+  };
 }
 
 export async function getPublishedTrips(): Promise<TripDTO[]> {
@@ -430,7 +447,7 @@ export async function getRegionBySlug(slug: string) {
   cacheLife("hours");
   cacheTag("taxonomy", `region-${slug}`);
 
-  return prisma.destinationRegion.findFirst({
+  const row = await prisma.destinationRegion.findFirst({
     where: { slug, isActive: true },
     include: {
       country: {
@@ -438,6 +455,11 @@ export async function getRegionBySlug(slug: string) {
       },
     },
   });
+  if (!row) return null;
+  return {
+    ...row,
+    seoContent: row.seoContent ? sanitizeRichHtml(row.seoContent) : "",
+  };
 }
 
 export async function getCategoryBySlug(slug: string) {
@@ -502,7 +524,9 @@ export async function getNavTrips(): Promise<NavTripDTO[]> {
       image: true,
       days: true,
       maxAltitude: true,
+      difficulty: true,
       price: true,
+      priceUsd: true,
     },
   });
 }
@@ -735,6 +759,40 @@ export async function getExpeditionObjectives(): Promise<
     image: o.image,
     icon: o.icon,
   }));
+}
+
+export async function getNavSearchDocs(): Promise<NavSearchDocsDTO> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("journal", "guides");
+
+  const [guides, journal] = await Promise.all([
+    prisma.travelGuide.findMany({
+      where: { isPublished: true },
+      select: {
+        slug: true,
+        title: true,
+        subtitle: true,
+        location: true,
+        focusKeyword: true,
+      },
+      orderBy: { updatedAt: "desc" },
+      take: 40,
+    }),
+    prisma.journalPost.findMany({
+      where: { isPublished: true },
+      select: {
+        slug: true,
+        title: true,
+        category: true,
+        readingTimeMin: true,
+      },
+      orderBy: [{ isFeatured: "desc" }, { publishedAt: "desc" }],
+      take: 40,
+    }),
+  ]);
+
+  return { guides, journal };
 }
 
 export async function getPublishedJournalPosts(): Promise<JournalPostDTO[]> {

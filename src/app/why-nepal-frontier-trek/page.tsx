@@ -61,7 +61,7 @@ export default function WhyNepalFrontierTrekPage() {
         ])}
       />
 
-      <main className="min-h-screen bg-[#fcfbf9] text-[#102019]">
+      <div className="min-h-screen bg-[#fcfbf9] text-[#102019]">
         <CompanyPageHero
           eyebrow="The Nepal Frontier Difference · Thamel, Kathmandu"
           title="Why Nepal Frontier Trek"
@@ -111,7 +111,7 @@ export default function WhyNepalFrontierTrekPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </>
   );
 }

@@ -39,7 +39,8 @@ export async function POST(request: Request) {
     `admin_login_ip:${ipAddress}`,
     15,
     15 * 60 * 1000,
-    15 * 60 * 1000
+    15 * 60 * 1000,
+    { failClosed: true }
   );
   if (!ipLimit.allowed) {
     return NextResponse.json(

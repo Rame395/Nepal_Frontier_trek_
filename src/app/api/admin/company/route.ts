@@ -52,6 +52,8 @@ const heroSlideSchema = z.object({
   mapX: z.number().min(0).max(1000).optional(),
   mapY: z.number().min(0).max(592).optional(),
   skyTone: z.enum(["light", "dark"]).optional().default("light"),
+  objectPosition: optionalText(),
+  mobileObjectPosition: optionalText(),
 });
 
 const companyPatchSchema = z.object({
@@ -80,7 +82,7 @@ const companyPatchSchema = z.object({
 });
 
 export async function GET(request: Request) {
-  const auth = await requireAdminApi(request, { permission: "seo:write" });
+  const auth = await requireAdminApi(request, { permission: "settings:write" });
   if (!auth.ok) return auth.response;
 
   const settings = await getAdminSiteSettings();
@@ -88,7 +90,7 @@ export async function GET(request: Request) {
 }
 
 export async function PATCH(request: Request) {
-  const auth = await requireAdminApi(request, { permission: "seo:write" });
+  const auth = await requireAdminApi(request, { permission: "settings:write" });
   if (!auth.ok) return auth.response;
 
   try {

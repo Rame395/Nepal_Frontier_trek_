@@ -62,9 +62,15 @@ export async function POST(request: Request) {
     }
 
     const data = parsed.data;
-    const trip = await prisma.trip.findFirst({
-      where: { slug: data.tripSlug, isPublished: true },
-    });
+    const [trip, siteSetting] = await Promise.all([
+      prisma.trip.findFirst({
+        where: { slug: data.tripSlug, isPublished: true },
+      }),
+      prisma.siteSetting.findUnique({
+        where: { id: "default" },
+        select: { usdExchangeRate: true },
+      }),
+    ]);
 
     if (!trip) {
       return NextResponse.json(
@@ -108,11 +114,13 @@ export async function POST(request: Request) {
     }
 
     const tierPricing = resolveTierPrice(trip.price, tiers, travellers);
+    const exchangeRate = siteSetting?.usdExchangeRate;
     const pricePerPerson = departureRecord?.priceOverride
-      ? nprToUsd(departureRecord.priceOverride)
+      ? nprToUsd(departureRecord.priceOverride, null, exchangeRate)
       : nprToUsd(
           tierPricing.price,
-          tierPricing.priceUsd ?? (tierPricing.matchedTier ? null : trip.priceUsd)
+          tierPricing.priceUsd ?? (tierPricing.matchedTier ? null : trip.priceUsd),
+          exchangeRate
         );
     const totalAmount = pricePerPerson * travellers;
 
@@ -127,11 +135,16 @@ export async function POST(request: Request) {
     const result = await prisma.$transaction(async (tx) => {
       const existingCustomer = await tx.customer.findUnique({
         where: { email: emailNormalized },
+        include: { oauthAccounts: { select: { id: true }, take: 1 } },
       });
 
       const isProtectedAccount =
-        Boolean(existingCustomer?.passwordHash) &&
-        loggedIn?.customer.id !== existingCustomer?.id;
+        Boolean(
+          existingCustomer &&
+            (existingCustomer.passwordHash ||
+              existingCustomer.emailVerifiedAt ||
+              existingCustomer.oauthAccounts.length > 0)
+        ) && loggedIn?.customer.id !== existingCustomer?.id;
 
       const customer = existingCustomer
         ? isProtectedAccount
@@ -180,9 +193,15 @@ export async function POST(request: Request) {
       });
 
       if (departureRecord) {
-        const freshDeparture = await tx.tripDeparture.findUnique({
-          where: { id: departureRecord.id },
-        });
+        const lockedRows = await tx.$queryRaw<
+          Array<{
+            id: string;
+            seatsTotal: number;
+            seatsBooked: number;
+            status: string;
+          }>
+        >`SELECT id, "seatsTotal", "seatsBooked", status::text AS status FROM "TripDeparture" WHERE id = ${departureRecord.id} FOR UPDATE`;
+        const freshDeparture = lockedRows[0];
         if (!freshDeparture || freshDeparture.status === "CANCELLED") {
           throw new Error("DEPARTURE_UNAVAILABLE");
         }
@@ -196,7 +215,12 @@ export async function POST(request: Request) {
             ? "SOLD_OUT"
             : remaining <= 2 && freshDeparture.status === "OPEN"
             ? "LIMITED"
-            : freshDeparture.status;
+            : freshDeparture.status === "OPEN" ||
+              freshDeparture.status === "LIMITED" ||
+              freshDeparture.status === "GUARANTEED" ||
+              freshDeparture.status === "SOLD_OUT"
+            ? freshDeparture.status
+            : "OPEN";
 
         await tx.tripDeparture.update({
           where: { id: freshDeparture.id },

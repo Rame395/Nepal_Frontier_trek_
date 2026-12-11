@@ -89,7 +89,7 @@ export default async function LegalDocumentsPage() {
         ])}
       />
 
-      <main className="min-h-screen bg-[#fcfbf9] text-[#102019]">
+      <div className="min-h-screen bg-[#fcfbf9] text-[#102019]">
         <CompanyPageHero
           eyebrow="Government Authorized · Nepal"
           title="Legal Documents & Official Accreditations"
@@ -154,7 +154,7 @@ export default async function LegalDocumentsPage() {
             </div>
           </section>
         </div>
-      </main>
+      </div>
     </>
   );
 }

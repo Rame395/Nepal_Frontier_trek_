@@ -130,7 +130,7 @@ export default async function AboutPage() {
         ])}
       />
 
-      <main className="min-h-screen bg-[#fcfbf9] text-[#102019] selection:bg-[#f7841e]/15 selection:text-[#102019]">
+      <div className="min-h-screen bg-[#fcfbf9] text-[#102019] selection:bg-[#f7841e]/15 selection:text-[#102019]">
         {/* 1. ARCHITECTURAL SPLIT HERO */}
         <CompanyPageHero
           eyebrow="Our Heritage · Kathmandu, Nepal"
@@ -463,7 +463,7 @@ export default async function AboutPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </>
   );
 }

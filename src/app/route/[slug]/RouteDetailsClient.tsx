@@ -54,13 +54,31 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
     return () => observer.disconnect();
   }, []);
 
+  const targetWindowOptions = Array.from(
+    new Set([
+      trek.seasonLabel || "Next Upcoming Season",
+      "Autumn (Sept – Nov)",
+      "Spring (Mar – May)",
+      "Private Custom Dates",
+    ])
+  );
   const [website, setWebsite] = useState("");
   const [bookingForm, setBookingForm] = useState({
     name: "",
     email: "",
     partySize: "1",
-    date: "October 2026",
+    date: targetWindowOptions[0],
   });
+
+  const elevAreaPath =
+    trek.elevationPoints?.svgPath?.trim() ||
+    "M 0 36 Q 80 30, 160 18 T 260 6 L 300 14 L 300 40 L 0 40 Z";
+  const elevStrokePath = elevAreaPath.replace(
+    /\s*L\s*300\s+40\s+L\s*0\s+40\s*Z\s*$/i,
+    ""
+  );
+  const peakX = Math.min(290, Math.max(20, trek.elevationPoints?.peakCoords?.x ?? 260));
+  const peakY = Math.min(34, Math.max(4, trek.elevationPoints?.peakCoords?.y ?? 6));
 
   const handleBookingSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -119,8 +137,7 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
           <div
             className="absolute inset-0 bg-cover bg-center"
             style={{
-              backgroundImage:
-                "url('https://lh3.googleusercontent.com/aida-public/AB6AXuAvbh81Kb4cHxfDPx8Q6qDcmK7Z7leetLPcy-ZKb49BGn7c8lr1_YHa9Al7kXw7eLIUMGjvPlmvOYe2aWgRy3ooNzwmyy9yEG30f6y1DyP0NOEMLbQlPImhQoGEPIfk7V-ueagbmUktx54dysOH-QcE5Ch0Em2eRY1tBxDoz_lJexCmB0HM_WGMlv_sxC_1jJ_r5zG4b8Fsaf1FbAdbAEwsYk6tZNSFc9hSp3TzV1M')",
+              backgroundImage: `url('${trek.image || "/images/trips/everest.jpg"}')`,
             }}
           ></div>
           <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/60 to-transparent"></div>
@@ -195,10 +212,10 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                   </div>
                   <div className="flex flex-col pl-4 border-l border-outline-variant/30">
                     <span className="font-display-md text-display-md text-primary leading-none">
-                      124
+                      {trek.duration}
                     </span>
                     <span className="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mt-2">
-                      Kilometers
+                      Days Route
                     </span>
                   </div>
                 </div>
@@ -233,10 +250,10 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
               </div>
               <div className="flex items-center justify-between text-on-surface-variant pt-2">
                 <span className="font-label-sm text-label-sm text-primary font-semibold">
-                  +14% vs avg
+                  {trek.difficulty}
                 </span>
-                <span className="font-label-sm text-label-sm">
-                  route peak · of 8,848 m
+                <span className="font-label-sm text-label-sm truncate max-w-[140px] text-right">
+                  {trek.highestPointName}
                 </span>
               </div>
             </div>
@@ -245,7 +262,7 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
             <div className="p-6 rounded-DEFAULT bg-surface-container-lowest shadow-sm flex flex-col justify-between border border-outline-variant/20">
               <div className="flex items-center justify-between text-on-surface-variant">
                 <span className="font-label-md text-label-md uppercase tracking-wider">
-                  Walking Distance
+                  Expedition Span
                 </span>
                 <Route
                   className="h-[18px] w-[18px] shrink-0 text-primary"
@@ -254,18 +271,18 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
               </div>
               <div className="my-3">
                 <span className="font-display-md text-display-md text-on-surface">
-                  124
+                  {trek.duration}
                 </span>
                 <span className="font-body-md text-body-md text-on-surface-variant ml-1">
-                  km
+                  days
                 </span>
               </div>
               <div className="flex items-center justify-between text-on-surface-variant pt-2">
                 <span className="font-label-sm text-label-sm text-tertiary font-semibold">
-                  -3 km deviation
+                  {trek.difficulty}
                 </span>
                 <span className="font-label-sm text-label-sm">
-                  total track · of 130 km
+                  {trek.startPoint}
                 </span>
               </div>
             </div>
@@ -274,7 +291,7 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
             <div className="p-6 rounded-DEFAULT bg-surface-container-lowest shadow-sm flex flex-col justify-between border border-outline-variant/20">
               <div className="flex items-center justify-between text-on-surface-variant">
                 <span className="font-label-md text-label-md uppercase tracking-wider">
-                  Daily Average
+                  Operating Window
                 </span>
                 <Clock
                   className="h-[18px] w-[18px] shrink-0 text-primary"
@@ -282,19 +299,16 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                 />
               </div>
               <div className="my-3">
-                <span className="font-display-md text-display-md text-on-surface">
-                  8.8
-                </span>
-                <span className="font-body-md text-body-md text-on-surface-variant ml-1">
-                  km/day
+                <span className="font-display-md text-display-md text-on-surface text-xl sm:text-2xl">
+                  {trek.seasonLabel}
                 </span>
               </div>
               <div className="flex items-center justify-between text-on-surface-variant pt-2">
                 <span className="font-label-sm text-label-sm text-primary font-semibold">
-                  +1.2 km pace
+                  {trek.statusBadge}
                 </span>
                 <span className="font-label-sm text-label-sm">
-                  per stage · of 10 km
+                  {trek.region}
                 </span>
               </div>
             </div>
@@ -303,7 +317,7 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
             <div className="p-6 rounded-DEFAULT bg-surface-container-lowest shadow-sm flex flex-col justify-between border border-outline-variant/20">
               <div className="flex items-center justify-between text-on-surface-variant">
                 <span className="font-label-md text-label-md uppercase tracking-wider">
-                  Ascent Total
+                  High Point
                 </span>
                 <TrendingUp
                   className="h-[18px] w-[18px] shrink-0 text-tertiary"
@@ -311,19 +325,16 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                 />
               </div>
               <div className="my-3">
-                <span className="font-display-md text-display-md text-on-surface">
-                  6,420
-                </span>
-                <span className="font-body-md text-body-md text-on-surface-variant ml-1">
-                  m
+                <span className="font-display-md text-display-md text-on-surface text-xl sm:text-2xl">
+                  {trek.highestPointName}
                 </span>
               </div>
               <div className="flex items-center justify-between text-on-surface-variant pt-2">
                 <span className="font-label-sm text-label-sm text-primary font-semibold">
-                  +5% vs plan
+                  {trek.range}
                 </span>
                 <span className="font-label-sm text-label-sm">
-                  cumulative · of 6,500 m
+                  {trek.district}
                 </span>
               </div>
             </div>
@@ -368,7 +379,7 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                     Profile Analysis
                   </p>
                   <h3 className="font-headline-sm text-headline-sm text-on-surface mt-1">
-                    Trailhead to Kala Patthar Summit
+                    {trek.elevationPoints.start} to {trek.elevationPoints.peak || trek.highestPointName}
                   </h3>
                 </div>
                 <span className="font-label-sm text-label-sm uppercase tracking-widest px-3 py-1 bg-surface-container text-primary rounded-full">
@@ -381,7 +392,7 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                 <svg
                   className="w-full h-full overflow-visible"
                   preserveAspectRatio="none"
-                  viewBox="0 0 800 240"
+                  viewBox="0 0 300 44"
                 >
                   <defs>
                     <linearGradient
@@ -405,129 +416,136 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                   </defs>
 
                   {/* Grid Lines */}
-                  <line
-                    stroke="#bec8cb"
-                    strokeDasharray="4 4"
-                    strokeOpacity="0.3"
-                    x1="0"
-                    x2="800"
-                    y1="40"
-                    y2="40"
-                  ></line>
-                  <line
-                    stroke="#bec8cb"
-                    strokeDasharray="4 4"
-                    strokeOpacity="0.3"
-                    x1="0"
-                    x2="800"
-                    y1="100"
-                    y2="100"
-                  ></line>
-                  <line
-                    stroke="#bec8cb"
-                    strokeDasharray="4 4"
-                    strokeOpacity="0.3"
-                    x1="0"
-                    x2="800"
-                    y1="160"
-                    y2="160"
-                  ></line>
+                  {[10, 20, 30].map((yPos) => (
+                    <line
+                      key={yPos}
+                      stroke="#bec8cb"
+                      strokeDasharray="4 4"
+                      strokeOpacity="0.35"
+                      vectorEffect="non-scaling-stroke"
+                      x1="0"
+                      x2="300"
+                      y1={yPos}
+                      y2={yPos}
+                    ></line>
+                  ))}
                   <line
                     stroke="#bec8cb"
                     strokeOpacity="0.5"
+                    vectorEffect="non-scaling-stroke"
                     x1="0"
-                    x2="800"
-                    y1="210"
-                    y2="210"
+                    x2="300"
+                    y1="40"
+                    y2="40"
                   ></line>
 
                   {/* Elevation Area Fill */}
-                  <polygon
+                  <path
                     fill="url(#elevationGradDetail)"
-                    points="0,210 0,195 120,180 230,140 340,142 450,115 560,90 670,55 740,25 800,210"
-                  ></polygon>
+                    d={elevAreaPath}
+                  ></path>
 
                   {/* Elevation Line */}
-                  <polyline
+                  <path
                     fill="none"
-                    points="0,195 120,180 230,140 340,142 450,115 560,90 670,55 740,25"
+                    d={elevStrokePath}
                     stroke="#00515b"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="2.5"
-                    strokeDasharray="1200"
-                    strokeDashoffset={elevInView ? "0" : "1200"}
+                    vectorEffect="non-scaling-stroke"
+                    strokeDasharray="500"
+                    strokeDashoffset={elevInView ? "0" : "500"}
                     style={{
                       transition:
                         "stroke-dashoffset 1.6s cubic-bezier(0.16, 1, 0.3, 1)",
                     }}
-                  ></polyline>
+                  ></path>
 
                   {/* Interactive Nodes */}
                   <circle
-                    cx="0"
-                    cy="195"
+                    cx="6"
+                    cy="36"
                     fill="#ffffff"
-                    r="4"
+                    r="2.2"
                     stroke="#00515b"
-                    strokeWidth="2.5"
+                    strokeWidth="2"
+                    vectorEffect="non-scaling-stroke"
+                    className="cursor-pointer"
+                    onClick={() =>
+                      setActiveWaypoint(
+                        `${trek.elevationPoints.start} · ${trek.startPoint}`
+                      )
+                    }
                   ></circle>
                   <circle
-                    cx="230"
-                    cy="140"
+                    cx={Math.round(peakX * 0.55)}
+                    cy={Math.min(32, Math.max(12, Math.round((36 + peakY) / 2)))}
                     fill="#feb968"
-                    r="6"
+                    r="2.8"
                     stroke="#6a3f00"
-                    strokeWidth="2.5"
-                    className="cursor-pointer hover:scale-125"
-                    onClick={() => setActiveWaypoint("Namche Bazaar (3,440 m)")}
+                    strokeWidth="2"
+                    vectorEffect="non-scaling-stroke"
+                    className="cursor-pointer"
+                    onClick={() =>
+                      setActiveWaypoint(
+                        `${trek.elevationPoints.mid} · ${trek.range}`
+                      )
+                    }
                   ></circle>
                   <circle
-                    cx="450"
-                    cy="115"
-                    fill="#ffffff"
-                    r="4"
-                    stroke="#00515b"
-                    strokeWidth="2.5"
-                  ></circle>
-                  <circle
-                    cx="560"
-                    cy="90"
-                    fill="#feb968"
-                    r="6"
-                    stroke="#6a3f00"
-                    strokeWidth="2.5"
-                    className="cursor-pointer hover:scale-125"
-                    onClick={() => setActiveWaypoint("Dingboche (4,410 m)")}
-                  ></circle>
-                  <circle
-                    cx="670"
-                    cy="55"
-                    fill="#ffffff"
-                    r="4"
-                    stroke="#00515b"
-                    strokeWidth="2.5"
-                  ></circle>
-                  <circle
-                    cx="740"
-                    cy="25"
+                    cx={peakX}
+                    cy={peakY}
                     fill="#00515b"
-                    r="5"
+                    r="3"
                     stroke="#ffffff"
                     strokeWidth="2"
-                    className="cursor-pointer hover:scale-125"
-                    onClick={() => setActiveWaypoint("Kala Patthar (5,545 m)")}
+                    vectorEffect="non-scaling-stroke"
+                    className="cursor-pointer"
+                    onClick={() =>
+                      setActiveWaypoint(
+                        `${trek.elevationPoints.peak} (${trek.highestPoint.toLocaleString()} m)`
+                      )
+                    }
                   ></circle>
                 </svg>
               </div>
 
               {/* X-Axis Labels */}
-              <div className="grid grid-cols-5 text-on-surface-variant font-label-sm text-label-sm pt-4 mt-2">
-                <div>Lukla (2,846 m)</div>
-                <div className="text-center">Namche (3,440 m)</div>
-                <div className="text-center">Tengboche (3,867 m)</div>
-                <div className="text-center">Dingboche (4,410 m)</div>
-                <div className="text-right">Gorak Shep (5,164 m)</div>
+              <div className="grid grid-cols-3 text-on-surface-variant font-label-sm text-label-sm pt-4 mt-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveWaypoint(
+                      `${trek.elevationPoints.start} · ${trek.startPoint}`
+                    )
+                  }
+                  className="text-left hover:text-primary transition-colors cursor-pointer"
+                >
+                  {trek.elevationPoints.start}
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveWaypoint(
+                      `${trek.elevationPoints.mid} · ${trek.range}`
+                    )
+                  }
+                  className="text-center hover:text-primary transition-colors cursor-pointer"
+                >
+                  {trek.elevationPoints.mid}
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveWaypoint(
+                      `${trek.elevationPoints.peak} (${trek.highestPoint.toLocaleString()} m)`
+                    )
+                  }
+                  className="text-right hover:text-primary transition-colors cursor-pointer"
+                >
+                  {trek.elevationPoints.peak}
+                </button>
               </div>
 
               {activeWaypoint && (
@@ -545,101 +563,71 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
               )}
             </div>
 
-            {/* 3 Primary Altitude Stops Cards */}
+            {/* 3 Primary Route Waypoint Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4" id="itinerary">
-              {/* Stop 1 */}
               <div className="bg-surface-container-low p-5 rounded-DEFAULT shadow-sm flex flex-col justify-between group hover:bg-surface-container transition-colors border border-outline-variant/20">
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-label-sm text-label-sm uppercase tracking-wider text-tertiary font-semibold">
-                      Stage 03–04
+                      Trailhead
                     </span>
                     <span className="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
-                      Rest Stage
+                      Start Stage
                     </span>
                   </div>
                   <h4 className="font-headline-sm text-headline-sm text-on-surface leading-tight">
-                    Namche Bazaar
+                    {trek.elevationPoints.start}
                   </h4>
                   <p className="font-label-sm text-label-sm uppercase tracking-widest text-primary mt-1">
-                    Acclimatization Stop
+                    {trek.startPoint}
                   </p>
                   <p className="font-body-sm text-body-sm text-on-surface-variant mt-3 leading-relaxed">
-                    Crucial physiological stabilization stop. Acclimatization
-                    hike to Everest View Hotel &amp; Khumjung.
+                    Route briefing, permit check, and gradual valley entry through {trek.region}.
                   </p>
-                </div>
-                <div className="mt-4 pt-3 flex items-baseline justify-between border-t border-outline-variant/15">
-                  <span className="font-display-md text-display-md text-primary">
-                    3,440
-                  </span>
-                  <span className="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">
-                    Meters Alt
-                  </span>
                 </div>
               </div>
 
-              {/* Stop 2 */}
               <div className="bg-surface-container-low p-5 rounded-DEFAULT shadow-sm flex flex-col justify-between group hover:bg-surface-container transition-colors border border-outline-variant/20">
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">
-                      Stage 05
+                      Mid-Route
                     </span>
                     <span className="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">
-                      Sacred Ridge
+                      Acclimatization
                     </span>
                   </div>
                   <h4 className="font-headline-sm text-headline-sm text-on-surface leading-tight">
-                    Tengboche Ridge
+                    {trek.elevationPoints.mid}
                   </h4>
                   <p className="font-label-sm text-label-sm uppercase tracking-widest text-primary mt-1">
-                    Monastery Ridge
+                    {trek.range}
                   </p>
                   <p className="font-body-sm text-body-sm text-on-surface-variant mt-3 leading-relaxed">
-                    Historic high Gompa surrounded by dwarf firs, rhododendrons,
-                    and unhindered vistas of Ama Dablam.
+                    Progressive altitude gain with structured hydration and oximeter monitoring.
                   </p>
-                </div>
-                <div className="mt-4 pt-3 flex items-baseline justify-between border-t border-outline-variant/15">
-                  <span className="font-display-md text-display-md text-primary">
-                    3,867
-                  </span>
-                  <span className="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">
-                    Meters Alt
-                  </span>
                 </div>
               </div>
 
-              {/* Stop 3 */}
               <div className="bg-surface-container-low p-5 rounded-DEFAULT shadow-sm flex flex-col justify-between group hover:bg-surface-container transition-colors border border-outline-variant/20">
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">
-                      Stage 08
+                      High Point
                     </span>
                     <span className="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">
                       Alpine Apex
                     </span>
                   </div>
                   <h4 className="font-headline-sm text-headline-sm text-on-surface leading-tight">
-                    Gorak Shep
+                    {trek.elevationPoints.peak}
                   </h4>
                   <p className="font-label-sm text-label-sm uppercase tracking-widest text-primary mt-1">
-                    Final Base Settlement
+                    {trek.highestPoint.toLocaleString()} m
                   </p>
                   <p className="font-body-sm text-body-sm text-on-surface-variant mt-3 leading-relaxed">
-                    Frozen sandy lakebed beneath Kala Patthar and Nuptse moraine;
-                    staging ground for Everest Base Camp.
+                    {trek.description}
                   </p>
-                </div>
-                <div className="mt-4 pt-3 flex items-baseline justify-between border-t border-outline-variant/15">
-                  <span className="font-display-md text-display-md text-primary">
-                    5,164
-                  </span>
-                  <span className="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">
-                    Meters Alt
-                  </span>
                 </div>
               </div>
             </div>
@@ -662,8 +650,7 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
               <div
                 className="w-full h-72 rounded-DEFAULT bg-cover bg-center overflow-hidden relative shadow-inner"
                 style={{
-                  backgroundImage:
-                    "url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0tFDj2kdqEXaLc-6vwJbhPPdkKmU5rtjwnwIrNgpjAT-d_snMR3Khl1K35PaRpUrnSZk8kIGyYpFXyD9YeFoWe86mgRRF0t2CweIW_lHQTJmAtIFnSN3qaLC6oWM2NeN-8dwrnF08bqtnUoxJEcTbMTh9e_1mW4-bhAEeTT1drqin-7hjLfCWKRE0pIXxM1ptnY9gxmYWLNbTiUo5jCwzeqtniON55ljVjvV69EY')",
+                  backgroundImage: `url('${trek.image || "/images/trips/langtang.jpg"}')`,
                 }}
               >
                 <div className="absolute bottom-3 left-3 bg-surface/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-sm flex items-center gap-2">
@@ -672,25 +659,29 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                     aria-hidden="true"
                   />
                   <span className="font-label-sm text-label-sm text-on-surface font-medium">
-                    Khumbu Moraine Grid
+                    {trek.region} · {trek.district}
                   </span>
                 </div>
               </div>
 
               <div className="mt-4 space-y-2">
                 <div className="flex justify-between items-center text-body-sm text-on-surface-variant">
-                  <span>Magnetic Declination</span>
-                  <span className="text-on-surface font-medium">0°12&apos; W</span>
-                </div>
-                <div className="flex justify-between items-center text-body-sm text-on-surface-variant">
-                  <span>Trail Moraine Composition</span>
+                  <span>Mountain Massif</span>
                   <span className="text-on-surface font-medium">
-                    Granite Gneiss / Ice
+                    {trek.range}
                   </span>
                 </div>
                 <div className="flex justify-between items-center text-body-sm text-on-surface-variant">
-                  <span>Average Resting O₂ Saturation</span>
-                  <span className="text-on-surface font-medium">78% - 82%</span>
+                  <span>Permit Jurisdiction</span>
+                  <span className="text-on-surface font-medium">
+                    {trek.district}
+                  </span>
+                </div>
+                <div className="flex justify-between items-center text-body-sm text-on-surface-variant">
+                  <span>Route Classification</span>
+                  <span className="text-on-surface font-medium">
+                    {trek.statusBadge}
+                  </span>
                 </div>
               </div>
             </div>
@@ -699,21 +690,21 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
             <div className="bg-surface-container-low p-5 rounded-DEFAULT shadow-sm flex items-center gap-4 border border-outline-variant/20">
               <SafeImage
                 className="w-20 h-20 rounded-DEFAULT object-cover shadow-sm shrink-0"
-                alt="Mani Stone Trail"
+                alt={trek.name}
                 width={80}
                 height={80}
                 sizes="80px"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA70EGZ9NDO--OG1BeBOsjzDh98eRe3G_aP4ZL68f6h5eQLRixILpy9sCg3tT67wBKHuF7pmjI5MR_0IoEZuIVaHeKHv6hkQBSdLGpIm4Zwj6MNzb90dNYV7yRHhZSNz6Y-0l6avhigjCm790Wju0EuhXMCupShLWNwsPJKhW6QvHiwOvEoPqSPUJx-NR1w3BnBbv-X4ksIPXuuKd8XkDV5b0Yy0G6t_ovOj3ogj_I"
+                src={trek.image || "/images/trips/langtang.jpg"}
               />
               <div className="flex flex-col">
                 <span className="font-label-sm text-label-sm uppercase tracking-wider text-tertiary font-semibold">
-                  Field Archive #441
+                  Route Code · {trek.code}
                 </span>
                 <span className="font-headline-sm text-headline-sm text-on-surface">
-                  Mani Stone Trail
+                  {trek.elevationPoints.mid}
                 </span>
                 <span className="font-body-sm text-body-sm text-on-surface-variant mt-1">
-                  Sacred carvings circumambulated clockwise at 3,800m.
+                  Key acclimatization corridor in {trek.region}.
                 </span>
               </div>
             </div>
@@ -735,7 +726,7 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                   Expedition Parameters
                 </h3>
                 <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">
-                  Verified against the 2026 Sagarmatha Alpine Registry.
+                  Verified by Nepal Frontier Treks {trek.region} Field Operations.
                 </p>
               </div>
 
@@ -778,7 +769,7 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                     Difficulty
                   </span>
                   <span className="font-label-lg text-label-lg font-semibold text-on-surface">
-                    {trek.difficulty} Alpine
+                    {trek.difficulty}
                   </span>
                 </div>
 
@@ -806,7 +797,7 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                     Permits Required
                   </span>
                   <span className="font-label-lg text-label-lg font-semibold text-on-surface text-right">
-                    TIMS &amp; Sagarmatha NP
+                    {trek.district} &amp; TIMS
                   </span>
                 </div>
 
@@ -864,17 +855,14 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                   Route Architecture &amp; Acclimatization
                 </h3>
                 <p className="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-6">
-                  The traverse follows traditional trading paths before climbing
-                  onto lateral moraines beneath Nuptse and Everest.
-                  Acclimatization days at Namche Bazaar and Dingboche are built
-                  into the schedule to match physiological ascent guidelines.
+                  {trek.description}
                 </p>
                 <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-8">
-                  Ascending too rapidly in the Dudh Koshi gorge triggers
-                  hypobaric hypoxia. We regulate vertical elevation gain strictly
-                  to no more than 400 to 500 meters per day once above the tree
-                  line at Tengboche, pairing every significant push with active
-                  afternoon recovery circuits.
+                  Across this {trek.duration}-day {trek.region} traverse toward{" "}
+                  {trek.highestPointName} ({trek.highestPoint.toLocaleString()} m),
+                  daily elevation gain is paced deliberately around intermediate
+                  checkpoints such as {trek.elevationPoints.mid} with active
+                  recovery and pulse-oximeter checks.
                 </p>
 
                 {/* 3 Bullet points */}
@@ -891,9 +879,9 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                         Standard Emergency Evacuation
                       </span>
                       <span className="font-body-md text-body-md text-on-surface-variant mt-0.5">
-                        Emergency evacuation insurance included standard on all
-                        departures, backed by high-altitude helicopter rescue
-                        standby in Lukla and Kathmandu.
+                        Emergency evacuation coordination on all departures, backed
+                        by high-altitude helicopter rescue standby serving{" "}
+                        {trek.region} and Kathmandu.
                       </span>
                     </div>
                   </div>
@@ -930,8 +918,8 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                       </span>
                       <span className="font-body-md text-body-md text-on-surface-variant mt-0.5">
                         Permits, lodge bookings, and porter logistics fully
-                        managed with fair Sherpa wage guarantees and 20kg porter
-                        load caps.
+                        managed with fair guide and porter wage guarantees and
+                        20kg load caps.
                       </span>
                     </div>
                   </div>
@@ -981,14 +969,14 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                     Regulatory &amp; Park Conservancies
                   </span>
                   <span className="font-body-sm text-body-sm text-on-surface-variant">
-                    Sagarmatha Entry, Khumbu Pasang Lhamu Permit &amp; TIMS
+                    {trek.district} Entry &amp; Conservation Permits
                   </span>
                 </div>
                 <div className="col-span-3 text-center font-label-sm text-label-sm uppercase text-primary font-medium">
                   Included
                 </div>
                 <div className="col-span-3 text-right font-headline-sm text-headline-sm">
-                  $135
+                  ${Math.round(trek.priceFrom * 0.1).toLocaleString("en-US")}
                 </div>
               </div>
 
@@ -999,15 +987,14 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                     Tea House Lodging &amp; Daily Board
                   </span>
                   <span className="font-body-sm text-body-sm text-on-surface-variant">
-                    13 nights private twin rooms &amp; 3 full daily meals +
-                    boiled water
+                    {Math.max(1, trek.duration - 1)} nights private twin rooms &amp; daily meals
                   </span>
                 </div>
                 <div className="col-span-3 text-center font-label-sm text-label-sm uppercase text-primary font-medium">
                   Included
                 </div>
                 <div className="col-span-3 text-right font-headline-sm text-headline-sm">
-                  $535
+                  ${Math.round(trek.priceFrom * 0.39).toLocaleString("en-US")}
                 </div>
               </div>
 
@@ -1018,14 +1005,14 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                     Sherpa Team &amp; Head Mountain Guide
                   </span>
                   <span className="font-body-sm text-body-sm text-on-surface-variant">
-                    Lead UIAGM guide, assistant guide, and insured porter support
+                    Certified lead guide, assistant guide, and insured porter support
                   </span>
                 </div>
                 <div className="col-span-3 text-center font-label-sm text-label-sm uppercase text-primary font-medium">
                   Included
                 </div>
                 <div className="col-span-3 text-right font-headline-sm text-headline-sm">
-                  $415
+                  ${Math.round(trek.priceFrom * 0.3).toLocaleString("en-US")}
                 </div>
               </div>
 
@@ -1036,14 +1023,14 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                     Medical Evacuation &amp; Satellite Ops
                   </span>
                   <span className="font-body-sm text-body-sm text-on-surface-variant">
-                    Garmin inReach SOS link, Gamow hyperbaric bag, O₂ canisters
+                    First-aid kit, pulse oximeter, and emergency coordination
                   </span>
                 </div>
                 <div className="col-span-3 text-center font-label-sm text-label-sm uppercase text-primary font-medium">
                   Included
                 </div>
                 <div className="col-span-3 text-right font-headline-sm text-headline-sm">
-                  $180
+                  ${Math.round(trek.priceFrom * 0.13).toLocaleString("en-US")}
                 </div>
               </div>
 
@@ -1051,17 +1038,17 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
               <div className="grid grid-cols-12 items-center py-2 text-on-surface font-body-md text-body-md">
                 <div className="col-span-6 flex flex-col">
                   <span className="font-semibold text-on-surface">
-                    Domestic Flights (Kathmandu ↔ Lukla)
+                    Trailhead Transfers &amp; Support
                   </span>
                   <span className="font-body-sm text-body-sm text-on-surface-variant">
-                    Twin Otter round-trip transfers with 15kg baggage allowance
+                    Round-trip transfers to {trek.startPoint}
                   </span>
                 </div>
                 <div className="col-span-3 text-center font-label-sm text-label-sm uppercase text-primary font-medium">
                   Included
                 </div>
                 <div className="col-span-3 text-right font-headline-sm text-headline-sm">
-                  $110
+                  ${Math.max(0, trek.priceFrom - Math.round(trek.priceFrom * 0.1) - Math.round(trek.priceFrom * 0.39) - Math.round(trek.priceFrom * 0.3) - Math.round(trek.priceFrom * 0.13)).toLocaleString("en-US")}
                 </div>
               </div>
             </div>
@@ -1087,8 +1074,8 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                 </div>
                 <p className="font-body-sm text-body-sm text-on-surface-variant mt-4">
                   Fully refundable up to 30 days prior to departure.
-                  Single-supplement rooms available upon early request in Namche
-                  and Lukla.
+                  Single-supplement rooms available upon early request along the{" "}
+                  {trek.region} route.
                 </p>
               </div>
 
@@ -1104,7 +1091,7 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                   />
                 </button>
                 <p className="font-label-sm text-label-sm text-center text-on-surface-variant">
-                  Next scheduled departure: October 14, 2026 (4 slots remaining)
+                  Best season: {trek.seasonLabel} · Private &amp; small-group departures
                 </p>
               </div>
             </div>
@@ -1206,10 +1193,11 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                         setBookingForm({ ...bookingForm, date: e.target.value })
                       }
                     >
-                      <option value="October 2026">October 2026</option>
-                      <option value="November 2026">November 2026</option>
-                      <option value="March 2027">March 2027</option>
-                      <option value="April 2027">April 2027</option>
+                      {targetWindowOptions.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>

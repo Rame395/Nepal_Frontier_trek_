@@ -21,7 +21,9 @@ export async function POST(request: Request) {
   const rl = await checkRateLimit(
     `admin_mfa_confirm:${ipAddress}:${auth.admin.id}`,
     10,
-    15 * 60 * 1000
+    15 * 60 * 1000,
+    15 * 60 * 1000,
+    { failClosed: true }
   );
   if (!rl.allowed) {
     return NextResponse.json(

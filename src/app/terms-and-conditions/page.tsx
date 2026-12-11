@@ -86,7 +86,7 @@ export default function TermsAndConditionsPage() {
         ])}
       />
 
-      <main className="min-h-screen bg-[#fcfbf9] text-[#102019]">
+      <div className="min-h-screen bg-[#fcfbf9] text-[#102019]">
         <CompanyPageHero
           eyebrow="Company · Booking Agreement"
           title="Terms and Conditions"
@@ -139,7 +139,7 @@ export default function TermsAndConditionsPage() {
             </div>
           </section>
         </div>
-      </main>
+      </div>
     </>
   );
 }

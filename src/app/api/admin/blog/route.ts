@@ -10,7 +10,7 @@ import {
 } from "@/lib/blog-utils";
 
 export async function GET(request: Request) {
-  const auth = await requireAdminApi(request, { permission: "trips:read" });
+  const auth = await requireAdminApi(request, { permission: "journal:write" });
   if (!auth.ok) return auth.response;
 
   try {
@@ -28,7 +28,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const auth = await requireAdminApi(request, { permission: "trips:write" });
+  const auth = await requireAdminApi(request, { permission: "journal:write" });
   if (!auth.ok) return auth.response;
 
   try {

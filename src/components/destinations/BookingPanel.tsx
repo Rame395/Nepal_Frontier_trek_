@@ -97,10 +97,12 @@ export function BookingPanel({
   trip,
   whatsappNumber,
   contactEmail,
+  usdExchangeRate,
 }: {
   trip: TripDTO;
   whatsappNumber?: string;
   contactEmail?: string;
+  usdExchangeRate?: number;
 }) {
   return (
     <BookingPanelInner
@@ -108,6 +110,7 @@ export function BookingPanel({
       trip={trip}
       whatsappNumber={whatsappNumber}
       contactEmail={contactEmail}
+      usdExchangeRate={usdExchangeRate}
     />
   );
 }
@@ -116,10 +119,12 @@ function BookingPanelInner({
   trip,
   whatsappNumber,
   contactEmail,
+  usdExchangeRate,
 }: {
   trip: TripDTO;
   whatsappNumber?: string;
   contactEmail?: string;
+  usdExchangeRate?: number;
 }) {
   const clientDay = useSyncExternalStore(
     emptySubscribe,
@@ -205,10 +210,11 @@ function BookingPanelInner({
     [trip.price, trip.priceTiers, travellers]
   );
   const activeUnitPrice = matchedDeparture?.priceOverride
-    ? nprToUsd(matchedDeparture.priceOverride)
+    ? nprToUsd(matchedDeparture.priceOverride, null, usdExchangeRate)
     : nprToUsd(
         tierResult.price,
-        tierResult.priceUsd ?? (tierResult.matchedTier ? null : trip.priceUsd)
+        tierResult.priceUsd ?? (tierResult.matchedTier ? null : trip.priceUsd),
+        usdExchangeRate
       );
   const hasGroupDiscount =
     !matchedDeparture?.priceOverride &&

@@ -1,6 +1,5 @@
 import { BookOpen } from "lucide-react";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
-import { sanitizeRichHtml } from "@/lib/html-sanitize";
 
 export function RegionSeoContentSection({
   regionName,
@@ -9,7 +8,7 @@ export function RegionSeoContentSection({
   regionName: string;
   seoContent?: string | null;
 }) {
-  const sanitized = seoContent ? sanitizeRichHtml(seoContent) : "";
+  const sanitized = seoContent?.trim() ?? "";
   if (!sanitized || !sanitized.replace(/<[^>]+>/g, "").trim()) {
     return null;
   }

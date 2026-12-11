@@ -34,7 +34,8 @@ export async function POST(request: Request) {
     `customer_signup_ip:${ipAddress}`,
     10,
     60 * 60 * 1000,
-    30 * 60 * 1000
+    30 * 60 * 1000,
+    { failClosed: true }
   );
   if (!rl.allowed) {
     return NextResponse.json(

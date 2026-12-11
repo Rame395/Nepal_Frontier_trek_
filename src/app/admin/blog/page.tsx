@@ -1,12 +1,13 @@
 import { Suspense } from "react";
 import prisma from "@/lib/prisma";
-import { requireAdmin } from "@/lib/auth/guards";
+import { hasAdminPermission, requireAdmin } from "@/lib/auth/guards";
 import AdminBlogClient, {
   type AdminBlogPostRecord,
 } from "@/components/admin/AdminBlogClient";
 
 async function AdminBlogGate() {
-  const auth = await requireAdmin({ permission: "trips:read" });
+  const auth = await requireAdmin({ permission: "journal:write" });
+  const canWrite = hasAdminPermission(auth.admin.role, "journal:write");
 
   const rows = await prisma.journalPost.findMany({
     orderBy: [{ updatedAt: "desc" }, { publishedAt: "desc" }],
@@ -48,6 +49,7 @@ async function AdminBlogGate() {
         role: auth.admin.role,
       }}
       permissions={auth.permissions}
+      canWrite={canWrite}
       initialPosts={initialPosts}
     />
   );

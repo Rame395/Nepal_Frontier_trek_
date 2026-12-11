@@ -13,10 +13,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SafeImage } from "@/components/ui/SafeImage";
+import SiteSearch from "@/components/site/SiteSearch";
 import { CATEGORIES, REGIONS } from "@/data/trips";
 import type {
   DestinationRegionDTO,
   DestinationTaxonomyDTO,
+  NavSearchDocsDTO,
   NavTripDTO,
   TripCategoryDTO,
 } from "@/lib/types";
@@ -84,9 +86,13 @@ const COMPANY_SUB_LINKS = [
 export function Nav({
   navTrips,
   taxonomy,
+  searchDocs,
+  usdExchangeRate,
 }: {
   navTrips?: NavTripDTO[];
   taxonomy?: DestinationTaxonomyDTO;
+  searchDocs?: NavSearchDocsDTO;
+  usdExchangeRate?: number;
   contactPhone?: string;
   contactEmail?: string;
   officeAddress?: string;
@@ -467,41 +473,42 @@ export function Nav({
             </div>
           </div>
 
-          {/* Right Desktop Actions: Primary Orange Contact */}
-          <div className="hidden lg:flex items-center gap-4 shrink-0">
+          {/* Right Actions: Search + Contact + Mobile Menu */}
+          <div className="flex items-center gap-2 sm:gap-2.5 lg:gap-3 shrink-0">
+            <SiteSearch
+              navTrips={navTrips}
+              taxonomy={taxonomy}
+              searchDocs={searchDocs}
+              usdExchangeRate={usdExchangeRate}
+              lightOnDark={useLightOnDarkNav}
+            />
+
             <Link
               href="/contact"
               onClick={closeAllMenus}
               onMouseEnter={scheduleCloseMenu}
-              className="bg-[#f7841e] hover:bg-[#de7110] text-white shadow-sm rounded-md px-4 py-2 text-[13px] font-semibold inline-flex items-center gap-2 whitespace-nowrap transition-colors"
+              className="bg-[#f7841e] hover:bg-[#de7110] text-white shadow-sm rounded-md px-3.5 lg:px-4 py-2 text-[13px] font-semibold inline-flex items-center gap-2 whitespace-nowrap transition-colors"
             >
-              <Mail className="h-3.5 w-3.5 stroke-[2] shrink-0" />
-              <span>Contact</span>
-            </Link>
-          </div>
-
-          {/* Mobile Actions */}
-          <div className="flex lg:hidden items-center gap-2">
-            <Link
-              href="/contact"
-              onClick={closeAllMenus}
-              className="inline-flex items-center justify-center rounded-md bg-[#f7841e] hover:bg-[#de7110] px-3.5 py-2 text-[13px] font-semibold text-white shadow-sm"
-            >
+              <Mail className="hidden lg:inline-block h-3.5 w-3.5 stroke-[2] shrink-0" />
               <span>Contact</span>
             </Link>
 
             <button
               type="button"
-              className="w-9 h-9 rounded-md border border-[#0f2e21]/15 bg-white text-[#0f2e21] hover:bg-[#f7f6f2] shadow-sm flex items-center justify-center cursor-pointer"
+              className={`lg:hidden w-9 h-9 rounded-md border shadow-sm flex items-center justify-center cursor-pointer transition-colors ${
+                useLightOnDarkNav
+                  ? "border-white/25 bg-white/15 text-white hover:bg-white/25"
+                  : "border-[#0f2e21]/15 bg-white text-[#0f2e21] hover:bg-[#f7f6f2]"
+              }`}
               onClick={() => setOpen((v) => !v)}
               aria-label={
                 open ? "Close navigation menu" : "Open navigation menu"
               }
             >
               {open ? (
-                <X className="h-4 w-4 text-[#0f2e21]" />
+                <X className="h-4 w-4" />
               ) : (
-                <Menu className="h-4 w-4 text-[#0f2e21]" />
+                <Menu className="h-4 w-4" />
               )}
             </button>
           </div>

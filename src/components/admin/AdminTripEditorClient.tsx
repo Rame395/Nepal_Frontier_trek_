@@ -34,6 +34,8 @@ import {
   X,
 } from "lucide-react";
 import { authFetch } from "@/lib/auth/client";
+import { parseTaggedTrip } from "@/lib/trip-import/parseTaggedTrip";
+import TripImportPanel, { type ImportFeedback } from "@/components/admin/TripImportPanel";
 import type {
   TripCustomSectionDTO,
   TripCustomSectionPlacement,
@@ -220,6 +222,7 @@ interface FaqDraft {
 }
 
 interface ReviewDraft {
+  id?: string;
   authorName: string;
   authorCountry: string;
   rating: number;
@@ -507,6 +510,7 @@ function buildInitialFormState(
       answer: f.answer,
     })),
     reviews: trip.reviews.map((r) => ({
+      id: r.id,
       authorName: r.authorName,
       authorCountry: r.authorCountry ?? "",
       rating: r.rating,
@@ -1371,43 +1375,39 @@ export default function AdminTripEditorClient({
     if (!canWrite) return;
     setStatusMsg(null);
 
+    const nextPublished =
+      publishOverride !== undefined ? publishOverride : form.isPublished;
+
     if (!form.name.trim() || form.name.trim().length < 2) {
       setActiveTab("overview");
       setStatusMsg({ type: "err", text: "Trip title is required (min 2 chars)." });
       return;
     }
-    if (!form.area.trim() || form.area.trim().length < 2) {
+
+    const missing: string[] = [];
+    if (!form.area.trim() || form.area.trim().length < 2) missing.push("Area label");
+    if (form.categories.length === 0) missing.push("Category");
+    if (!form.tagline.trim() || form.tagline.trim().length < 2) missing.push("Tagline");
+    if (!form.overview.trim() || form.overview.trim().length < 10) missing.push("Overview");
+    if (!form.price.trim() || (Number.parseInt(form.price, 10) || 0) < 1000) missing.push("Price");
+    if (!form.maxAltitude.trim()) missing.push("Max altitude");
+
+    if (nextPublished && missing.length > 0) {
       setActiveTab("overview");
       setStatusMsg({
         type: "err",
-        text: "Area / display region label is required (e.g. Khumbu, Nepal).",
-      });
-      return;
-    }
-    if (form.categories.length === 0) {
-      setActiveTab("overview");
-      setStatusMsg({
-        type: "err",
-        text: "Select at least one category for this trip.",
-      });
-      return;
-    }
-    if (!form.tagline.trim() || form.tagline.trim().length < 2) {
-      setActiveTab("overview");
-      setStatusMsg({ type: "err", text: "Short tagline is required." });
-      return;
-    }
-    if (!form.overview.trim() || form.overview.trim().length < 10) {
-      setActiveTab("overview");
-      setStatusMsg({
-        type: "err",
-        text: "Detailed overview is required (min 10 characters).",
+        text: `Can't publish yet — fill these first: ${missing.join(", ")}. You can Save Draft instead.`,
       });
       return;
     }
 
-    const nextPublished =
-      publishOverride !== undefined ? publishOverride : form.isPublished;
+    if (!nextPublished && missing.length > 0) {
+      const proceed = window.confirm(
+        `This draft is still missing: ${missing.join(", ")}.\n\n` +
+          `Save as draft anyway? You'll need these filled before it can be published.`
+      );
+      if (!proceed) return;
+    }
 
     setSaving(true);
     const isEdit = mode === "edit" && Boolean(form.id);
@@ -1462,6 +1462,7 @@ export default function AdminTripEditorClient({
         (r) => r.authorName.trim().length >= 2 && r.comment.trim().length >= 5
       )
       .map((r) => ({
+        ...(r.id ? { id: r.id } : {}),
         authorName: r.authorName.trim(),
         authorCountry: r.authorCountry.trim() || null,
         rating: Math.min(5, Math.max(1, r.rating || 5)),
@@ -1486,7 +1487,9 @@ export default function AdminTripEditorClient({
       days: Math.max(1, Number.parseInt(form.days || "1", 10) || 1),
       maxAltitude: Math.max(0, Number.parseInt(form.maxAltitude || "0", 10) || 0),
       difficulty: form.difficulty,
-      price: Math.max(1000, Number.parseInt(form.price || "1000", 10) || 1000),
+      price: nextPublished
+        ? Math.max(1000, Number.parseInt(form.price || "1000", 10) || 1000)
+        : Math.max(0, Number.parseInt(form.price || "0", 10) || 0),
       priceUsd:
         form.priceUsd.trim() !== ""
           ? Number.parseInt(form.priceUsd, 10)
@@ -1616,6 +1619,8 @@ export default function AdminTripEditorClient({
         type: "ok",
         text: nextPublished
           ? `Saved and published "${payload.name}" to the live catalog.`
+          : missing.length > 0
+          ? `Saved "${payload.name}" as draft — still to fill before publishing: ${missing.join(", ")}.`
           : `Saved "${payload.name}" as draft.`,
       });
       router.refresh();
@@ -1794,6 +1799,181 @@ export default function AdminTripEditorClient({
     },
   ];
 
+  const applyImport = (rawText: string): ImportFeedback => {
+    const { trip, reviewFlags, missingRequired, warnings } =
+      parseTaggedTrip(rawText);
+    const unmatched: string[] = [];
+    const norm = (v: string) =>
+      v
+        .trim()
+        .toLowerCase()
+        .replace(/&/g, "and")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+
+    let countrySlug = form.country;
+    if (trip.countryName) {
+      const target = norm(trip.countryName);
+      const hit = countries.find(
+        (c) => norm(c.name) === target || norm(c.slug) === target
+      );
+      if (hit) countrySlug = hit.slug;
+      else unmatched.push(`Country "${trip.countryName}" not found — select it manually.`);
+    }
+
+    let regionSlug = form.region;
+    if (trip.regionName) {
+      const target = norm(trip.regionName).replace(/\b(region|valley|area)\b/g, "").trim();
+      const countryRegions = regions.filter((r) => !countrySlug || r.countrySlug === countrySlug);
+      const pool = countryRegions.length > 0 ? countryRegions : regions;
+      const hit = pool.find((r) => {
+        const rName = norm(r.name).replace(/\b(region|valley|area)\b/g, "").trim();
+        const rSlug = norm(r.slug);
+        return rName === target || rSlug === target || rName.includes(target) || target.includes(rName);
+      });
+      if (hit) regionSlug = hit.slug;
+      else unmatched.push(`Region "${trip.regionName}" not found — select it manually.`);
+    }
+
+    const categorySlugs: string[] = [];
+    for (const cn of trip.categoryNames) {
+      const target = norm(cn);
+      const hit = categoryList.find((c) => {
+        const cName = norm(c.name);
+        const cSlug = norm(c.slug);
+        return (
+          cName === target ||
+          cSlug === target ||
+          cName.includes(target) ||
+          target.includes(cName)
+        );
+      });
+      if (hit && !categorySlugs.includes(hit.slug)) categorySlugs.push(hit.slug);
+      else if (!hit) unmatched.push(`Category "${cn}" not found — add it in Taxonomy or pick manually.`);
+    }
+
+    const stamp = Date.now();
+    const uid = (pre: string, i: number) => `${pre}-${stamp}-${i}`;
+
+    setForm((prev) => ({
+      ...prev,
+      name: trip.name || prev.name,
+      slug: trip.slug || prev.slug,
+      country: countrySlug,
+      region: regionSlug,
+      categories: categorySlugs.length ? categorySlugs : prev.categories,
+      area: trip.area || prev.area,
+      days: trip.days || prev.days,
+      maxAltitude: trip.maxAltitude || prev.maxAltitude,
+      difficulty: trip.difficulty || prev.difficulty,
+      price: trip.price || prev.price,
+      priceUsd: trip.priceUsd || prev.priceUsd,
+      groupMax: trip.groupMax || prev.groupMax,
+      seasonMonths: trip.seasonMonths.length ? trip.seasonMonths : prev.seasonMonths,
+      startPoint: trip.startPoint || prev.startPoint,
+      endPoint: trip.endPoint || prev.endPoint,
+      tagline: trip.tagline || prev.tagline,
+      overview: trip.overview || prev.overview,
+      itineraryIntro: trip.itineraryIntro || prev.itineraryIntro,
+      highlights: trip.highlights.length ? trip.highlights : prev.highlights,
+      includes: trip.includesFlat.length ? trip.includesFlat : prev.includes,
+      excludes: trip.excludesFlat.length ? trip.excludesFlat : prev.excludes,
+      gearList: trip.gearList.length ? trip.gearList : prev.gearList,
+      accommodationSummary: trip.accommodationSummary || prev.accommodationSummary,
+      mealsSummary: trip.mealsSummary || prev.mealsSummary,
+      transportSummary: trip.transportSummary || prev.transportSummary,
+      weatherLocation: trip.weatherLocation || prev.weatherLocation,
+      weatherLat: trip.weatherLat || prev.weatherLat,
+      weatherLon: trip.weatherLon || prev.weatherLon,
+      includeGroups: trip.includeGroups.length
+        ? trip.includeGroups.map((g, i) => ({
+            id: uid("grp-inc", i),
+            title: g.title,
+            icon: g.icon as TripServiceIconKey,
+            subtitle: g.subtitle,
+            items: g.items,
+          }))
+        : prev.includeGroups,
+      excludeGroups: trip.excludeGroups.length
+        ? trip.excludeGroups.map((g, i) => ({
+            id: uid("grp-exc", i),
+            title: g.title,
+            icon: g.icon as TripServiceIconKey,
+            subtitle: g.subtitle,
+            items: g.items,
+          }))
+        : prev.excludeGroups,
+      customSections: trip.customSections.length
+        ? trip.customSections.map((sec, i) => ({
+            id: uid("sec", i),
+            title: sec.title,
+            content: sec.content,
+            style: sec.style as TripCustomSectionStyle,
+            placement: sec.placement as TripCustomSectionPlacement,
+          }))
+        : prev.customSections,
+      priceTiers: trip.priceTiers.length
+        ? trip.priceTiers.map((t, i) => ({
+            id: uid("tier", i),
+            minGroup: t.minGroup,
+            maxGroup: t.maxGroup,
+            label: t.label,
+            price: t.price,
+            priceUsd: t.priceUsd,
+          }))
+        : prev.priceTiers,
+      itinerary: trip.itinerary.length
+        ? trip.itinerary.map((d) => ({
+            dayLabel: d.dayLabel,
+            title: d.title,
+            altitude: d.altitude,
+            note: d.note,
+            meals: d.meals,
+            accommodation: d.accommodation,
+            distanceKm: d.distanceKm,
+            durationHrs: d.durationHrs,
+            transport: d.transport,
+            image: "",
+            guideLabel: "",
+            guideUrl: "",
+          }))
+        : prev.itinerary,
+      departures: trip.departures.length
+        ? trip.departures.map((d) => ({
+            startDate: d.startDate,
+            endDate: d.endDate,
+            priceOverride: d.priceOverride,
+            seatsTotal: d.seatsTotal || "8",
+            seatsBooked: "0",
+            status: d.status as DepartureDraft["status"],
+            notes: d.notes,
+            bookingCount: 0,
+          }))
+        : prev.departures,
+      faqs: trip.faqs.length
+        ? trip.faqs.map((f) => ({ question: f.question, answer: f.answer }))
+        : prev.faqs,
+      reviews: trip.reviews.length
+        ? trip.reviews.map((r) => ({
+            authorName: r.authorName,
+            authorCountry: r.authorCountry,
+            rating: Number(r.rating) || 5,
+            title: r.title,
+            comment: r.comment,
+            tripDate: r.tripDate,
+            verified: true,
+            isPublished: true,
+          }))
+        : prev.reviews,
+      metaTitle: trip.metaTitle || prev.metaTitle,
+      metaDescription: trip.metaDescription || prev.metaDescription,
+      isPublished: false,
+    }));
+
+    const summary = `Form filled: ${trip.itinerary.length} day(s), ${trip.includeGroups.length} include / ${trip.excludeGroups.length} exclude group(s), ${trip.highlights.length} highlight(s), ${trip.customSections.length} section(s), ${trip.faqs.length} FAQ(s). Kept as DRAFT — review every tab before publishing.`;
+    return { applied: true, summary, missingRequired, reviewFlags, unmatched, warnings };
+  };
+
   return (
     <AdminShell
       admin={admin}
@@ -1870,6 +2050,13 @@ export default function AdminTripEditorClient({
         </div>
       }
     >
+      {canWrite && (
+        <TripImportPanel
+          canWrite={canWrite}
+          defaultOpen={mode === "create"}
+          onApply={applyImport}
+        />
+      )}
       {statusMsg && (
         <div
           className={`rounded-[12px] border px-4 py-3 text-sm flex items-center justify-between gap-3 ${

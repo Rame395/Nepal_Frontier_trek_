@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { authFetch } from "@/lib/auth/client";
+import { useModalFocusTrap } from "@/lib/use-modal-focus-trap";
 
 export interface ReviewTripChoice {
   id: string;
@@ -96,22 +97,17 @@ function WriteReviewDialog({
     };
   }, []);
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useModalFocusTrap(true, dialogRef, onClose);
+
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-
     return () => {
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
     };
-  }, [onClose]);
+  }, []);
 
   const activeStar = hoverRating || rating;
   const activeTripId = fixedTrip ? fixedTrip.id : selectedTripId;
@@ -187,7 +183,11 @@ function WriteReviewDialog({
         }
       }}
     >
-      <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#e7e3dc] bg-white shadow-2xl">
+      <div
+        ref={dialogRef}
+        tabIndex={-1}
+        className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#e7e3dc] bg-white shadow-2xl focus:outline-none"
+      >
         {/* Header */}
         <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#e7e3dc] bg-white px-6 py-4">
           <div>

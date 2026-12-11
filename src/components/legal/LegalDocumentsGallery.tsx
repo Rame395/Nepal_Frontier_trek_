@@ -1,8 +1,9 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, Expand, FileCheck2, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { SafeImage } from "@/components/ui/SafeImage";
+import { useModalFocusTrap } from "@/lib/use-modal-focus-trap";
 import type { LegalDocumentDTO } from "@/lib/types";
 
 export function LegalDocumentsGallery({
@@ -11,13 +12,14 @@ export function LegalDocumentsGallery({
   documents: LegalDocumentDTO[];
 }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const lightboxRef = useRef<HTMLDivElement>(null);
+  const closeLightbox = useCallback(() => setActiveIndex(null), []);
+  useModalFocusTrap(activeIndex !== null, lightboxRef, closeLightbox);
 
   useEffect(() => {
     if (activeIndex === null) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setActiveIndex(null);
-      } else if (documents.length > 1 && e.key === "ArrowLeft") {
+      if (documents.length > 1 && e.key === "ArrowLeft") {
         setActiveIndex(
           (activeIndex - 1 + documents.length) % documents.length
         );
@@ -101,7 +103,9 @@ export function LegalDocumentsGallery({
       {/* Certificate Zoom Lightbox Modal */}
       {activeDoc && activeIndex !== null && (
         <div
-          className="fixed inset-0 z-[75] flex items-center justify-center bg-slate-950/92 p-4 backdrop-blur-md"
+          ref={lightboxRef}
+          tabIndex={-1}
+          className="fixed inset-0 z-[75] flex items-center justify-center bg-slate-950/92 p-4 backdrop-blur-md focus:outline-none"
           role="dialog"
           aria-modal="true"
           aria-label={activeDoc.title}

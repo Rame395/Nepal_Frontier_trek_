@@ -55,7 +55,7 @@ export default function ResponsibleTravelPage() {
         ])}
       />
 
-      <main className="min-h-screen bg-[#fcfbf9] text-[#102019]">
+      <div className="min-h-screen bg-[#fcfbf9] text-[#102019]">
         <CompanyPageHero
           eyebrow="Stewardship & Ethics · Nepal Himalaya"
           title="Responsible Travel"
@@ -112,7 +112,7 @@ export default function ResponsibleTravelPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </>
   );
 }

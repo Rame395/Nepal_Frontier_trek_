@@ -4,7 +4,7 @@ import { getAdminSiteSettings } from "@/lib/data";
 import AdminCompanyClient from "@/components/admin/AdminCompanyClient";
 
 async function AdminCompanyGate() {
-  const auth = await requireAdmin({ permission: "seo:write" });
+  const auth = await requireAdmin({ permission: "settings:write" });
   const settings = await getAdminSiteSettings();
 
   return (

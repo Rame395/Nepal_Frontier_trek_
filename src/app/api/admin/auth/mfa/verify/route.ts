@@ -84,18 +84,13 @@ export async function POST(request: Request) {
     let verified = false;
     let methodUsed: "email_otp" | "totp" | "backup_code" = "email_otp";
 
-    if (!parsed.data.useBackupCode) {
-      verified = await verifyAndConsumeAdminEmailOtp(adminRow.id, cleanCode);
-    }
-
-    if (!verified && adminRow.mfaEnabled && adminRow.mfaSecretEncrypted) {
-      const shouldTryBackup =
-        parsed.data.useBackupCode || !/^\d{6}$/.test(cleanCode);
-
-      if (!shouldTryBackup) {
-        methodUsed = "totp";
+    if (adminRow.mfaEnabled && adminRow.mfaSecretEncrypted) {
+      if (!parsed.data.useBackupCode && /^\d{6}$/.test(cleanCode)) {
         const secretBase32 = decryptSecret(adminRow.mfaSecretEncrypted);
-        verified = verifyTotpToken(secretBase32, cleanCode);
+        if (verifyTotpToken(secretBase32, cleanCode)) {
+          methodUsed = "totp";
+          verified = true;
+        }
       } else {
         methodUsed = "backup_code";
         verified = await verifyAndConsumeBackupCode(
@@ -104,6 +99,11 @@ export async function POST(request: Request) {
           parsed.data.code
         );
       }
+    }
+
+    if (!verified && !parsed.data.useBackupCode) {
+      methodUsed = "email_otp";
+      verified = await verifyAndConsumeAdminEmailOtp(adminRow.id, cleanCode);
     }
 
     if (!verified) {

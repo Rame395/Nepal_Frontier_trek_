@@ -3,17 +3,25 @@
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 import Nav from "@/components/site/Nav";
-import type { DestinationTaxonomyDTO, NavTripDTO } from "@/lib/types";
+import type {
+  DestinationTaxonomyDTO,
+  NavSearchDocsDTO,
+  NavTripDTO,
+} from "@/lib/types";
 
 export default function Header({
   navTrips,
   taxonomy,
+  searchDocs,
+  usdExchangeRate,
   contactPhone,
   contactEmail,
   officeAddress,
 }: {
   navTrips?: NavTripDTO[];
   taxonomy?: DestinationTaxonomyDTO;
+  searchDocs?: NavSearchDocsDTO;
+  usdExchangeRate?: number;
   contactPhone?: string;
   contactEmail?: string;
   officeAddress?: string;
@@ -32,6 +40,8 @@ export default function Header({
         <Nav
           navTrips={navTrips}
           taxonomy={taxonomy}
+          searchDocs={searchDocs}
+          usdExchangeRate={usdExchangeRate}
           contactPhone={contactPhone}
           contactEmail={contactEmail}
           officeAddress={officeAddress}

@@ -26,7 +26,8 @@ export async function POST(request: Request) {
     `admin_reset_ip:${ipAddress}`,
     10,
     15 * 60 * 1000,
-    15 * 60 * 1000
+    15 * 60 * 1000,
+    { failClosed: true }
   );
   if (!rl.allowed) {
     return NextResponse.json(

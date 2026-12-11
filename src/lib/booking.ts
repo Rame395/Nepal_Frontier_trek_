@@ -2,19 +2,31 @@
 
 export const USD_EXCHANGE_RATE = 135;
 
-export function nprToUsd(nprAmount: number, explicitUsd?: number | null): number {
+export function nprToUsd(
+  nprAmount: number,
+  explicitUsd?: number | null,
+  exchangeRate?: number | null
+): number {
   if (typeof explicitUsd === "number" && Number.isFinite(explicitUsd) && explicitUsd > 0) {
     return Math.round(explicitUsd);
   }
-  return Math.max(1, Math.round(nprAmount / USD_EXCHANGE_RATE));
+  const rate =
+    typeof exchangeRate === "number" && Number.isFinite(exchangeRate) && exchangeRate > 0
+      ? exchangeRate
+      : USD_EXCHANGE_RATE;
+  return Math.max(1, Math.round(nprAmount / rate));
 }
 
 export function formatUsd(usdAmount: number): string {
   return `$${new Intl.NumberFormat("en-US").format(Math.round(usdAmount))}`;
 }
 
-export function formatPriceUsd(nprAmount: number, explicitUsd?: number | null): string {
-  return formatUsd(nprToUsd(nprAmount, explicitUsd));
+export function formatPriceUsd(
+  nprAmount: number,
+  explicitUsd?: number | null,
+  exchangeRate?: number | null
+): string {
+  return formatUsd(nprToUsd(nprAmount, explicitUsd, exchangeRate));
 }
 
 export function formatRs(amount: number): string {

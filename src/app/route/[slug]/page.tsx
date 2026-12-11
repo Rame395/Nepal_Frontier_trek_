@@ -1,6 +1,5 @@
-import Link from "next/link";
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
@@ -68,23 +67,7 @@ async function RouteDetailContent({
   const trek = await getTrekRouteBySlug(slug);
 
   if (!trek) {
-    return (
-      <div className="min-h-[70vh] flex flex-col items-center justify-center px-6 text-center">
-        <h1 className="font-serif text-4xl text-on-surface">
-          Route Dossier Not Found
-        </h1>
-        <p className="mt-3 text-sm text-on-surface-variant">
-          This technical route specification could not be found in our survey
-          archive.
-        </p>
-        <Link
-          href="/treks"
-          className="mt-6 rounded-full bg-primary-container px-6 py-2.5 font-label-md uppercase tracking-wider text-on-primary"
-        >
-          Browse All Treks
-        </Link>
-      </div>
-    );
+    notFound();
   }
 
   return (

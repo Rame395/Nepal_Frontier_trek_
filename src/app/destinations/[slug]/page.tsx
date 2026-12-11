@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { TripDetailView } from "@/components/destinations/TripDetailView";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -64,22 +64,7 @@ async function DestinationDetailContent({
   ]);
 
   if (!trip) {
-    return (
-      <div className="min-h-[70vh] bg-[#faf8f4] flex flex-col items-center justify-center px-5 text-center">
-        <h1 className="font-heading text-4xl sm:text-5xl font-bold text-[#102019]">
-          Route Not Found
-        </h1>
-        <p className="mt-3 text-sm text-[#57534e]">
-          That Himalayan journey could not be located in our expedition ledger.
-        </p>
-        <Link
-          href="/destinations"
-          className="mt-6 rounded-[10px] bg-[#f7841e] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#de7110] transition-colors"
-        >
-          Browse All Destinations
-        </Link>
-      </div>
-    );
+    notFound();
   }
 
   const [related, comparableTrips, travelGuides, taxonomy] = await Promise.all([
@@ -127,6 +112,7 @@ async function DestinationDetailContent({
         comparableTrips={comparableTrips}
         whatsappNumber={settings.whatsappNumber}
         contactEmail={settings.contactEmail}
+        usdExchangeRate={settings.usdExchangeRate}
         travelGuides={travelGuides}
       />
     </>

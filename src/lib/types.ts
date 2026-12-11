@@ -209,7 +209,9 @@ export interface NavTripDTO {
   image: string;
   days: number;
   maxAltitude: number;
+  difficulty: string;
   price: number;
+  priceUsd?: number | null;
 }
 
 export interface ComparableTripDTO {
@@ -435,4 +437,20 @@ export interface TeamMemberDTO {
   isPublished: boolean;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface NavSearchDocsDTO {
+  guides: {
+    slug: string;
+    title: string;
+    subtitle: string;
+    location: string;
+    focusKeyword?: string | null;
+  }[];
+  journal: {
+    slug: string;
+    title: string;
+    category: string;
+    readingTimeMin: number;
+  }[];
 }

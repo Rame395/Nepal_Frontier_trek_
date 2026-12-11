@@ -79,10 +79,10 @@
   --radius-xl: 3rem;
   --radius-full: 9999px;
 
-  --font-heading: var(--font-heading), "Oswald", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: var(--font-heading), "Oswald", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: var(--font-heading), "Oswald", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: var(--font-sans), "Inter", Arial, sans-serif;
+  --font-heading: var(--font-oswald), "Oswald", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-oswald), "Oswald", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: var(--font-oswald), "Oswald", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: var(--font-inter), "Inter", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -95,7 +95,7 @@
     overscroll-behavior: none;
     background-color: #ffffff;
     color: #102019;
-    font-family: var(--font-sans), "Inter", Arial, sans-serif;
+    font-family: var(--font-sans);
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading), "Oswald", -apple-system, BlinkMacSystemFont, sans-serif;

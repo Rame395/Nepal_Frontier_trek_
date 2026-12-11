@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { requireAdminApi } from "@/lib/auth/guards";
 import { revalidatePublicCatalog, slugify } from "@/lib/admin-cache";
-import { tripPatchSchema } from "@/lib/admin-trip-schemas";
+import { tripDraftPatchSchema, tripPatchSchema } from "@/lib/admin-trip-schemas";
 
 class DepartureConflictError extends Error {}
 
@@ -66,7 +66,10 @@ export async function PATCH(
     }
 
     const body = await request.json();
-    const parsed = tripPatchSchema.safeParse(body);
+    const explicitPublished = (body as { isPublished?: unknown })?.isPublished;
+    const targetPublished =
+      typeof explicitPublished === "boolean" ? explicitPublished : existing.isPublished;
+    const parsed = (targetPublished ? tripPatchSchema : tripDraftPatchSchema).safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
         {
@@ -208,7 +211,20 @@ export async function PATCH(
           ...(d.metaDescription !== undefined
             ? { metaDescription: d.metaDescription || null }
             : {}),
-          ...(d.image !== undefined ? { ogImage: d.image } : {}),
+          ...(d.metaKeywords !== undefined
+            ? { metaKeywords: d.metaKeywords }
+            : {}),
+          ...(d.focusKeyword !== undefined
+            ? { focusKeyword: d.focusKeyword || null }
+            : {}),
+          ...(d.ogImage !== undefined
+            ? { ogImage: d.ogImage || d.image || null }
+            : d.image !== undefined
+            ? { ogImage: existing.ogImage || d.image }
+            : {}),
+          ...(d.canonicalUrl !== undefined
+            ? { canonicalUrl: d.canonicalUrl || null }
+            : {}),
         },
         include: {
           _count: {
@@ -262,21 +278,50 @@ export async function PATCH(
       }
 
       if (d.reviews !== undefined) {
-        await tx.tripReview.deleteMany({ where: { tripId: id } });
-        if (d.reviews.length > 0) {
-          await tx.tripReview.createMany({
-            data: d.reviews.map((r) => ({
-              tripId: id,
-              authorName: r.authorName,
-              authorCountry: r.authorCountry || null,
-              rating: r.rating,
-              title: r.title || null,
-              comment: r.comment,
-              tripDate: r.tripDate ? new Date(r.tripDate) : null,
-              verified: r.verified,
-              isPublished: r.isPublished,
-            })),
+        const existingReviews = await tx.tripReview.findMany({
+          where: { tripId: id },
+          select: { id: true },
+        });
+        const existingReviewIds = new Set(existingReviews.map((rev) => rev.id));
+        const submittedReviewIds = new Set(
+          d.reviews
+            .map((r) => r.id)
+            .filter((rid): rid is string => Boolean(rid && existingReviewIds.has(rid)))
+        );
+
+        const removedReviewIds = existingReviews
+          .map((rev) => rev.id)
+          .filter((rid) => !submittedReviewIds.has(rid));
+        if (removedReviewIds.length > 0) {
+          await tx.tripReview.deleteMany({
+            where: { id: { in: removedReviewIds }, tripId: id },
           });
+        }
+
+        for (const r of d.reviews) {
+          const revData = {
+            authorName: r.authorName,
+            authorCountry: r.authorCountry || null,
+            rating: r.rating,
+            title: r.title || null,
+            comment: r.comment,
+            tripDate: r.tripDate ? new Date(r.tripDate) : null,
+            verified: r.verified,
+            isPublished: r.isPublished,
+          };
+          if (r.id && existingReviewIds.has(r.id)) {
+            await tx.tripReview.update({
+              where: { id: r.id },
+              data: revData,
+            });
+          } else {
+            await tx.tripReview.create({
+              data: {
+                tripId: id,
+                ...revData,
+              },
+            });
+          }
         }
       }
 

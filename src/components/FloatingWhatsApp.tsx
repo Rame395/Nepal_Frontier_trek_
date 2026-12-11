@@ -16,6 +16,12 @@ export default function FloatingWhatsApp({
     return null;
   }
 
+  const isTripDetail = Boolean(
+    pathname &&
+      pathname.startsWith("/destinations/") &&
+      pathname.length > "/destinations/".length
+  );
+
   const rawDigits = (whatsappNumber || "").replace(/[^\d]/g, "");
   const cleanDigits =
     rawDigits && rawDigits !== "9779800000000" ? rawDigits : "9779849762294";
@@ -32,7 +38,9 @@ export default function FloatingWhatsApp({
       onClick={() => trackWhatsAppClick("floating_widget")}
       aria-label="Chat with Nepal Frontier Treks on WhatsApp"
       title="Chat on WhatsApp"
-      className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 inline-flex items-center justify-center h-[52px] w-[52px] sm:h-14 sm:w-14 rounded-full bg-[#25D366] hover:bg-[#1ebe57] text-white shadow-[0_10px_25px_rgba(37,211,102,0.38)] hover:shadow-[0_12px_30px_rgba(37,211,102,0.5)] transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
+      className={`fixed right-4 sm:right-6 z-40 inline-flex items-center justify-center h-[52px] w-[52px] sm:h-14 sm:w-14 rounded-full bg-[#25D366] hover:bg-[#1ebe57] text-white shadow-[0_10px_25px_rgba(37,211,102,0.38)] hover:shadow-[0_12px_30px_rgba(37,211,102,0.5)] transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 ${
+        isTripDetail ? "bottom-20 lg:bottom-6" : "bottom-6"
+      }`}
     >
       <svg
         viewBox="0 0 24 24"

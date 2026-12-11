@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import {
   ArrowLeft,
@@ -143,22 +144,7 @@ async function JournalArticleContent({
   ]);
 
   if (!post) {
-    return (
-      <div className="min-h-[70vh] bg-[#fcfbf9] flex flex-col items-center justify-center px-6 text-center pt-24">
-        <h1 className="font-heading text-4xl font-bold text-[#102019]">
-          Article Not Found
-        </h1>
-        <p className="mt-3 text-sm text-[#57534e]">
-          This field journal article could not be located.
-        </p>
-        <Link
-          href="/journal"
-          className="mt-6 rounded-[8px] bg-[#f7841e] hover:bg-[#de7110] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors"
-        >
-          Back to Blog
-        </Link>
-      </div>
-    );
+    notFound();
   }
 
   const relatedPosts = allPosts.filter((p) => p.slug !== post.slug).slice(0, 3);

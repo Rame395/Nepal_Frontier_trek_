@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { AuthActorType } from "@prisma/client";
+import prisma from "@/lib/prisma";
 import { logAuthEvent } from "@/lib/auth/audit";
 import {
   clearAdminSessionCookie,
@@ -13,6 +14,10 @@ export async function POST(request: Request) {
   const auth = await requireAdminApi(request, { allowPendingMfa: true });
   if (!auth.ok) return auth.response;
 
+  await prisma.adminUser.update({
+    where: { id: auth.admin.id },
+    data: { mfaVerifiedAt: new Date() },
+  });
   await revokeAllAdminSessions(auth.admin.id);
   await clearAdminSessionCookie();
   await clearAdminTrustedDeviceCookie();

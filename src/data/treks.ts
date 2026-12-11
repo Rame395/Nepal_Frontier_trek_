@@ -46,8 +46,7 @@ export const TREKS: Trek[] = [
     statusColor: "primary",
     description:
       "Ascend through dense rhododendron into glacial amphitheaters flanked by Langtang Lirung and ice falls. Ancient stone yak pastures and sacred monasteries.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAXV5yHz_kb9tbLee5eOs-BAeRBiDVHui0lDUjOMtpJ9T7VADlH5UjelVSy0IUU5ZmaPnDpNtsd90BCUcomMeqaDuavnV3uzTvFTQXjdhwMV5sD9Ta8B-JRzxZ07AmX0JWt4Z1aGonpUXslZkQpcq75BPBDgRTVPUpLlf6gwMvso9Y42j_C40kyMlwnpMR5bsXV2g3QUIpxtP--aLUBmLjH40wtvLOb7xW303EwU6M",
+    image: "/images/trips/langtang.jpg",
     elevationPoints: {
       start: "Syabrubesi (1,460m)",
       mid: "Gompa (3,870m)",
@@ -75,8 +74,7 @@ export const TREKS: Trek[] = [
     statusColor: "tertiary",
     description:
       "Encircling the eighth-highest peak on Earth. Ancient Tibetan Buddhist monasteries, wild gorges, and an exhilarating crossing of Larkya La.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuBYmM4zUiLynhmovtO0XnJKpWnhgZ-Dg1ANSEUApYGClwVpwHi8FpA21cSe4RHzi6WEsal2Wu7PleKwCBOLpfEludTrwPH3hTE3ba03Y4a4Rb_xwcDhUhVwuItM1Pq9pBfGuL91j-jwUNLZ33snBKqnnhp3t0HxfPv79AO6owu77piC38CutAa9kRHTd5fF1Ro3RqlsBIO4qfJCxPTxYR9fucf35cpvVES1aGrvxAk",
+    image: "/images/trips/manaslu.jpg",
     elevationPoints: {
       start: "Soti Khola (700m)",
       mid: "Larkya (5,160m)",
@@ -104,8 +102,7 @@ export const TREKS: Trek[] = [
     statusColor: "primary",
     description:
       "Walk into the sacred 360-degree natural fortress enclosed by Annapurna South, Hiunchuli, and the iconic Fish Tail Machapuchare peak.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuB7CpIGIc_spnCAhyagfmAPGw4EBlH3J9Lz2tVcTzkszas9pc8han5jOl61FdmO9-MhVnqWKjq3y7Wjk-hg92-rjMt40KjSz1BuRTb4aPYy_8464hhzpO21zQbA3gJOCs79-HRG-MN4ax3HGq7HshfxqebH98o3OD2rG7m3FEDRPDF06UxUoFnjG4ZNYpBufTgNXREdJ8rEBQ5zPnz_Agj6VcMAmSRI-adWmVQCknk",
+    image: "/images/trips/annapurna.jpg",
     elevationPoints: {
       start: "Nayapul (1,070m)",
       mid: "Chhomrong (2,170m)",
@@ -133,8 +130,7 @@ export const TREKS: Trek[] = [
     statusColor: "tertiary",
     description:
       "Cross Kongma La, Cho La, and Renjo La with direct vantages of Everest, Lhotse, Makalu, and pristine cobalt high glacial lakes.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDRnFesGA4VBqTUvWVrsvlRDKvR4_bw5RNo0DjVgrVtHRaZ9X352g2JlVJtJKP0_gIcuWT-9ay7qkHDf3TD2HrngjGy0QjCC3LUNFBO5E6bK949HoZ_gpoxy0sb49dqcUSLFbaoFbE2nrl7aDaPWxfCFzmANfYGaspJMrafM-fMGwOoOKPXGvfxanJps-iJoXR0N4Nf2RYhZRrTszVW-JeLTtnoHS7bSji8SEcALMU",
+    image: "/images/trips/everest.jpg",
     elevationPoints: {
       start: "Lukla (2,840m)",
       mid: "Cho La (5,420m)",
@@ -162,8 +158,7 @@ export const TREKS: Trek[] = [
     statusColor: "tertiary",
     description:
       "Isolated trans-Himalayan rain shadow. Ancient Tibetan monasteries, cave frescoes, and the citadel of Lo Manthang.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAaYBWdjQLK6NVyyNIbPCir52FyBFq22oRbt9wNnKCx7-xdbna5GUMRFCbdXPi4_bwgIWtVWo_hZa9VsrKJQHWWDTBc1yC5Y0oHabgY9KXrMdhAwv8l5jIfe0tlTRLxzG-CoHG75onF73REFNkD4kCmucDADZXlJ9Pg9oE7FgGP5G1gYs89WuOkp9W3S0wqVe2LEVOasNNlLVXkYM9cxTQmX0NE7OkFKNx2qu-XQJ8",
+    image: "/images/trips/mustang.jpg",
     elevationPoints: {
       start: "Jomsom (2,720m)",
       mid: "Charang (3,560m)",
@@ -191,8 +186,7 @@ export const TREKS: Trek[] = [
     statusColor: "tertiary",
     description:
       "Granite cliffs, pristine cloud forests, and alpine meadows leading to the soaring base of Makalu (8,485m).",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuBHgaDXVnvkFqf6S29lIg411jfuBFI7vnxwyKH5Uxdk35hyM4alm3tHhmMactGUlHnT1QwozFRE0wm5ZBgV5UTnp4h3sslWBjS0ZXjI9CEak_EQENDHNki2b0jcJzTFp1LF8WSyfwfocY416zEXiLwBsS6smRZbfH61PyO_08-F-waEN9iodSlfV2nw8ZqTXY87KsEVmtoG4Us0vbNTdUMn9ZpoNICqZhGhK5ZodN8",
+    image: "/images/trips/hero-ama-dablam.jpg",
     elevationPoints: {
       start: "Num (1,560m)",
       mid: "Shipton La (4,216m)",
@@ -220,8 +214,7 @@ export const TREKS: Trek[] = [
     statusColor: "tertiary",
     description:
       "Remote wilderness beneath the world's third highest mountain. Lush sub-tropical valleys climbing to the Pangpema north face camp.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuBsW12hPMp1m5ESdxj9TKAFlb4YQ10XQmON9G-EMgERTPvFa4TzVSwO9RDTlB-4f4jionFC00Fpbm_I8nY6vpPyRAWj4UfMi_xDihUTmOD5ndTBBMzur77g3XLr7_QdSZp3aHegYxBnDxYzgcrXXmAytso_ZNutmW2ePrqnner8sCnhH9CjnKMzobPyn-s76gQydBqEbz2HBtN_j7__rhEV5gV0EkoepBqBw_0elqQ",
+    image: "/images/trips/kanchenjunga.jpg",
     elevationPoints: {
       start: "Suketar (2,420m)",
       mid: "Ghunsa (3,595m)",
@@ -249,8 +242,7 @@ export const TREKS: Trek[] = [
     statusColor: "primary",
     description:
       "Untouched pine forests and azure waters of Nepal's largest high-altitude lake surrounded by snow-dusted peaks in western Nepal.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuA0WdO3aNvDTbHpd3yj8IPR1S1WPBoqVZ3crH7zUmNvtHg1tFPoWMTLE039zU1jK7qQ-093AABicY7WgJGhewNERhJ7yAqB5mAJHmJ8TnWYiyCY-e9Bkr4mrrNR1FyZ4lLatbg4hwmTRy_lsIHQA8O49BwnOOOf9ZNEHdVX_KKvvKmsZFYEboCoUQ6BEFz8bXu9WsmzGyWwMgYs0cVZWOz5xPbGV_sK31RbpDmBe5A",
+    image: "/images/trips/foothills.jpg",
     elevationPoints: {
       start: "Jumla (2,370m)",
       mid: "Rara (2,990m)",
@@ -278,8 +270,7 @@ export const TREKS: Trek[] = [
     statusColor: "error",
     description:
       "A raw, demanding high-altitude circuit over French Pass (5,360m) and Dhampus Pass (5,244m) through the desolate Hidden Valley.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAvbh81Kb4cHxfDPx8Q6qDcmK7Z7leetLPcy-ZKb49BGn7c8lr1_YHa9Al7kXw7eLIUMGjvPlmvOYe2aWgRy3ooNzwmyy9yEG30f6y1DyP0NOEMLbQlPImhQoGEPIfk7V-ueagbmUktx54dysOH-QcE5Ch0Em2eRY1tBxDoz_lJexCmB0HM_WGMlv_sxC_1jJ_r5zG4b8Fsaf1FbAdbAEwsYk6tZNSFc9hSp3TzV1M",
+    image: "/images/trips/peak.jpg",
     elevationPoints: {
       start: "Beni (830m)",
       mid: "Italian BC (3,660m)",
@@ -307,8 +298,7 @@ export const TREKS: Trek[] = [
     statusColor: "primary",
     description:
       "Pristine turquoise glacial lakes beneath Cho Oyu, climbing Gokyo Ri and traversing the dramatic panoramic Renjo La pass.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDRnFesGA4VBqTUvWVrsvlRDKvR4_bw5RNo0DjVgrVtHRaZ9X352g2JlVJtJKP0_gIcuWT-9ay7qkHDf3TD2HrngjGy0QjCC3LUNFBO5E6bK949HoZ_gpoxy0sb49dqcUSLFbaoFbE2nrl7aDaPWxfCFzmANfYGaspJMrafM-fMGwOoOKPXGvfxanJps-iJoXR0N4Nf2RYhZRrTszVW-JeLTtnoHS7bSji8SEcALMU",
+    image: "/images/trips/gokyo.jpg",
     elevationPoints: {
       start: "Lukla (2,840m)",
       mid: "Gokyo (4,750m)",

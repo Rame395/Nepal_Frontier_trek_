@@ -27,7 +27,9 @@ export async function POST(request: Request) {
   const rl = await checkRateLimit(
     `admin_chpwd:${auth.admin.id}`,
     8,
-    15 * 60 * 1000
+    15 * 60 * 1000,
+    15 * 60 * 1000,
+    { failClosed: true }
   );
   if (!rl.allowed) {
     return NextResponse.json(

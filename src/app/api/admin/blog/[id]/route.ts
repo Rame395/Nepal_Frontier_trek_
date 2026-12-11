@@ -13,7 +13,7 @@ export async function PATCH(
   request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const auth = await requireAdminApi(request, { permission: "trips:write" });
+  const auth = await requireAdminApi(request, { permission: "journal:write" });
   if (!auth.ok) return auth.response;
 
   try {
@@ -150,7 +150,7 @@ export async function DELETE(
   request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const auth = await requireAdminApi(request, { permission: "trips:write" });
+  const auth = await requireAdminApi(request, { permission: "journal:write" });
   if (!auth.ok) return auth.response;
 
   try {

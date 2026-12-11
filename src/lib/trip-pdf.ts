@@ -172,7 +172,7 @@ export async function downloadTripPdf(trip: TripDTO): Promise<void> {
     doc.setFontSize(8);
     doc.setTextColor(203, 213, 225);
     doc.text(
-      "Thamel, Kathmandu, Nepal | info@nepalfrontiertrek.com",
+      "Thamel, Kathmandu, Nepal | info@nepalfrontiertreks.com",
       marginX + targetW + 5,
       17.5
     );
@@ -405,7 +405,7 @@ export async function downloadTripPdf(trip: TripDTO): Promise<void> {
     doc.setFontSize(7.8);
     doc.setTextColor(120, 113, 108);
     doc.text(
-      "Nepal Frontier Trek | Thamel, Kathmandu, Nepal | info@nepalfrontiertrek.com",
+      "Nepal Frontier Trek | Thamel, Kathmandu, Nepal | info@nepalfrontiertreks.com",
       marginX,
       pageHeight - 8.5
     );

@@ -95,7 +95,7 @@ export default async function OurTeamPage() {
         ])}
       />
 
-      <main className="min-h-screen bg-[#fcfbf9] text-[#102019]">
+      <div className="min-h-screen bg-[#fcfbf9] text-[#102019]">
         <CompanyPageHero
           eyebrow="Kathmandu & Khumbu Field Crew"
           title="Our Mountain Team"
@@ -187,7 +187,7 @@ export default async function OurTeamPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </>
   );
 }

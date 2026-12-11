@@ -77,20 +77,26 @@ const BOOKING_STEPS: BookingStep[] = [
 export default function BookingProcessSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [beaconPos, setBeaconPos] = useState({ x: 460, y: 110 });
-  const [pathTotalLen, setPathTotalLen] = useState(860);
+  const beaconRef = useRef<SVGGElement>(null);
+  const mobileFillRef = useRef<HTMLDivElement>(null);
+  const telemetryBarRef = useRef<HTMLDivElement>(null);
+  const telemetryPctRef = useRef<HTMLSpanElement>(null);
+  const nodeRefs = useRef<(SVGCircleElement | null)[]>([]);
+  const [activeStepIdx, setActiveStepIdx] = useState(0);
+  const [passedFlags, setPassedFlags] = useState<boolean[]>([false, false, false, false]);
+  const [beaconVisible, setBeaconVisible] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
     const path = pathRef.current;
     if (!section) return;
 
+    let totalLen = 860;
     if (path) {
       try {
         const len = path.getTotalLength();
         if (len > 0) {
-          setPathTotalLen(len);
+          totalLen = len;
           path.style.strokeDasharray = `${len}`;
           path.style.strokeDashoffset = `${len}`;
         }
@@ -103,11 +109,11 @@ export default function BookingProcessSection() {
     const onScroll = () => {
       if (!isVisible || ticking) return;
 
+      ticking = true;
       window.requestAnimationFrame(() => {
         const rect = section.getBoundingClientRect();
         const windowH = window.innerHeight;
 
-        // Start animation when section is in upper-mid viewport
         const startOffset = windowH * 0.75;
         const endOffset = windowH * 0.2;
         const totalDistance = rect.height + startOffset - endOffset;
@@ -115,26 +121,48 @@ export default function BookingProcessSection() {
         const rawProgress = currentDistance / totalDistance;
         const p = Math.max(0, Math.min(1, rawProgress));
 
-        setScrollProgress(p);
-
-        // 1. Animate SVG Trail Draw along the mountain path
         if (path) {
-          const total = pathTotalLen || 860;
-          const offset = total * (1 - p);
+          const offset = totalLen * (1 - p);
           path.style.strokeDashoffset = `${offset.toFixed(1)}`;
-
-          // 3. Move illuminated trekker beacon along the drawn curve
           try {
-            const currentLen = total * p;
-            const pt = path.getPointAtLength(currentLen);
-            setBeaconPos({ x: pt.x, y: pt.y });
+            const pt = path.getPointAtLength(totalLen * p);
+            if (beaconRef.current) {
+              beaconRef.current.setAttribute("transform", `translate(${pt.x}, ${pt.y})`);
+            }
           } catch {}
         }
 
+        if (mobileFillRef.current) {
+          mobileFillRef.current.style.height = `${Math.round(p * 100)}%`;
+        }
+
+        const pct = Math.round(p * 100);
+        if (telemetryBarRef.current) {
+          telemetryBarRef.current.style.width = `${pct}%`;
+        }
+        if (telemetryPctRef.current) {
+          telemetryPctRef.current.textContent = `(${pct}%)`;
+        }
+
+        nodeRefs.current.forEach((circle, idx) => {
+          if (!circle) return;
+          const threshold = BOOKING_STEPS[idx]?.triggerPct ?? 0;
+          circle.setAttribute("fill", p >= threshold ? "#3f6e15" : "#d6d0c4");
+        });
+
+        const nextShowBeacon = p > 0.02 && p < 0.98;
+        setBeaconVisible((prev) => (prev === nextShowBeacon ? prev : nextShowBeacon));
+
+        const nextStageIdx = p < 0.25 ? 0 : p < 0.5 ? 1 : p < 0.75 ? 2 : 3;
+        setActiveStepIdx((prev) => (prev === nextStageIdx ? prev : nextStageIdx));
+
+        setPassedFlags((prev) => {
+          const next = BOOKING_STEPS.map((s) => p >= s.triggerPct);
+          return next.every((v, i) => v === prev[i]) ? prev : next;
+        });
+
         ticking = false;
       });
-
-      ticking = true;
     };
 
     const observer = new IntersectionObserver(
@@ -155,33 +183,15 @@ export default function BookingProcessSection() {
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
     };
-  }, [pathTotalLen]);
+  }, []);
 
-  // Current active altitude & stage based on scroll progress
-  const activeStage =
-    scrollProgress < 0.25
-      ? {
-          title: "Route Scouting",
-          alt: "1,350m",
-          step: "01",
-        }
-      : scrollProgress < 0.5
-      ? {
-          title: "Itinerary Fine-Tuning",
-          alt: "2,860m",
-          step: "02",
-        }
-      : scrollProgress < 0.75
-      ? {
-          title: "Logistics & Permitting",
-          alt: "4,200m",
-          step: "03",
-        }
-      : {
-          title: "High Ascent Begins",
-          alt: "5,364m",
-          step: "04",
-        };
+  const stageMeta = [
+    { title: "Route Scouting", alt: "1,350m", step: "01" },
+    { title: "Itinerary Fine-Tuning", alt: "2,860m", step: "02" },
+    { title: "Logistics & Permitting", alt: "4,200m", step: "03" },
+    { title: "High Ascent Begins", alt: "5,364m", step: "04" },
+  ] as const;
+  const activeStage = stageMeta[activeStepIdx] ?? stageMeta[0];
 
   return (
     <section
@@ -227,14 +237,18 @@ export default function BookingProcessSection() {
               </div>
               <div className="w-24 sm:w-32 h-1.5 rounded-full bg-stone-200 overflow-hidden">
                 <div
+                  ref={telemetryBarRef}
                   className="h-full bg-[#3f6e15] rounded-full transition-all duration-100 ease-out"
-                  style={{ width: `${Math.round(scrollProgress * 100)}%` }}
+                  style={{ width: "0%" }}
                 />
               </div>
               <div className="flex items-center gap-1 text-xs font-sans font-bold text-[#111827] tabular-nums">
                 <span>{activeStage.alt}</span>
-                <span className="text-stone-400 font-normal">
-                  ({Math.round(scrollProgress * 100)}%)
+                <span
+                  ref={telemetryPctRef}
+                  className="text-stone-400 font-normal"
+                >
+                  (0%)
                 </span>
               </div>
             </div>
@@ -280,57 +294,69 @@ export default function BookingProcessSection() {
 
             {/* Static Waypoint Nodes */}
             <circle
+              ref={(el) => {
+                nodeRefs.current[0] = el;
+              }}
               cx="460"
               cy="110"
               r="6"
-              fill={scrollProgress >= 0.12 ? "#3f6e15" : "#d6d0c4"}
+              fill="#d6d0c4"
               className="transition-colors duration-300"
             />
             <circle
+              ref={(el) => {
+                nodeRefs.current[1] = el;
+              }}
               cx="540"
               cy="280"
               r="6"
-              fill={scrollProgress >= 0.38 ? "#3f6e15" : "#d6d0c4"}
+              fill="#d6d0c4"
               className="transition-colors duration-300"
             />
             <circle
+              ref={(el) => {
+                nodeRefs.current[2] = el;
+              }}
               cx="460"
               cy="500"
               r="6"
-              fill={scrollProgress >= 0.62 ? "#3f6e15" : "#d6d0c4"}
+              fill="#d6d0c4"
               className="transition-colors duration-300"
             />
             <circle
+              ref={(el) => {
+                nodeRefs.current[3] = el;
+              }}
               cx="540"
               cy="680"
               r="6"
-              fill={scrollProgress >= 0.84 ? "#3f6e15" : "#d6d0c4"}
+              fill="#d6d0c4"
               className="transition-colors duration-300"
             />
 
             {/* ILLUMINATED MOVING TREKKER BEACON */}
-            {scrollProgress > 0.02 && scrollProgress < 0.98 && (
-              <g
-                transform={`translate(${beaconPos.x}, ${beaconPos.y})`}
-                className="transition-transform duration-75 ease-out"
-              >
-                <circle r="12" fill="#3f6e15" fillOpacity="0.25">
-                  <animate
-                    attributeName="r"
-                    values="10;18;10"
-                    dur="2s"
-                    repeatCount="indefinite"
-                  />
-                  <animate
-                    attributeName="opacity"
-                    values="0.5;0.1;0.5"
-                    dur="2s"
-                    repeatCount="indefinite"
-                  />
-                </circle>
-                <circle r="5.5" fill="#3f6e15" stroke="#ffffff" strokeWidth="2" />
-              </g>
-            )}
+            <g
+              ref={beaconRef}
+              transform="translate(460, 110)"
+              style={{ opacity: beaconVisible ? 1 : 0 }}
+              className="transition-opacity duration-200"
+            >
+              <circle r="12" fill="#3f6e15" fillOpacity="0.25">
+                <animate
+                  attributeName="r"
+                  values="10;18;10"
+                  dur="2s"
+                  repeatCount="indefinite"
+                />
+                <animate
+                  attributeName="opacity"
+                  values="0.5;0.1;0.5"
+                  dur="2s"
+                  repeatCount="indefinite"
+                />
+              </circle>
+              <circle r="5.5" fill="#3f6e15" stroke="#ffffff" strokeWidth="2" />
+            </g>
           </svg>
 
           {/* MOBILE CONTINUOUS TRAIL LINE WITH SCROLL FILL */}
@@ -339,8 +365,9 @@ export default function BookingProcessSection() {
             className="lg:hidden absolute left-6 sm:left-8 top-8 bottom-8 w-[2px] bg-stone-200 z-0"
           >
             <div
+              ref={mobileFillRef}
               className="w-full bg-[#3f6e15] transition-all duration-100 ease-out"
-              style={{ height: `${Math.round(scrollProgress * 100)}%` }}
+              style={{ height: "0%" }}
             />
           </div>
 
@@ -349,7 +376,7 @@ export default function BookingProcessSection() {
             {BOOKING_STEPS.map((item, index) => {
               const Icon = item.icon;
               const isEven = index % 2 === 1;
-              const isPassed = scrollProgress >= item.triggerPct;
+              const isPassed = passedFlags[index] ?? false;
 
               return (
                 <div

@@ -29,7 +29,8 @@ export async function POST(request: Request) {
     `resend_verify_ip:${ipAddress}`,
     5,
     15 * 60 * 1000,
-    15 * 60 * 1000
+    15 * 60 * 1000,
+    { failClosed: true }
   );
   if (!rl.allowed) {
     return NextResponse.json(

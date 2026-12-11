@@ -69,7 +69,7 @@ export default function BackgroundAudio() {
   return (
     <div
       className={`fixed right-4 sm:right-6 z-50 transition-all duration-300 ${
-        isTripDetail ? "bottom-20 lg:bottom-6" : "bottom-6"
+        isTripDetail ? "bottom-[144px] lg:bottom-24" : "bottom-24"
       }`}
     >
       <audio

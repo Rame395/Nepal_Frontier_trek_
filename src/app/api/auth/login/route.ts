@@ -35,7 +35,9 @@ export async function POST(request: Request) {
   }
 
   const rlKey = `customer_login_ip:${ipAddress}`;
-  const rl = await checkRateLimit(rlKey, 20, 15 * 60 * 1000, 15 * 60 * 1000);
+  const rl = await checkRateLimit(rlKey, 20, 15 * 60 * 1000, 15 * 60 * 1000, {
+    failClosed: true,
+  });
   if (!rl.allowed) {
     return NextResponse.json(
       {

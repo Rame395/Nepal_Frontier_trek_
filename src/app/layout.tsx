@@ -9,6 +9,7 @@ import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   getDestinationTaxonomy,
+  getNavSearchDocs,
   getNavTrips,
   getSiteSettings,
 } from "@/lib/data";
@@ -21,14 +22,14 @@ import {
 import { Suspense } from "react";
 
 const inter = Inter({
-  variable: "--font-sans",
+  variable: "--font-inter",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 const oswald = Oswald({
-  variable: "--font-heading",
+  variable: "--font-oswald",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   display: "swap",
@@ -92,10 +93,11 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [settings, navTrips, taxonomy] = await Promise.all([
+  const [settings, navTrips, taxonomy, searchDocs] = await Promise.all([
     getSiteSettings(),
     getNavTrips(),
     getDestinationTaxonomy(),
+    getNavSearchDocs(),
   ]);
 
   return (
@@ -120,6 +122,8 @@ export default async function RootLayout({
           <Header
             navTrips={navTrips}
             taxonomy={taxonomy}
+            searchDocs={searchDocs}
+            usdExchangeRate={settings.usdExchangeRate}
             contactPhone={settings.contactPhone}
             contactEmail={settings.contactEmail}
             officeAddress={settings.officeAddress}
