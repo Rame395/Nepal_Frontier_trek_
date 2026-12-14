@@ -37,7 +37,39 @@ const STATIC_MEDIA_CATALOG: MediaCandidate[] = [
   { url: "/images/bridge-wiki-chame.jpg", keywords: ["chame", "manang", "marsyangdi"] },
 ];
 
+const GENERIC_MEDIA_STOPWORDS = new Set([
+  "trek", "trekking", "treks", "nepal", "days", "tour", "tours", "climbing",
+  "himalaya", "himalayan", "himalayas", "mountain", "mountains", "base",
+  "camp", "high", "pass", "passes", "valley", "circuit", "trail", "peak",
+  "ridge", "cultural", "heritage", "scenic", "adventure", "luxury", "short",
+  "budget", "with", "from", "into", "region", "area", "private", "group",
+  "expedition", "expeditions", "journey", "journeys", "views", "view",
+  "best", "classic", "easy", "moderate", "strenuous", "route", "routes",
+]);
+
+function isCrossDestinationMismatch(
+  targetTitleRegion: string,
+  candidateHaystack: string
+): boolean {
+  const target = targetTitleRegion.toLowerCase();
+  const cand = candidateHaystack.toLowerCase();
+
+  if (!/\b(tibet|lhasa|kailash|shigatse)\b/.test(target)) {
+    if (/\b(tibet|lhasa|potala|kailash|shigatse)\b/.test(cand)) return true;
+  }
+  if (!/\b(bhutan|paro|thimphu)\b/.test(target)) {
+    if (/\b(bhutan|paro|thimphu)\b/.test(cand)) return true;
+  }
+  if (!/\b(chitwan|bardia|safari|jungle)\b/.test(target)) {
+    if (/\b(chitwan|bardia|safari|jungle)\b/.test(cand)) return true;
+  }
+  return false;
+}
+
 function scoreMediaCandidate(haystack: string, candidate: MediaCandidate): number {
+  if (isCrossDestinationMismatch(haystack, `${candidate.url} ${candidate.keywords.join(" ")}`)) {
+    return 0;
+  }
   let score = 0;
   for (const kw of candidate.keywords) {
     if (haystack.includes(kw)) score += kw.length > 6 ? 3 : 2;
@@ -45,11 +77,11 @@ function scoreMediaCandidate(haystack: string, candidate: MediaCandidate): numbe
   return score + (score > 0 ? candidate.priority ?? 0 : 0);
 }
 
-async function buildMediaPool(): Promise<MediaCandidate[]> {
+async function buildFallbackMediaPool(): Promise<MediaCandidate[]> {
   const candidates: MediaCandidate[] = [...STATIC_MEDIA_CATALOG];
   const seen = new Set(candidates.map((c) => c.url));
 
-  // 1. Scan local public/images/trips directory
+  // Scan local public/images/trips directory as offline fallback
   try {
     const publicDir = path.join(process.cwd(), "public", "images", "trips");
     if (fs.existsSync(publicDir)) {
@@ -67,29 +99,6 @@ async function buildMediaPool(): Promise<MediaCandidate[]> {
     }
   } catch {}
 
-  // 2. Include admin-uploaded trip images from PostgreSQL
-  try {
-    const existingTrips = await prisma.trip.findMany({
-      where: { image: { startsWith: "/api/uploads/" } },
-      select: { name: true, region: true, area: true, image: true, gallery: true },
-      take: 80,
-    });
-    for (const row of existingTrips) {
-      const kws = `${row.name} ${row.region ?? ""} ${row.area}`
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, " ")
-        .split(/\s+/)
-        .filter((w) => w.length >= 4 && !["trek", "nepal", "days", "tour", "climbing"].includes(w));
-
-      if (kws.length === 0) continue;
-      for (const imgUrl of [row.image, ...(row.gallery ?? [])]) {
-        if (!imgUrl || !imgUrl.startsWith("/api/uploads/") || seen.has(imgUrl)) continue;
-        seen.add(imgUrl);
-        candidates.push({ url: imgUrl, keywords: kws, priority: 1 });
-      }
-    }
-  } catch {}
-
   return candidates;
 }
 
@@ -99,17 +108,6 @@ export async function pickBestImageForText(
   fallback = "/images/trips/everest.jpg",
   options?: { folder?: "trips" | "blog"; labelSlug?: string }
 ): Promise<string> {
-  const pool = await buildMediaPool();
-  const lower = haystack.toLowerCase();
-  const ranked = pool
-    .map((m) => ({ url: m.url, score: scoreMediaCandidate(lower, m) }))
-    .filter((m) => m.score > 0)
-    .sort((a, b) => b.score - a.score);
-
-  if (ranked[0] && ranked[0].score >= 4) {
-    return ranked[0].url;
-  }
-
   const fetched = await fetchAndCacheInternetImages({
     query: haystack,
     folder: options?.folder ?? "blog",
@@ -117,6 +115,13 @@ export async function pickBestImageForText(
     limit: 1,
   });
   if (fetched[0]) return fetched[0];
+
+  const pool = await buildFallbackMediaPool();
+  const lower = haystack.toLowerCase();
+  const ranked = pool
+    .map((m) => ({ url: m.url, score: scoreMediaCandidate(lower, m) }))
+    .filter((m) => m.score >= 3)
+    .sort((a, b) => b.score - a.score);
 
   return ranked[0]?.url || fallback;
 }
@@ -150,7 +155,7 @@ export async function autoLinkMediaAndGuides(
           orderBy: { updatedAt: "desc" },
         })
       : Promise.resolve<TravelGuideSummaryDTO[]>([]),
-    linkMedia ? buildMediaPool() : Promise.resolve<MediaCandidate[]>([]),
+    linkMedia ? buildFallbackMediaPool() : Promise.resolve<MediaCandidate[]>([]),
   ]);
 
   let heroImage = trip.heroImage;
@@ -159,42 +164,41 @@ export async function autoLinkMediaAndGuides(
   let linkedImagesCount = 0;
 
   if (linkMedia) {
-    const tripHaystack = `${trip.name} ${trip.regionName} ${trip.area} ${trip.categoryNames.join(" ")} ${trip.overview}`.toLowerCase();
-    const rankedMedia = mediaPool
-      .map((m) => ({ url: m.url, score: scoreMediaCandidate(tripHaystack, m) }))
-      .filter((m) => m.score > 0)
-      .sort((a, b) => b.score - a.score);
+    const tripHaystack = `${trip.name} ${trip.regionName} ${trip.area}`.toLowerCase();
 
-    const topScore = rankedMedia[0]?.score ?? 0;
-    const internetUrls =
-      topScore < 4 || rankedMedia.length < 3
-        ? await fetchAndCacheInternetImages({
-            query: `${trip.name} ${trip.regionName || trip.area}`.trim(),
-            folder: "trips",
-            labelSlug: trip.slug || trip.name,
-            limit: 3,
-          })
+    // Always fetch fresh, trek-specific photos from the internet first
+    const internetUrls = await fetchAndCacheInternetImages({
+      query: trip.name,
+      folder: "trips",
+      labelSlug: trip.slug || trip.name,
+      limit: 4,
+    });
+
+    const rankedFallback =
+      internetUrls.length === 0
+        ? mediaPool
+            .map((m) => ({ url: m.url, score: scoreMediaCandidate(tripHaystack, m) }))
+            .filter((m) => m.score >= 3)
+            .sort((a, b) => b.score - a.score)
         : [];
 
-    // Prefer strong local client photos first; use fetched local WebPs when no strong local match or to enrich gallery
-    const mergedUrls =
-      topScore >= 4
-        ? Array.from(new Set([...rankedMedia.map((m) => m.url), ...internetUrls]))
-        : Array.from(new Set([...internetUrls, ...rankedMedia.map((m) => m.url)]));
+    const mergedUrls = Array.from(
+      new Set([...internetUrls, ...rankedFallback.map((m) => m.url)])
+    );
 
     heroImage = mergedUrls[0] || "/images/trips/everest.jpg";
     gallery = mergedUrls.slice(1, 5);
     linkedImagesCount = mergedUrls.length > 0 ? 1 + gallery.length : 0;
 
-    // Add fetched WebP images into the pool so itinerary days can also use them
+    // Add fetched internet WebP images into the pool so itinerary days can also use them
     const tripKeywords = `${trip.name} ${trip.regionName} ${trip.area}`
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, " ")
       .split(/\s+/)
-      .filter((w) => w.length >= 4);
+      .filter((w) => w.length >= 4 && !GENERIC_MEDIA_STOPWORDS.has(w));
     for (const fetchedUrl of internetUrls) {
       if (!mediaPool.some((m) => m.url === fetchedUrl)) {
-        mediaPool.push({ url: fetchedUrl, keywords: tripKeywords, priority: 1 });
+        mediaPool.push({ url: fetchedUrl, keywords: tripKeywords, priority: 3 });
       }
     }
   }

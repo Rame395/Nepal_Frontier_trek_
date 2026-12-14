@@ -21,10 +21,22 @@ const EXCLUDED_WIKIMEDIA_TERMS = [
   "stamp",
   "route_map",
   "elevation",
+  "istock",
+  "shutterstock",
+  "alamy",
+  "getty",
+  "dreamstime",
+  "123rf",
+  "watermark",
 ];
 
 function sanitizeQuery(raw: string): string {
   return raw
+    .replace(/\b\d+\s*days?\b/gi, " ")
+    .replace(
+      /\b(trek|trekking|tour|tours|expedition|region|area|short|classic|luxury|budget|private|group|from|with|via|and|the|nepal)\b/gi,
+      " "
+    )
     .replace(/[^a-zA-Z0-9\s-]/g, " ")
     .replace(/\s+/g, " ")
     .trim()
@@ -130,11 +142,19 @@ async function searchWikimediaCommons(query: string): Promise<string[]> {
     };
 
     const pages = Object.values(data.query?.pages ?? {});
-    const candidates: string[] = [];
+    const scored: Array<{ url: string; score: number }> = [];
+    const allowTibet = /\b(tibet|lhasa|kailash)\b/i.test(query);
+    const queryTokens = query
+      .toLowerCase()
+      .split(/\s+/)
+      .filter((w) => w.length >= 3);
 
     for (const page of pages) {
       const titleLower = (page.title ?? "").toLowerCase();
       if (EXCLUDED_WIKIMEDIA_TERMS.some((term) => titleLower.includes(term))) {
+        continue;
+      }
+      if (!allowTibet && /\b(tibet|lhasa|potala|kailash)\b/.test(titleLower)) {
         continue;
       }
       const info = page.imageinfo?.[0];
@@ -152,10 +172,15 @@ async function searchWikimediaCommons(query: string): Promise<string[]> {
       if (w < 800 || h < 500 || w < h) continue;
 
       const picked = info.thumburl || info.url;
-      if (picked) candidates.push(picked);
+      if (!picked) continue;
+
+      const tokenHits = queryTokens.filter((t) => titleLower.includes(t)).length;
+      scored.push({ url: picked, score: tokenHits });
     }
 
-    return candidates;
+    // Prefer images whose Wikimedia title directly matches the trek name
+    scored.sort((a, b) => b.score - a.score);
+    return scored.map((s) => s.url);
   } catch {
     return [];
   }
