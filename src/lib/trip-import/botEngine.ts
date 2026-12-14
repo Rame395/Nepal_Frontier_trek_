@@ -192,9 +192,13 @@ async function callLlmForJson(params: {
   let lastError = "Extraction failed";
 
   if (geminiKey) {
-    const primaryModel = process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
+    const envModel = process.env.GEMINI_MODEL?.trim();
+    const primaryModel =
+      envModel && envModel !== "gemini-2.0-flash"
+        ? envModel
+        : "gemini-2.5-flash";
     const modelChain = Array.from(
-      new Set([primaryModel, "gemini-2.5-flash-lite", "gemini-2.0-flash"])
+      new Set([primaryModel, "gemini-3.8-flash", "gemini-2.5-flash-lite"])
     );
 
     const parts: Array<Record<string, unknown>> = [{ text: params.prompt }];
