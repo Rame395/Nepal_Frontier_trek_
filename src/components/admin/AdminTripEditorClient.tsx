@@ -3405,7 +3405,9 @@ export default function AdminTripEditorClient({
                           />
                         </div>
                         <div>
-                          <label className={LABEL_CLS}>Walking Duration</label>
+                          <label className={LABEL_CLS}>
+                            Duration (Walk / Drive)
+                          </label>
                           <input
                             type="text"
                             disabled={!canWrite}
@@ -3418,7 +3420,7 @@ export default function AdminTripEditorClient({
                               };
                               setForm((prev) => ({ ...prev, itinerary: next }));
                             }}
-                            placeholder="e.g. 5–6 hrs"
+                            placeholder="e.g. 5–6 hrs walk / 6–7 hrs drive"
                             className={INPUT_CLS}
                           />
                         </div>

@@ -359,10 +359,9 @@ CRITICAL ANTI-HALLUCINATION & ACCURACY RULES:
 4. For itinerary stages:
    - NEVER compress or summarize day descriptions ("note") into a short 1-sentence blurb! Preserve ALL route details, viewpoints, villages, pacing/rhythm advice, lodge arrival notes, and "Trekking tips:" from the source document as full, rich multi-paragraph text (separated by \n\n).
    - Use the OVERNIGHT / DESTINATION elevation for "altitude" (meters integer as string, e.g. "4950"). If a stage climbs a higher pass/summit (like Kala Patthar 5644m or Lobuche Summit 6119m) and then descends to sleep at a lower village, use the sleeping camp altitude if known or flag it in "reviewFlags".
-   - If a stage is a driving, bus, or flight day (e.g. "6-7 hours drive/bus" or "35-min flight") with NO trekking on foot, set "durationHrs" to "" (empty string — "durationHrs" is ONLY for walking/trekking hours!), and state the driving/flight duration inside "note" and "transport" instead.
+   - Extract walking OR driving/bus duration into "durationHrs" (e.g. "5-6 hrs walk" or "6-7 hrs drive").
    - Normalize "dayLabel" to "Day 1", "Day 2", etc.
-5. For "customSections", preserve valuable trail/destination thematic sections from the document such as "Why Choose...", "Landscape & Culture", "Best Time / Season", "Weather & Temperature", "Permits", and "Altitude & Safety" (placement: "overview" or "know_before_you_go", style: "article" | "callout" | "note" | "warning").
-   - DO NOT include website booking/checkout boilerplate such as "How to Customize Your Trip", "Booking Steps", "Select your preferred add-ons", or "Complete your booking" — our site uses direct WhatsApp/inquiry booking instead.
+5. For "customSections", preserve all valuable thematic sections from the document such as "Why Choose...", "Landscape & Culture", "Best Time / Season", "Weather & Temperature", "Permits", "Add-ons & Options", and "How to Customize Your Trip" (placement: "overview" or "know_before_you_go", style: "article" | "callout" | "note" | "warning").
 6. Group inclusions cleanly into "includeGroups" and exclusions into "excludeGroups" using icons from: ${SERVICE_ICONS.join(", ")}. Also provide flat arrays "includesFlat" and "excludesFlat".
 7. Extract all FAQs into "faqs" ([{ "question": "...", "answer": "..." }]).
 8. Return ONLY valid JSON matching this exact shape:
@@ -477,27 +476,16 @@ export async function runBotExtraction(params: {
   const itinerary: ParsedItineraryDay[] = Array.isArray(rawObj.itinerary)
     ? rawObj.itinerary.map((d, idx) => {
         const obj = (d ?? {}) as Record<string, unknown>;
-        const titleStr = asString(obj.title);
-        const transportStr = asString(obj.transport);
-        const rawDuration = asString(obj.durationHrs);
-        const isPureTransitDay =
-          /\b(bus|drive|driving|flight|fly|jeep|car|vehicle|transfer|arrival|departure)\b/i.test(
-            `${titleStr} ${transportStr}`
-          ) &&
-          !/\b(trek|walk|hike|hiking|climb|ascend|descend|on foot)\b/i.test(
-            `${titleStr} ${transportStr}`
-          );
-
         return {
           dayLabel: asString(obj.dayLabel) || `Day ${idx + 1}`,
-          title: titleStr,
+          title: asString(obj.title),
           altitude: asIntString(obj.altitude),
           note: asString(obj.note),
           meals: asString(obj.meals),
           accommodation: asString(obj.accommodation),
           distanceKm: asDecimalString(obj.distanceKm),
-          durationHrs: isPureTransitDay ? "" : rawDuration,
-          transport: transportStr,
+          durationHrs: asString(obj.durationHrs),
+          transport: asString(obj.transport),
         };
       })
     : [];
@@ -523,18 +511,7 @@ export async function runBotExtraction(params: {
             placement,
           };
         })
-        .filter((s) => {
-          if (!s.title && !s.content) return false;
-          const hay = `${s.title} ${s.content}`.toLowerCase();
-          if (
-            hay.includes("how to customize your trip") ||
-            hay.includes("select your preferred add-ons") ||
-            hay.includes("complete your booking")
-          ) {
-            return false;
-          }
-          return true;
-        })
+        .filter((s) => s.title || s.content)
     : [];
 
   const priceTiers: ParsedPriceTier[] = Array.isArray(rawObj.priceTiers)
