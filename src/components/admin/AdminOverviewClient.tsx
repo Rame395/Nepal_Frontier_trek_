@@ -8,10 +8,20 @@ import {
   Layers,
   Mail,
   MapPin,
+  MessageCircle,
   MessageSquare,
   Mountain,
+  Plus,
   ShieldCheck,
 } from "lucide-react";
+import {
+  bookingStatusBadge,
+  paymentStatusBadge,
+} from "./AdminBookingsClient";
+import {
+  inquiryStatusBadge,
+  priorityBadge,
+} from "./AdminInquiriesClient";
 import AdminShell, { type AdminIdentityDTO } from "./AdminShell";
 
 export interface AdminOverviewStatsDTO {
@@ -35,9 +45,13 @@ export interface RecentBookingDTO {
   reference: string;
   tripName: string;
   customerName: string;
+  customerEmail: string;
+  customerPhone: string | null;
   travellers: number;
   totalAmount: number;
+  currency: string;
   status: string;
+  paymentStatus: string;
   createdAt: string;
 }
 
@@ -45,6 +59,10 @@ export interface RecentInquiryDTO {
   id: string;
   reference: string;
   fullName: string;
+  email: string;
+  phone: string | null;
+  whatsapp: string | null;
+  country: string | null;
   interest: string | null;
   type: string;
   status: string;
@@ -276,16 +294,23 @@ export default function AdminOverviewClient({
         <div className="grid gap-6 lg:grid-cols-2">
           {canReadBookings && (
             <section className="rounded-2xl border border-[#e2dfd7] bg-white p-6 shadow-xs space-y-4">
-              <div className="flex items-center justify-between border-b border-[#eae6dd] pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#eae6dd] pb-3">
                 <div className="flex items-center gap-2 text-[#f7841e]">
                   <CalendarClock className="h-4 w-4 text-[#f7841e]" />
                   <h2 className="font-heading font-bold text-lg text-[#102019]">
                     Recent Bookings
                   </h2>
+                  <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+                    {stats.bookingsPending} pending
+                  </span>
                 </div>
-                <span className="text-xs font-medium text-[#4e5e56]">
-                  Latest {recentBookings.length}
-                </span>
+                <Link
+                  href="/admin/bookings"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#de7110] hover:underline"
+                >
+                  <span>Manage All ({stats.bookingsTotal})</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
 
               {recentBookings.length > 0 ? (
@@ -294,57 +319,113 @@ export default function AdminOverviewClient({
                     <thead>
                       <tr className="border-b border-[#e2dfd7] text-xs font-semibold uppercase tracking-wider text-[#4e5e56]">
                         <th className="pb-2.5 pr-3">Ref</th>
-                        <th className="pb-2.5 pr-3">Trip</th>
-                        <th className="pb-2.5 pr-3">Guest</th>
+                        <th className="pb-2.5 pr-3">Trip &amp; Guest</th>
                         <th className="pb-2.5 pr-3">Tariff</th>
-                        <th className="pb-2.5">Status</th>
+                        <th className="pb-2.5 pr-3">Status</th>
+                        <th className="pb-2.5 text-right">Contact</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#eae6dd]">
-                      {recentBookings.map((b) => (
-                        <tr key={b.id} className="hover:bg-[#f7f6f2]/80">
-                          <td className="py-3 pr-3 font-mono text-xs font-medium text-[#f7841e] whitespace-nowrap">
-                            {b.reference}
-                          </td>
-                          <td className="py-3 pr-3 font-medium text-[#102019] truncate max-w-[160px]">
-                            {b.tripName}
-                          </td>
-                          <td className="py-3 pr-3 text-[#4e5e56] truncate max-w-[120px]">
-                            {b.customerName}
-                          </td>
-                          <td className="py-3 pr-3 font-semibold text-[#f7841e] tabular-nums whitespace-nowrap">
-                            ${b.totalAmount.toLocaleString("en-US")}
-                          </td>
-                          <td className="py-3">
-                            <span className="inline-block rounded-full border border-[#e2dfd7] bg-[#f2efe9] px-2.5 py-0.5 text-xs font-semibold text-[#102019]">
-                              {b.status}
-                            </span>
-                          </td>
-                        </tr>
-                      ))}
+                      {recentBookings.map((b) => {
+                        const waNum = (b.customerPhone ?? "").replace(/[^\d]/g, "");
+                        return (
+                          <tr key={b.id} className="hover:bg-[#f7f6f2]/80">
+                            <td className="py-3 pr-3 font-mono text-xs font-medium text-[#f7841e] whitespace-nowrap">
+                              {b.reference}
+                            </td>
+                            <td className="py-3 pr-3">
+                              <p className="font-medium text-[#102019] truncate max-w-[170px]">
+                                {b.tripName}
+                              </p>
+                              <p className="text-xs text-[#4e5e56] truncate max-w-[170px]">
+                                {b.customerName} · {b.travellers} pax
+                              </p>
+                            </td>
+                            <td className="py-3 pr-3 whitespace-nowrap">
+                              <p className="font-semibold text-[#102019] tabular-nums">
+                                {b.currency} {b.totalAmount.toLocaleString("en-US")}
+                              </p>
+                              <span
+                                className={`inline-block rounded-full border px-1.5 py-0.2 text-[10px] font-semibold ${paymentStatusBadge(
+                                  b.paymentStatus
+                                )}`}
+                              >
+                                {b.paymentStatus}
+                              </span>
+                            </td>
+                            <td className="py-3 pr-3">
+                              <span
+                                className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${bookingStatusBadge(
+                                  b.status
+                                )}`}
+                              >
+                                {b.status}
+                              </span>
+                            </td>
+                            <td className="py-3 text-right whitespace-nowrap">
+                              <div className="inline-flex items-center gap-1">
+                                {waNum && (
+                                  <a
+                                    href={`https://wa.me/${waNum}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    title="WhatsApp Guest"
+                                    className="rounded-lg border border-emerald-200 bg-emerald-50 p-1.5 text-emerald-700 hover:bg-emerald-100"
+                                  >
+                                    <MessageCircle className="h-3.5 w-3.5" />
+                                  </a>
+                                )}
+                                <a
+                                  href={`mailto:${b.customerEmail}`}
+                                  title="Email Guest"
+                                  className="rounded-lg border border-[#e2dfd7] bg-white p-1.5 text-[#102019] hover:border-[#f7841e]"
+                                >
+                                  <Mail className="h-3.5 w-3.5" />
+                                </a>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
               ) : (
-                <p className="py-6 text-center text-sm text-[#4e5e56]">
-                  No booking requests recorded yet.
-                </p>
+                <div className="py-6 text-center space-y-3">
+                  <p className="text-sm text-[#4e5e56]">
+                    No booking requests recorded yet.
+                  </p>
+                  <Link
+                    href="/admin/bookings"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#e2dfd7] bg-[#faf8f4] px-3.5 py-2 text-xs font-semibold text-[#102019] hover:border-[#f7841e] hover:text-[#de7110] transition-colors"
+                  >
+                    <Plus className="h-3.5 w-3.5 text-[#f7841e]" />
+                    <span>Open Bookings Desk / Log WhatsApp Booking</span>
+                  </Link>
+                </div>
               )}
             </section>
           )}
 
           {canReadCrm && (
             <section className="rounded-2xl border border-[#e2dfd7] bg-white p-6 shadow-xs space-y-4">
-              <div className="flex items-center justify-between border-b border-[#eae6dd] pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#eae6dd] pb-3">
                 <div className="flex items-center gap-2 text-[#f7841e]">
                   <Mail className="h-4 w-4 text-[#f7841e]" />
                   <h2 className="font-heading font-bold text-lg text-[#102019]">
                     Recent Inquiries
                   </h2>
+                  <span className="rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[11px] font-semibold text-sky-800">
+                    {stats.inquiriesNew} new
+                  </span>
                 </div>
-                <span className="text-xs font-medium text-[#4e5e56]">
-                  Latest {recentInquiries.length}
-                </span>
+                <Link
+                  href="/admin/inquiries"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#de7110] hover:underline"
+                >
+                  <span>Open CRM ({stats.inquiriesTotal})</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
 
               {recentInquiries.length > 0 ? (
@@ -353,37 +434,91 @@ export default function AdminOverviewClient({
                     <thead>
                       <tr className="border-b border-[#e2dfd7] text-xs font-semibold uppercase tracking-wider text-[#4e5e56]">
                         <th className="pb-2.5 pr-3">Ref</th>
-                        <th className="pb-2.5 pr-3">Guest</th>
-                        <th className="pb-2.5 pr-3">Interest / Type</th>
-                        <th className="pb-2.5">Status</th>
+                        <th className="pb-2.5 pr-3">Guest &amp; Interest</th>
+                        <th className="pb-2.5 pr-3">Priority</th>
+                        <th className="pb-2.5 pr-3">Status</th>
+                        <th className="pb-2.5 text-right">Contact</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#eae6dd]">
-                      {recentInquiries.map((inq) => (
-                        <tr key={inq.id} className="hover:bg-[#f7f6f2]/80">
-                          <td className="py-3 pr-3 font-mono text-xs font-medium text-[#f7841e] whitespace-nowrap">
-                            {inq.reference}
-                          </td>
-                          <td className="py-3 pr-3 font-medium text-[#102019] truncate max-w-[140px]">
-                            {inq.fullName}
-                          </td>
-                          <td className="py-3 pr-3 text-[#4e5e56] truncate max-w-[160px]">
-                            {inq.interest || inq.type}
-                          </td>
-                          <td className="py-3">
-                            <span className="inline-block rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-[#f7841e]">
-                              {inq.status}
-                            </span>
-                          </td>
-                        </tr>
-                      ))}
+                      {recentInquiries.map((inq) => {
+                        const waNum = (inq.whatsapp || inq.phone || "").replace(
+                          /[^\d]/g,
+                          ""
+                        );
+                        return (
+                          <tr key={inq.id} className="hover:bg-[#f7f6f2]/80">
+                            <td className="py-3 pr-3 font-mono text-xs font-medium text-[#f7841e] whitespace-nowrap">
+                              {inq.reference}
+                            </td>
+                            <td className="py-3 pr-3">
+                              <p className="font-medium text-[#102019] truncate max-w-[170px]">
+                                {inq.fullName}
+                                {inq.country ? ` (${inq.country})` : ""}
+                              </p>
+                              <p className="text-xs text-[#4e5e56] truncate max-w-[170px]">
+                                {inq.interest || inq.type}
+                              </p>
+                            </td>
+                            <td className="py-3 pr-3">
+                              <span
+                                className={`inline-block rounded-full border px-2 py-0.5 text-[11px] font-semibold ${priorityBadge(
+                                  inq.priority
+                                )}`}
+                              >
+                                {inq.priority}
+                              </span>
+                            </td>
+                            <td className="py-3 pr-3">
+                              <span
+                                className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${inquiryStatusBadge(
+                                  inq.status
+                                )}`}
+                              >
+                                {inq.status}
+                              </span>
+                            </td>
+                            <td className="py-3 text-right whitespace-nowrap">
+                              <div className="inline-flex items-center gap-1">
+                                {waNum && (
+                                  <a
+                                    href={`https://wa.me/${waNum}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    title="WhatsApp Lead"
+                                    className="rounded-lg border border-emerald-200 bg-emerald-50 p-1.5 text-emerald-700 hover:bg-emerald-100"
+                                  >
+                                    <MessageCircle className="h-3.5 w-3.5" />
+                                  </a>
+                                )}
+                                <a
+                                  href={`mailto:${inq.email}`}
+                                  title="Email Lead"
+                                  className="rounded-lg border border-[#e2dfd7] bg-white p-1.5 text-[#102019] hover:border-[#f7841e]"
+                                >
+                                  <Mail className="h-3.5 w-3.5" />
+                                </a>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
               ) : (
-                <p className="py-6 text-center text-sm text-[#4e5e56]">
-                  No customer inquiries recorded yet.
-                </p>
+                <div className="py-6 text-center space-y-3">
+                  <p className="text-sm text-[#4e5e56]">
+                    No customer inquiries recorded yet.
+                  </p>
+                  <Link
+                    href="/admin/inquiries"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#e2dfd7] bg-[#faf8f4] px-3.5 py-2 text-xs font-semibold text-[#102019] hover:border-[#f7841e] hover:text-[#de7110] transition-colors"
+                  >
+                    <Plus className="h-3.5 w-3.5 text-[#f7841e]" />
+                    <span>Open Inquiries CRM / Log WhatsApp Lead</span>
+                  </Link>
+                </div>
               )}
             </section>
           )}

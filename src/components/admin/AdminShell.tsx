@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   BookOpen,
   Building2,
+  CalendarClock,
   FileCheck2,
   FileText,
   Globe2,
@@ -14,6 +15,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageSquare,
   MessageSquareQuote,
   Mountain,
   Search,
@@ -55,6 +57,8 @@ export default function AdminShell({
   const canWriteTrips = permissions.includes("trips:write");
   const canWriteJournal = permissions.includes("journal:write");
   const canWriteSeo = permissions.includes("seo:write");
+  const canReadBookings = permissions.includes("bookings:read");
+  const canReadCrm = permissions.includes("crm:read");
 
   const navItems = [
     {
@@ -63,6 +67,20 @@ export default function AdminShell({
       icon: LayoutDashboard,
       visible: true,
       exact: true,
+    },
+    {
+      href: "/admin/bookings",
+      label: "Bookings Desk",
+      icon: CalendarClock,
+      visible: canReadBookings,
+      exact: false,
+    },
+    {
+      href: "/admin/inquiries",
+      label: "Inquiries & CRM",
+      icon: MessageSquare,
+      visible: canReadCrm,
+      exact: false,
     },
     {
       href: "/admin/taxonomy",

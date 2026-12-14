@@ -19,6 +19,8 @@ import type {
   NavSearchDocsDTO,
   NavTripDTO,
   PageSeoDTO,
+  PartnerTrackDTO,
+  PartnerWithUsConfigDTO,
   SiteSettingDTO,
   TeamMemberDTO,
   TrekRouteDTO,
@@ -96,6 +98,100 @@ function parseHeroSlides(raw: unknown): HeroSlideDTO[] {
   return parsed.length > 0 ? parsed : HERO_SLIDES;
 }
 
+export const DEFAULT_PARTNER_WITH_US: PartnerWithUsConfigDTO = {
+  eyebrow: "B2B & Agency Partnerships · Kathmandu, Nepal",
+  title: "Partner With Us",
+  subtitle:
+    "Trusted Himalayan ground operations for international travel agencies, group leaders, adventure clubs, and outdoor creators.",
+  heroImage: "/images/partner-with-us-hero.jpg",
+  tracks: [
+    {
+      badge: "B2B Ground Handling",
+      title: "International Travel Agencies & Tour Operators",
+      desc: "Reliable on-the-ground execution across Nepal, Tibet, and Bhutan with transparent net B2B rates, licensed Sherpa & Tamang guides, and seamless airport-to-trailhead logistics.",
+    },
+    {
+      badge: "Custom Departures",
+      title: "Group Leaders, Clubs & Universities",
+      desc: "Dedicated expedition leaders, custom pacing, daily pulse-oximeter safety checks, and flexible teahouse or camping arrangements tailored for private groups.",
+    },
+    {
+      badge: "Media & Creators",
+      title: "Outdoor Brands, Filmmakers & Creators",
+      desc: "Full permit processing, local fixers, high-altitude porters, helicopter charters, and location support for documentaries, brand shoots, and editorial expeditions.",
+    },
+    {
+      badge: "Affiliate & Referral",
+      title: "Independent Advisors & Trekking Ambassadors",
+      desc: "Simple referral coordination with dedicated Kathmandu desk support, fast itinerary quotes, and transparent partner commissions on confirmed bookings.",
+    },
+  ],
+  whatWeHandle: [
+    "TIMS, National Park, Conservation Area & Restricted Area Permits",
+    "Domestic mountain flights (Lukla, Jomsom, Pokhara) & private 4WD transfers",
+    "Vetted mountain teahouses, boutique Kathmandu hotels & dining logistics",
+    "IPPG-aligned porter welfare (20 kg load limit, insured & properly equipped)",
+    "Emergency helicopter evacuation coordination & high-altitude medical kits",
+    "Fast 24-hour B2B itinerary customization and group pricing quotes",
+  ],
+  ctaTitle: "Start a Partnership Conversation",
+  ctaDescription:
+    "Share your upcoming group dates, target regions, or agency requirements. Our Kathmandu operations team replies with net rates and logistics within 24 hours.",
+};
+
+function parsePartnerWithUs(raw: unknown): PartnerWithUsConfigDTO {
+  if (!raw || typeof raw !== "object") return DEFAULT_PARTNER_WITH_US;
+  const r = raw as Record<string, unknown>;
+  const tracks: PartnerTrackDTO[] = Array.isArray(r.tracks)
+    ? r.tracks
+        .filter((t): t is Record<string, unknown> => Boolean(t && typeof t === "object"))
+        .map((t) => ({
+          badge: typeof t.badge === "string" ? t.badge.trim() : "",
+          title: typeof t.title === "string" ? t.title.trim() : "",
+          desc: typeof t.desc === "string" ? t.desc.trim() : "",
+        }))
+        .filter((t) => t.title)
+    : [];
+
+  const whatWeHandle = Array.isArray(r.whatWeHandle)
+    ? r.whatWeHandle
+        .filter((s): s is string => typeof s === "string" && s.trim().length > 0)
+        .map((s) => s.trim())
+    : [];
+
+  return {
+    eyebrow:
+      typeof r.eyebrow === "string" && r.eyebrow.trim()
+        ? r.eyebrow.trim()
+        : DEFAULT_PARTNER_WITH_US.eyebrow,
+    title:
+      typeof r.title === "string" && r.title.trim()
+        ? r.title.trim()
+        : DEFAULT_PARTNER_WITH_US.title,
+    subtitle:
+      typeof r.subtitle === "string" && r.subtitle.trim()
+        ? r.subtitle.trim()
+        : DEFAULT_PARTNER_WITH_US.subtitle,
+    heroImage:
+      typeof r.heroImage === "string" && r.heroImage.trim()
+        ? r.heroImage.trim()
+        : DEFAULT_PARTNER_WITH_US.heroImage,
+    tracks: tracks.length > 0 ? tracks : DEFAULT_PARTNER_WITH_US.tracks,
+    whatWeHandle:
+      whatWeHandle.length > 0
+        ? whatWeHandle
+        : DEFAULT_PARTNER_WITH_US.whatWeHandle,
+    ctaTitle:
+      typeof r.ctaTitle === "string" && r.ctaTitle.trim()
+        ? r.ctaTitle.trim()
+        : DEFAULT_PARTNER_WITH_US.ctaTitle,
+    ctaDescription:
+      typeof r.ctaDescription === "string" && r.ctaDescription.trim()
+        ? r.ctaDescription.trim()
+        : DEFAULT_PARTNER_WITH_US.ctaDescription,
+  };
+}
+
 const DEFAULT_SITE_SETTINGS: SiteSettingDTO = {
   id: "default",
   siteName: "Nepal Frontier Trek",
@@ -130,6 +226,7 @@ const DEFAULT_SITE_SETTINGS: SiteSettingDTO = {
     "Licensed Kathmandu Sherpa guides leading Everest Base Camp, Annapurna Circuit, Manaslu, Langtang, Tibet & Bhutan treks. Transparent pricing, acclimatization-first itineraries, and 24/7 mountain safety.",
   defaultOgImage: "/images/trips/hero-ama-dablam.jpg",
   heroSlides: HERO_SLIDES,
+  partnerWithUs: DEFAULT_PARTNER_WITH_US,
 };
 
 type PrismaTripFull = NonNullable<
@@ -306,6 +403,7 @@ export async function getAdminSiteSettings(): Promise<SiteSettingDTO> {
     defaultMetaDescription: row.defaultMetaDescription,
     defaultOgImage: row.defaultOgImage,
     heroSlides: parseHeroSlides(row.heroSlides),
+    partnerWithUs: parsePartnerWithUs(row.partnerWithUs),
   };
 }
 

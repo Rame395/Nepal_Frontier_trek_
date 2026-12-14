@@ -665,6 +665,9 @@ model SiteSetting {
   // Homepage Hero Slides (JSON array of HeroSlideDTO)
   heroSlides             Json?
 
+  // Partner With Us page config (JSON of PartnerWithUsConfigDTO)
+  partnerWithUs          Json?
+
   updatedAt              DateTime @updatedAt
 }
 

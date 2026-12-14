@@ -366,6 +366,23 @@ export interface HeroSlideDTO {
   skyTone?: "light" | "dark";
 }
 
+export interface PartnerTrackDTO {
+  badge: string;
+  title: string;
+  desc: string;
+}
+
+export interface PartnerWithUsConfigDTO {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  heroImage: string;
+  tracks: PartnerTrackDTO[];
+  whatWeHandle: string[];
+  ctaTitle: string;
+  ctaDescription: string;
+}
+
 export interface SiteSettingDTO {
   id: string;
   siteName: string;
@@ -397,6 +414,7 @@ export interface SiteSettingDTO {
   defaultMetaDescription: string;
   defaultOgImage: string;
   heroSlides: HeroSlideDTO[];
+  partnerWithUs?: PartnerWithUsConfigDTO | null;
 }
 
 export interface PageSeoDTO {

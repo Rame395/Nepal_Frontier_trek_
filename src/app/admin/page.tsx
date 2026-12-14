@@ -41,15 +41,19 @@ async function AdminOverviewGate() {
     canReadBookings
       ? prisma.booking.findMany({
           orderBy: { createdAt: "desc" },
-          take: 5,
+          take: 6,
           select: {
             id: true,
             reference: true,
             tripName: true,
             customerName: true,
+            customerEmail: true,
+            customerPhone: true,
             travellers: true,
             totalAmount: true,
+            currency: true,
             status: true,
+            paymentStatus: true,
             createdAt: true,
           },
         })
@@ -57,11 +61,15 @@ async function AdminOverviewGate() {
     canReadCrm
       ? prisma.inquiry.findMany({
           orderBy: { createdAt: "desc" },
-          take: 5,
+          take: 6,
           select: {
             id: true,
             reference: true,
             fullName: true,
+            email: true,
+            phone: true,
+            whatsapp: true,
+            country: true,
             interest: true,
             type: true,
             status: true,

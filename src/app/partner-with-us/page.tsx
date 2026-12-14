@@ -7,68 +7,73 @@ import {
   Compass,
   Handshake,
   Mail,
+  MapPin,
   MessageCircle,
+  Phone,
   ShieldCheck,
   Users,
 } from "lucide-react";
 import { CompanyPageHero } from "@/components/company/CompanyPageHero";
-import { CompanyPagesFooterNav } from "@/components/company/CompanyPagesFooterNav";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { buildBreadcrumbJsonLd } from "@/lib/seo";
+import {
+  DEFAULT_PARTNER_WITH_US,
+  getDestinationTaxonomy,
+  getPublishedLegalDocuments,
+  getPublishedTeamMembers,
+  getPublishedTrips,
+  getSiteSettings,
+} from "@/lib/data";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Partner With Us",
-  description:
-    "B2B ground-handling, white-label Himalayan trekking operations, group leader logistics, and travel agency partnerships with Nepal Frontier Trek.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata("/partner-with-us");
+}
 
-const PARTNER_TRACKS = [
-  {
-    icon: Building2,
-    badge: "B2B Ground Handling",
-    title: "International Travel Agencies & Tour Operators",
-    desc: "Reliable on-the-ground execution in Nepal, Tibet, and Bhutan with transparent net B2B rates, licensed Sherpa & Tamang guides, and seamless Kathmandu airport-to-trailhead logistics.",
-  },
-  {
-    icon: Users,
-    badge: "Custom Departures",
-    title: "Group Leaders, Clubs & Universities",
-    desc: "Dedicated expedition leaders, custom pacing, daily pulse-oximeter safety checks, and flexible teahouse or camping arrangements tailored for private groups.",
-  },
-  {
-    icon: Camera,
-    badge: "Media & Creators",
-    title: "Outdoor Brands, Filmmakers & Creators",
-    desc: "Full permit processing, local fixers, high-altitude porters, helicopter charters, and location support for documentaries, brand shoots, and editorial expeditions.",
-  },
-  {
-    icon: Handshake,
-    badge: "Affiliate & Referral",
-    title: "Independent Advisors & Trekking Ambassadors",
-    desc: "Simple referral coordination with dedicated Kathmandu desk support, fast itinerary quotes, and transparent partner commissions on confirmed bookings.",
-  },
-];
+const TRACK_ICONS = [Building2, Users, Camera, Handshake] as const;
 
-const PARTNER_STANDARDS = [
-  { value: "TAAN · NMA", label: "Govt. Licensed & Registered Operator" },
-  { value: "White-Label", label: "Co-Branded or Agency-Branded Operations" },
-  { value: "24/7 Desk", label: "Direct Kathmandu Operations Support" },
-  { value: "B2B Net", label: "Transparent Group & Custom Rate Cards" },
-];
+export default async function PartnerWithUsPage() {
+  const [settings, taxonomy, trips, team, legalDocs] = await Promise.all([
+    getSiteSettings(),
+    getDestinationTaxonomy(),
+    getPublishedTrips(),
+    getPublishedTeamMembers(),
+    getPublishedLegalDocuments(),
+  ]);
 
-const WHAT_WE_HANDLE = [
-  "TIMS, National Park, Conservation Area & Restricted Area Permits",
-  "Domestic mountain flights (Lukla, Jomsom, Pokhara) & private 4WD transfers",
-  "Vetted mountain teahouses, boutique Kathmandu hotels & dining logistics",
-  "IPPG-aligned porter welfare (20 kg load limit, insured & properly equipped)",
-  "Emergency helicopter evacuation coordination & high-altitude medical kits",
-  "Fast 24-hour B2B itinerary customization and group pricing quotes",
-];
+  const partnerCfg = settings.partnerWithUs ?? DEFAULT_PARTNER_WITH_US;
+  const companyName = settings.siteName || "Nepal Frontier Trek";
+  const contactEmail = settings.contactEmail || "info@nepalfrontiertreks.com";
+  const contactPhone = settings.contactPhone || "+977 985-1366945";
+  const waDigits = (settings.whatsappNumber || "+9779851366945").replace(
+    /[^\d]/g,
+    ""
+  );
+  const whatsappUrl = `https://wa.me/${waDigits}?text=${encodeURIComponent(
+    `Hello ${companyName}, I would like to discuss a B2B partnership.`
+  )}`;
 
-const WHATSAPP_PARTNER_URL =
-  "https://wa.me/9779851366945?text=Hello%20Nepal%20Frontier%20Trek%2C%20I%20would%20like%20to%20discuss%20a%20B2B%20partnership.";
+  const activeRegions = taxonomy.regions.filter((r) => r.isActive);
+  const activeCountries = taxonomy.countries.filter((c) => c.isActive);
 
-export default function PartnerWithUsPage() {
+  const dynamicStats = [
+    {
+      value: `${trips.length}+`,
+      label: "Ready-to-Operate Routes",
+    },
+    {
+      value: `${activeRegions.length || 6}`,
+      label: "Active Himalayan Regions",
+    },
+    {
+      value: team.length > 0 ? `${team.length}+` : "100%",
+      label: team.length > 0 ? "Licensed Field Team Profiles" : "Licensed Local Guides",
+    },
+    {
+      value: legalDocs.length > 0 ? `${legalDocs.length} Verified` : "TAAN · NMA",
+      label: legalDocs.length > 0 ? "Official Govt. & Trade Licenses" : "Licensed & Registered Operator",
+    },
+  ];
+
   return (
     <>
       <JsonLd
@@ -81,19 +86,19 @@ export default function PartnerWithUsPage() {
 
       <div className="min-h-screen bg-[#fcfbf9] text-[#102019]">
         <CompanyPageHero
-          eyebrow="B2B & Agency Partnerships · Kathmandu"
-          title="Partner With Us"
-          subtitle="Trusted Himalayan ground operations for international travel agencies, group leaders, adventure clubs, and outdoor creators."
-          imageSrc="/images/trips/everest.jpg"
-          imageAlt="Himalayan trekking trail and mountain peaks operated by Nepal Frontier Trek"
+          eyebrow={partnerCfg.eyebrow}
+          title={partnerCfg.title}
+          subtitle={partnerCfg.subtitle}
+          imageSrc={partnerCfg.heroImage || "/images/partner-with-us-hero.jpg"}
+          imageAlt="Nepali expedition leaders and international travel partners reviewing a Himalayan trekking route map together"
         />
 
         <section className="w-full py-14 sm:py-20 px-5 sm:px-8">
           <div className="max-w-6xl mx-auto space-y-12">
             {/* Partnership Tracks */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {PARTNER_TRACKS.map((item) => {
-                const Icon = item.icon;
+              {partnerCfg.tracks.map((item, idx) => {
+                const Icon = TRACK_ICONS[idx % TRACK_ICONS.length]!;
                 return (
                   <article
                     key={item.title}
@@ -118,9 +123,9 @@ export default function PartnerWithUsPage() {
               })}
             </div>
 
-            {/* Dark Standards Band */}
+            {/* Dynamic Operations Metrics Band */}
             <div className="rounded-[14px] bg-[#091e15] text-white p-7 sm:p-9 grid grid-cols-2 md:grid-cols-4 gap-6">
-              {PARTNER_STANDARDS.map((stat) => (
+              {dynamicStats.map((stat) => (
                 <div
                   key={stat.label}
                   className="border-l-2 border-[#f7841e]/75 pl-4 space-y-1"
@@ -135,7 +140,51 @@ export default function PartnerWithUsPage() {
               ))}
             </div>
 
-            {/* End-to-End Logistics + Direct Partner CTA */}
+            {/* Dynamic Operating Regions Strip */}
+            {(activeCountries.length > 0 || activeRegions.length > 0) && (
+              <div className="rounded-[14px] border border-[#e7e3dc] bg-white p-6 sm:p-7 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#de7110]">
+                      Live Ground Coverage
+                    </p>
+                    <h2 className="font-heading text-lg sm:text-xl font-bold text-[#102019]">
+                      Regions &amp; Destinations We Operate In
+                    </h2>
+                  </div>
+                  <Link
+                    href="/destinations"
+                    className="text-xs font-semibold text-[#de7110] hover:underline"
+                  >
+                    Browse all {trips.length} itineraries &rarr;
+                  </Link>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {activeCountries.map((c) => (
+                    <Link
+                      key={c.id}
+                      href={`/destinations/country/${c.slug}`}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#102019]/15 bg-[#102019] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#193328] transition-colors"
+                    >
+                      <MapPin className="h-3 w-3 text-[#f7841e]" />
+                      <span>{c.name}</span>
+                    </Link>
+                  ))}
+                  {activeRegions.map((r) => (
+                    <Link
+                      key={r.id}
+                      href={`/destinations/region/${r.slug}`}
+                      className="inline-flex items-center rounded-full border border-[#e7e3dc] bg-[#faf8f4] px-3.5 py-1.5 text-xs font-medium text-[#102019] hover:border-[#f7841e] hover:text-[#de7110] transition-colors"
+                    >
+                      {r.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* End-to-End Logistics + Dynamic Direct Partner CTA */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               <div className="lg:col-span-7 rounded-[14px] border border-[#e7e3dc] bg-white p-6 sm:p-8 space-y-5">
                 <div className="flex items-center gap-2.5">
@@ -153,7 +202,7 @@ export default function PartnerWithUsPage() {
                 </div>
 
                 <ul className="space-y-3">
-                  {WHAT_WE_HANDLE.map((point) => (
+                  {partnerCfg.whatWeHandle.map((point) => (
                     <li
                       key={point}
                       className="flex items-start gap-2.5 text-sm text-[#4e5e56] leading-relaxed"
@@ -170,20 +219,26 @@ export default function PartnerWithUsPage() {
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fdf4ec] border border-[#f7841e]/25 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#de7110]">
                     <ShieldCheck className="h-3.5 w-3.5" />
                     Direct B2B Desk
+                    {settings.registrationNo
+                      ? ` · Reg. ${settings.registrationNo}`
+                      : ""}
                   </span>
                   <h2 className="font-heading text-2xl font-bold text-[#102019]">
-                    Start a Partnership Conversation
+                    {partnerCfg.ctaTitle}
                   </h2>
                   <p className="text-sm text-[#57534e] leading-relaxed">
-                    Share your upcoming group dates, target regions, or agency
-                    requirements. Our Kathmandu operations team replies with net
-                    rates and logistics within 24 hours.
+                    {partnerCfg.ctaDescription}
                   </p>
+                  {settings.officeHours && (
+                    <p className="text-xs text-[#6d7a73]">
+                      Desk Hours: {settings.officeHours}
+                    </p>
+                  )}
                 </div>
 
                 <div className="space-y-2.5">
                   <a
-                    href={WHATSAPP_PARTNER_URL}
+                    href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#25D366] hover:bg-[#1fb857] text-white px-5 py-3 text-sm font-semibold transition-colors"
@@ -192,23 +247,24 @@ export default function PartnerWithUsPage() {
                     <span>Message on WhatsApp</span>
                   </a>
                   <a
-                    href="mailto:info@nepalfrontiertreks.com?subject=B2B%20Partnership%20Inquiry%20%E2%80%94%20Nepal%20Frontier%20Trek"
+                    href={`mailto:${contactEmail}?subject=${encodeURIComponent(
+                      `B2B Partnership Inquiry — ${companyName}`
+                    )}`}
                     className="w-full inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#102019] hover:bg-[#193328] text-white px-5 py-3 text-sm font-semibold transition-colors"
                   >
                     <Mail className="h-4 w-4 text-[#f7841e]" />
-                    <span>info@nepalfrontiertreks.com</span>
+                    <span>{contactEmail}</span>
                   </a>
-                  <Link
-                    href="/contact"
+                  <a
+                    href={`tel:${contactPhone.replace(/[^+\d]/g, "")}`}
                     className="w-full inline-flex items-center justify-center gap-2 rounded-[10px] border border-[#d6d0c4] bg-white hover:border-[#f7841e] text-[#102019] px-5 py-2.5 text-xs font-semibold transition-colors"
                   >
-                    <span>Open Contact &amp; Inquiry Form</span>
-                  </Link>
+                    <Phone className="h-3.5 w-3.5 text-[#f7841e]" />
+                    <span>Call {contactPhone}</span>
+                  </a>
                 </div>
               </div>
             </div>
-
-            <CompanyPagesFooterNav currentPath="/partner-with-us" />
           </div>
         </section>
       </div>

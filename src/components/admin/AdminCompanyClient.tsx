@@ -31,7 +31,11 @@ import AdminShell from "@/components/admin/AdminShell";
 import { HERO_SLIDES } from "@/data/hero-slides";
 import { authFetch } from "@/lib/auth/client";
 import type { AdminPermission } from "@/lib/auth/guards";
-import type { HeroSlideDTO, SiteSettingDTO } from "@/lib/types";
+import type {
+  HeroSlideDTO,
+  PartnerWithUsConfigDTO,
+  SiteSettingDTO,
+} from "@/lib/types";
 
 function formatWhatsappHref(num?: string | null): string {
   const digits = (num ?? "").replace(/[^\d]/g, "");
@@ -78,6 +82,30 @@ export default function AdminCompanyClient({
       ? initialSettings.heroSlides
       : HERO_SLIDES
   );
+  const [partnerConfig, setPartnerConfig] = useState<PartnerWithUsConfigDTO>(
+    initialSettings.partnerWithUs ?? {
+      eyebrow: "B2B & Agency Partnerships · Kathmandu, Nepal",
+      title: "Partner With Us",
+      subtitle:
+        "Trusted Himalayan ground operations for international travel agencies, group leaders, adventure clubs, and outdoor creators.",
+      heroImage: "/images/partner-with-us-hero.jpg",
+      tracks: [
+        {
+          badge: "B2B Ground Handling",
+          title: "International Travel Agencies & Tour Operators",
+          desc: "Reliable on-the-ground execution across Nepal, Tibet, and Bhutan with transparent net B2B rates, licensed Sherpa & Tamang guides, and seamless airport-to-trailhead logistics.",
+        },
+      ],
+      whatWeHandle: [
+        "TIMS, National Park, Conservation Area & Restricted Area Permits",
+        "Domestic mountain flights (Lukla, Jomsom, Pokhara) & private 4WD transfers",
+      ],
+      ctaTitle: "Start a Partnership Conversation",
+      ctaDescription:
+        "Share your upcoming group dates, target regions, or agency requirements. Our Kathmandu operations team replies with net rates and logistics within 24 hours.",
+    }
+  );
+  const [uploadingPartnerImg, setUploadingPartnerImg] = useState(false);
   const [uploadingSlideIdx, setUploadingSlideIdx] = useState<number | null>(null);
   const [slideFeedback, setSlideFeedback] = useState<{
     type: "ok" | "err";
@@ -218,6 +246,15 @@ export default function AdminCompanyClient({
           announcementBanner: form.announcementBanner,
           announcementActive: form.announcementActive,
           heroSlides: normalizedSlides,
+          partnerWithUs: {
+            ...partnerConfig,
+            tracks: partnerConfig.tracks.filter(
+              (t) => t.title.trim() && t.desc.trim()
+            ),
+            whatWeHandle: partnerConfig.whatWeHandle
+              .map((s) => s.trim())
+              .filter(Boolean),
+          },
         }),
       });
 
@@ -1287,6 +1324,360 @@ export default function AdminCompanyClient({
                 <Save className="h-3.5 w-3.5" />
                 <span>
                   {saving ? "Saving..." : "Save Company, Social & Hero Slides"}
+                </span>
+              </button>
+            </div>
+          )}
+        </section>
+
+        {/* Partner With Us Page Editor */}
+        <section className="rounded-2xl border border-[#e2dfd7] bg-white p-6 shadow-xs space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eae6dd] pb-4">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f7841e]/10 text-[#f7841e]">
+                <Building2 className="h-4 w-4" />
+              </span>
+              <div>
+                <h2 className="font-heading text-lg font-bold text-[#102019]">
+                  Partner With Us Page (/partner-with-us)
+                </h2>
+                <p className="text-xs text-[#4e5e56]">
+                  Customize the hero banner, partnership tracks, ground-handling checklist, and B2B call-to-action.
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/partner-with-us"
+              target="_blank"
+              className="inline-flex items-center gap-1 rounded-full border border-[#e2dfd7] px-3 py-1.5 text-xs font-semibold text-[#102019] hover:border-[#f7841e]"
+            >
+              <span>View Page</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1">
+                Hero Eyebrow
+              </label>
+              <input
+                type="text"
+                disabled={!canWrite}
+                value={partnerConfig.eyebrow}
+                onChange={(e) =>
+                  setPartnerConfig((p) => ({ ...p, eyebrow: e.target.value }))
+                }
+                className="w-full rounded-xl border border-[#e2dfd7] bg-[#faf8f4] px-3 py-2 text-xs text-[#102019] focus:border-[#f7841e] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1">
+                Page Title
+              </label>
+              <input
+                type="text"
+                disabled={!canWrite}
+                value={partnerConfig.title}
+                onChange={(e) =>
+                  setPartnerConfig((p) => ({ ...p, title: e.target.value }))
+                }
+                className="w-full rounded-xl border border-[#e2dfd7] bg-[#faf8f4] px-3 py-2 text-xs text-[#102019] focus:border-[#f7841e] focus:outline-none"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1">
+                Hero Subtitle
+              </label>
+              <textarea
+                rows={2}
+                disabled={!canWrite}
+                value={partnerConfig.subtitle}
+                onChange={(e) =>
+                  setPartnerConfig((p) => ({ ...p, subtitle: e.target.value }))
+                }
+                className="w-full rounded-xl border border-[#e2dfd7] bg-[#faf8f4] px-3 py-2 text-xs text-[#102019] focus:border-[#f7841e] focus:outline-none"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4e5e56] mb-1">
+                Hero Image Path / URL
+              </label>
+              <div className="flex flex-wrap items-center gap-2">
+                <input
+                  type="text"
+                  disabled={!canWrite}
+                  value={partnerConfig.heroImage}
+                  onChange={(e) =>
+                    setPartnerConfig((p) => ({
+                      ...p,
+                      heroImage: e.target.value,
+                    }))
+                  }
+                  className="flex-1 min-w-[220px] rounded-xl border border-[#e2dfd7] bg-[#faf8f4] px-3 py-2 text-xs font-mono text-[#102019] focus:border-[#f7841e] focus:outline-none"
+                />
+                {canWrite && (
+                  <label className="inline-flex items-center gap-1.5 rounded-xl border border-[#e2dfd7] bg-white px-3.5 py-2 text-xs font-semibold text-[#102019] hover:border-[#f7841e] cursor-pointer">
+                    {uploadingPartnerImg ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin text-[#f7841e]" />
+                    ) : (
+                      <ImagePlus className="h-3.5 w-3.5 text-[#f7841e]" />
+                    )}
+                    <span>
+                      {uploadingPartnerImg ? "Uploading..." : "Upload Photo"}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        setUploadingPartnerImg(true);
+                        try {
+                          const fd = new FormData();
+                          fd.append("file", file);
+                          fd.append("folder", "hero");
+                          const res = await authFetch("/api/admin/upload", {
+                            method: "POST",
+                            body: fd,
+                          });
+                          const json = (await res.json()) as {
+                            ok?: boolean;
+                            url?: string;
+                          };
+                          if (res.ok && json.ok && json.url) {
+                            setPartnerConfig((p) => ({
+                              ...p,
+                              heroImage: json.url!,
+                            }));
+                          }
+                        } finally {
+                          setUploadingPartnerImg(false);
+                          e.target.value = "";
+                        }
+                      }}
+                    />
+                  </label>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Partnership Tracks */}
+          <div className="space-y-3 pt-2">
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#102019]">
+                Partnership Tracks ({partnerConfig.tracks.length})
+              </p>
+              {canWrite && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setPartnerConfig((p) => ({
+                      ...p,
+                      tracks: [
+                        ...p.tracks,
+                        {
+                          badge: "Partner Track",
+                          title: "New Partnership Program",
+                          desc: "Describe who this partnership is for and what support we provide.",
+                        },
+                      ],
+                    }))
+                  }
+                  className="inline-flex items-center gap-1 rounded-full border border-[#e2dfd7] bg-[#faf8f4] px-3 py-1 text-xs font-semibold text-[#102019] hover:border-[#f7841e] cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5 text-[#f7841e]" />
+                  <span>Add Track</span>
+                </button>
+              )}
+            </div>
+
+            <div className="grid gap-3 md:grid-cols-2">
+              {partnerConfig.tracks.map((track, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-xl border border-[#e2dfd7] bg-[#faf8f4] p-4 space-y-2"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <input
+                      type="text"
+                      disabled={!canWrite}
+                      value={track.badge}
+                      onChange={(e) =>
+                        setPartnerConfig((p) => ({
+                          ...p,
+                          tracks: p.tracks.map((t, i) =>
+                            i === idx ? { ...t, badge: e.target.value } : t
+                          ),
+                        }))
+                      }
+                      placeholder="Badge (e.g. B2B Ground Handling)"
+                      className="flex-1 rounded-lg border border-[#e2dfd7] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#de7110]"
+                    />
+                    {canWrite && partnerConfig.tracks.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPartnerConfig((p) => ({
+                            ...p,
+                            tracks: p.tracks.filter((_, i) => i !== idx),
+                          }))
+                        }
+                        className="rounded-lg p-1 text-rose-600 hover:bg-rose-50 cursor-pointer"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                  </div>
+                  <input
+                    type="text"
+                    disabled={!canWrite}
+                    value={track.title}
+                    onChange={(e) =>
+                      setPartnerConfig((p) => ({
+                        ...p,
+                        tracks: p.tracks.map((t, i) =>
+                          i === idx ? { ...t, title: e.target.value } : t
+                        ),
+                      }))
+                    }
+                    placeholder="Track Title"
+                    className="w-full rounded-lg border border-[#e2dfd7] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#102019]"
+                  />
+                  <textarea
+                    rows={2}
+                    disabled={!canWrite}
+                    value={track.desc}
+                    onChange={(e) =>
+                      setPartnerConfig((p) => ({
+                        ...p,
+                        tracks: p.tracks.map((t, i) =>
+                          i === idx ? { ...t, desc: e.target.value } : t
+                        ),
+                      }))
+                    }
+                    placeholder="Track description"
+                    className="w-full rounded-lg border border-[#e2dfd7] bg-white px-2.5 py-1.5 text-xs text-[#4e5e56]"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Ground Operations Checklist & CTA */}
+          <div className="grid gap-4 md:grid-cols-2 pt-2">
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#102019]">
+                  Ground Logistics Checklist
+                </p>
+                {canWrite && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setPartnerConfig((p) => ({
+                        ...p,
+                        whatWeHandle: [...p.whatWeHandle, ""],
+                      }))
+                    }
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#de7110] hover:underline cursor-pointer"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    <span>Add Item</span>
+                  </button>
+                )}
+              </div>
+              <div className="space-y-2">
+                {partnerConfig.whatWeHandle.map((item, idx) => (
+                  <div key={idx} className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      disabled={!canWrite}
+                      value={item}
+                      onChange={(e) =>
+                        setPartnerConfig((p) => ({
+                          ...p,
+                          whatWeHandle: p.whatWeHandle.map((w, i) =>
+                            i === idx ? e.target.value : w
+                          ),
+                        }))
+                      }
+                      className="flex-1 rounded-lg border border-[#e2dfd7] bg-[#faf8f4] px-3 py-1.5 text-xs text-[#102019]"
+                    />
+                    {canWrite && partnerConfig.whatWeHandle.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPartnerConfig((p) => ({
+                            ...p,
+                            whatWeHandle: p.whatWeHandle.filter(
+                              (_, i) => i !== idx
+                            ),
+                          }))
+                        }
+                        className="rounded-lg p-1 text-rose-600 hover:bg-rose-50 cursor-pointer"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#102019]">
+                Direct B2B CTA Box
+              </p>
+              <div>
+                <label className="block text-[11px] font-semibold text-[#4e5e56] mb-1">
+                  CTA Title
+                </label>
+                <input
+                  type="text"
+                  disabled={!canWrite}
+                  value={partnerConfig.ctaTitle}
+                  onChange={(e) =>
+                    setPartnerConfig((p) => ({
+                      ...p,
+                      ctaTitle: e.target.value,
+                    }))
+                  }
+                  className="w-full rounded-lg border border-[#e2dfd7] bg-[#faf8f4] px-3 py-1.5 text-xs text-[#102019]"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold text-[#4e5e56] mb-1">
+                  CTA Description
+                </label>
+                <textarea
+                  rows={3}
+                  disabled={!canWrite}
+                  value={partnerConfig.ctaDescription}
+                  onChange={(e) =>
+                    setPartnerConfig((p) => ({
+                      ...p,
+                      ctaDescription: e.target.value,
+                    }))
+                  }
+                  className="w-full rounded-lg border border-[#e2dfd7] bg-[#faf8f4] px-3 py-1.5 text-xs text-[#102019]"
+                />
+              </div>
+            </div>
+          </div>
+
+          {canWrite && (
+            <div className="flex justify-end pt-2">
+              <button
+                type="submit"
+                disabled={saving}
+                className="inline-flex items-center gap-2 rounded-full bg-[#f7841e] hover:bg-[#de7110] disabled:opacity-60 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors cursor-pointer"
+              >
+                <Save className="h-3.5 w-3.5" />
+                <span>
+                  {saving ? "Saving..." : "Save All Company & Partner Settings"}
                 </span>
               </button>
             </div>

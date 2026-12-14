@@ -79,6 +79,31 @@ const companyPatchSchema = z.object({
   announcementBanner: optionalText(),
   announcementActive: z.boolean(),
   heroSlides: z.array(heroSlideSchema).min(1).max(8).optional(),
+  partnerWithUs: z
+    .object({
+      eyebrow: z.string().trim().min(2),
+      title: z.string().trim().min(2),
+      subtitle: z.string().trim().min(5),
+      heroImage: z
+        .string()
+        .trim()
+        .min(1)
+        .refine(safePathOrHttpUrl, "Image URL must start with https://, http://, or /"),
+      tracks: z
+        .array(
+          z.object({
+            badge: z.string().trim().min(1),
+            title: z.string().trim().min(2),
+            desc: z.string().trim().min(5),
+          })
+        )
+        .min(1)
+        .max(12),
+      whatWeHandle: z.array(z.string().trim().min(2)).min(1).max(20),
+      ctaTitle: z.string().trim().min(2),
+      ctaDescription: z.string().trim().min(5),
+    })
+    .optional(),
 });
 
 export async function GET(request: Request) {
@@ -131,6 +156,9 @@ export async function PATCH(request: Request) {
         announcementBanner: d.announcementBanner ?? null,
         announcementActive: d.announcementActive,
         ...(d.heroSlides !== undefined ? { heroSlides: d.heroSlides } : {}),
+        ...(d.partnerWithUs !== undefined
+          ? { partnerWithUs: d.partnerWithUs }
+          : {}),
       },
       create: {
         id: "default",
@@ -153,10 +181,20 @@ export async function PATCH(request: Request) {
         announcementBanner: d.announcementBanner ?? null,
         announcementActive: d.announcementActive,
         ...(d.heroSlides !== undefined ? { heroSlides: d.heroSlides } : {}),
+        ...(d.partnerWithUs !== undefined
+          ? { partnerWithUs: d.partnerWithUs }
+          : {}),
       },
     });
 
-    revalidateSeoAndSettings(["/", "/contact", "/about", "/destinations", "/journal"]);
+    revalidateSeoAndSettings([
+      "/",
+      "/contact",
+      "/about",
+      "/destinations",
+      "/journal",
+      "/partner-with-us",
+    ]);
 
     return NextResponse.json({ ok: true, settings });
   } catch (err) {
