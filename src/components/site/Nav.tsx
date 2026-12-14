@@ -614,12 +614,11 @@ export function Nav({
                   <div className="mt-4 flex flex-wrap items-center gap-2">
                     <button
                       type="button"
-                      onMouseEnter={() => {
+                      onFocus={() => setSelectedTrekRegion("popular")}
+                      onClick={() => {
                         setSelectedTrekRegion("popular");
                         setHoveredTrip(null);
                       }}
-                      onFocus={() => setSelectedTrekRegion("popular")}
-                      onClick={() => setSelectedTrekRegion("popular")}
                       className={`rounded-[8px] border px-3 py-1.5 text-[12.5px] font-semibold cursor-pointer transition-colors ${
                         selectedTrekRegion === "popular"
                           ? "border-[#102019] bg-[#102019] text-white"
@@ -640,12 +639,11 @@ export function Nav({
                         <button
                           key={reg.slug}
                           type="button"
-                          onMouseEnter={() => {
+                          onFocus={() => setSelectedTrekRegion(reg.slug)}
+                          onClick={() => {
                             setSelectedTrekRegion(reg.slug);
                             setHoveredTrip(null);
                           }}
-                          onFocus={() => setSelectedTrekRegion(reg.slug)}
-                          onClick={() => setSelectedTrekRegion(reg.slug)}
                           className={`rounded-[8px] border px-3 py-1.5 text-[12.5px] font-semibold cursor-pointer transition-colors ${
                             isSelected
                               ? "border-[#102019] bg-[#102019] text-white"
@@ -796,10 +794,6 @@ export function Nav({
                         <button
                           key={cat.slug}
                           type="button"
-                          onMouseEnter={() => {
-                            setSelectedActivitySlug(cat.slug);
-                            setHoveredTrip(null);
-                          }}
                           onFocus={() => setSelectedActivitySlug(cat.slug)}
                           onClick={() => {
                             setSelectedActivitySlug(cat.slug);
