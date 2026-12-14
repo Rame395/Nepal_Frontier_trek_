@@ -106,13 +106,22 @@ export default function TripImportPanel({
         });
       }
 
-      const json = (await res.json()) as {
+      const rawBody = await res.text();
+      let json: ({
         ok?: boolean;
         error?: string;
-      } & Partial<BotPreviewPayload>;
+      } & Partial<BotPreviewPayload>) = {};
+      try {
+        json = JSON.parse(rawBody);
+      } catch {
+        setError(
+          `Server returned non-JSON response (HTTP ${res.status}). If this was a 502/504 gateway timeout, please retry.`
+        );
+        return;
+      }
 
       if (!res.ok || !json.ok || !json.trip) {
-        setError(json.error || "Failed to extract trip content.");
+        setError(json.error || `Failed to extract trip content (HTTP ${res.status}).`);
         return;
       }
 

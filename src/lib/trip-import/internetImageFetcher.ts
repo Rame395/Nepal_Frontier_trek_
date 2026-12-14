@@ -273,18 +273,13 @@ export async function fetchAndCacheInternetImages(params: {
   );
   if (combined.length === 0) return [];
 
-  const cached: string[] = [];
-  for (const remoteUrl of combined) {
-    if (cached.length >= limit) break;
-    const localUrl = await downloadAndCacheAsWebp(
-      remoteUrl,
-      params.folder,
-      params.labelSlug
-    );
-    if (localUrl && !cached.includes(localUrl)) {
-      cached.push(localUrl);
-    }
-  }
+  const results = await Promise.all(
+    combined.slice(0, limit + 2).map((remoteUrl) =>
+      downloadAndCacheAsWebp(remoteUrl, params.folder, params.labelSlug)
+    )
+  );
 
-  return cached;
+  return Array.from(
+    new Set(results.filter((u): u is string => Boolean(u)))
+  ).slice(0, limit);
 }

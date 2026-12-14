@@ -21,6 +21,8 @@ import {
   type ExtractedSource,
 } from "@/lib/trip-import/extractSource";
 
+export const maxDuration = 120;
+
 type BotContentType = "trip" | "guide" | "journal";
 type DuplicatePolicy = "update_draft" | "skip" | "create_new";
 

@@ -238,7 +238,7 @@ async function callLlmForJson(params: {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: requestBody,
-            signal: AbortSignal.timeout(95000),
+            signal: AbortSignal.timeout(45000),
           });
 
           if (!attempt.ok) {
@@ -257,8 +257,8 @@ async function callLlmForJson(params: {
             if (!isTransient && attempt.status !== 404) {
               throw new Error(lastError);
             }
-            if (isTransient && retry === 0) {
-              await new Promise((r) => setTimeout(r, waitMs[i] ?? 2000));
+            if (isTransient && retry === 0 && i === 0) {
+              await new Promise((r) => setTimeout(r, 1500));
               continue;
             }
             break;
@@ -434,7 +434,7 @@ export async function runBotExtraction(params: {
   const rawObj = await callLlmForJson({
     prompt: buildTripExtractionPrompt(params.tone, params.customTone),
     source: params.source,
-    maxOutputTokens: 32768,
+    maxOutputTokens: 20480,
   });
 
   const exchangeRate =
