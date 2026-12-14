@@ -35,7 +35,10 @@ import {
 } from "lucide-react";
 import { authFetch } from "@/lib/auth/client";
 import { parseTaggedTrip } from "@/lib/trip-import/parseTaggedTrip";
-import TripImportPanel, { type ImportFeedback } from "@/components/admin/TripImportPanel";
+import TripImportPanel, {
+  type BotPreviewPayload,
+  type ImportFeedback,
+} from "@/components/admin/TripImportPanel";
 import type {
   TripCustomSectionDTO,
   TripCustomSectionPlacement,
@@ -1799,9 +1802,15 @@ export default function AdminTripEditorClient({
     },
   ];
 
-  const applyImport = (rawText: string): ImportFeedback => {
-    const { trip, reviewFlags, missingRequired, warnings } =
-      parseTaggedTrip(rawText);
+  const applyParsedPayload = ({
+    trip,
+    reviewFlags,
+    missingRequired,
+    warnings,
+    linkedGuidesCount = 0,
+    linkedImagesCount = 0,
+    readinessScore,
+  }: BotPreviewPayload): ImportFeedback => {
     const unmatched: string[] = [];
     const norm = (v: string) =>
       v
@@ -1863,6 +1872,8 @@ export default function AdminTripEditorClient({
       region: regionSlug,
       categories: categorySlugs.length ? categorySlugs : prev.categories,
       area: trip.area || prev.area,
+      image: trip.heroImage || prev.image,
+      gallery: trip.gallery && trip.gallery.length > 0 ? trip.gallery : prev.gallery,
       days: trip.days || prev.days,
       maxAltitude: trip.maxAltitude || prev.maxAltitude,
       difficulty: trip.difficulty || prev.difficulty,
@@ -1933,9 +1944,9 @@ export default function AdminTripEditorClient({
             distanceKm: d.distanceKm,
             durationHrs: d.durationHrs,
             transport: d.transport,
-            image: "",
-            guideLabel: "",
-            guideUrl: "",
+            image: d.image || "",
+            guideLabel: d.guideLabel || "",
+            guideUrl: d.guideUrl || "",
           }))
         : prev.itinerary,
       departures: trip.departures.length
@@ -1970,8 +1981,25 @@ export default function AdminTripEditorClient({
       isPublished: false,
     }));
 
-    const summary = `Form filled: ${trip.itinerary.length} day(s), ${trip.includeGroups.length} include / ${trip.excludeGroups.length} exclude group(s), ${trip.highlights.length} highlight(s), ${trip.customSections.length} section(s), ${trip.faqs.length} FAQ(s). Kept as DRAFT — review every tab before publishing.`;
-    return { applied: true, summary, missingRequired, reviewFlags, unmatched, warnings };
+    const linkNote =
+      linkedGuidesCount > 0 || linkedImagesCount > 0
+        ? ` Auto-linked ${linkedImagesCount} image(s) & ${linkedGuidesCount} travel guide(s).`
+        : "";
+    const summary = `Form filled: ${trip.itinerary.length} day(s), ${trip.includeGroups.length} include / ${trip.excludeGroups.length} exclude group(s), ${trip.highlights.length} highlight(s), ${trip.customSections.length} section(s), ${trip.faqs.length} FAQ(s).${linkNote} Kept as DRAFT — review every tab before publishing.`;
+    return {
+      applied: true,
+      summary,
+      readinessScore,
+      missingRequired,
+      reviewFlags,
+      unmatched,
+      warnings,
+    };
+  };
+
+  const applyImport = (rawText: string): ImportFeedback => {
+    const parsed = parseTaggedTrip(rawText);
+    return applyParsedPayload(parsed);
   };
 
   return (
@@ -2055,6 +2083,7 @@ export default function AdminTripEditorClient({
           canWrite={canWrite}
           defaultOpen={mode === "create"}
           onApply={applyImport}
+          onApplyParsed={applyParsedPayload}
         />
       )}
       {statusMsg && (

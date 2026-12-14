@@ -18,6 +18,7 @@ import {
   Mountain,
   Search,
   ShieldCheck,
+  Sparkles,
   Users,
   X,
 } from "lucide-react";
@@ -51,6 +52,8 @@ export default function AdminShell({
   const [signingOut, setSigningOut] = useState(false);
 
   const canReadTrips = permissions.includes("trips:read");
+  const canWriteTrips = permissions.includes("trips:write");
+  const canWriteJournal = permissions.includes("journal:write");
   const canWriteSeo = permissions.includes("seo:write");
 
   const navItems = [
@@ -80,6 +83,13 @@ export default function AdminShell({
       label: "Trips & Packages",
       icon: Mountain,
       visible: canReadTrips,
+      exact: false,
+    },
+    {
+      href: "/admin/bot",
+      label: "KUSHAL'S BOT",
+      icon: Sparkles,
+      visible: canWriteTrips || canWriteJournal,
       exact: false,
     },
     {

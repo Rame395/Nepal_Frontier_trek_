@@ -81,6 +81,7 @@ const COMPANY_SUB_LINKS = [
   { label: "Legal Documents", href: "/legal-documents" },
   { label: "Why Nepal Frontier Trek", href: "/why-nepal-frontier-trek" },
   { label: "Responsible Travel", href: "/responsible-travel" },
+  { label: "Partner With Us", href: "/partner-with-us" },
   { label: "Terms and Conditions", href: "/terms-and-conditions" },
   { label: "Payment Procedure & Details", href: "/payment-procedure" },
   { label: "Privacy Policy", href: "/privacy-policy" },

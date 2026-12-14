@@ -179,6 +179,13 @@ const SITE_PAGES: Omit<SearchItem, "keywords" | "tab">[] = [
     href: "/responsible-travel",
     type: "Page",
   },
+  {
+    id: "partner-with-us",
+    title: "Partner With Us",
+    subtitle: "B2B ground handling, travel agency & group leader partnerships",
+    href: "/partner-with-us",
+    type: "Page",
+  },
 ];
 
 const TREK_ALIASES: [string, string][] = [

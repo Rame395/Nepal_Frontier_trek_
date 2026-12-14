@@ -12,6 +12,7 @@ import {
   Mountain,
   Plus,
   Search,
+  Sparkles,
   Star,
   Trash2,
   X,
@@ -282,13 +283,22 @@ export default function AdminTripsClient({
             <span>Categories</span>
           </Link>
           {canWrite && (
-            <Link
-              href="/admin/trips/new"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#f7841e] hover:bg-[#de7110] px-4 py-2 text-sm font-semibold text-white transition-colors shadow-xs"
-            >
-              <Plus className="h-4 w-4" />
-              <span>New Trip</span>
-            </Link>
+            <>
+              <Link
+                href="/admin/bot"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#f7841e]/40 bg-[#fff7ef] hover:bg-[#fde9d4] px-4 py-2 text-sm font-semibold text-[#d4660c] transition-colors"
+              >
+                <Sparkles className="h-4 w-4" />
+                <span>KUSHAL&apos;S BOT</span>
+              </Link>
+              <Link
+                href="/admin/trips/new"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#f7841e] hover:bg-[#de7110] px-4 py-2 text-sm font-semibold text-white transition-colors shadow-xs"
+              >
+                <Plus className="h-4 w-4" />
+                <span>New Trip</span>
+              </Link>
+            </>
           )}
         </>
       }

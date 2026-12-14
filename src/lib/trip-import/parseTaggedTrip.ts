@@ -57,6 +57,9 @@ export interface ParsedItineraryDay {
   distanceKm: string;
   durationHrs: string;
   transport: string;
+  image?: string;
+  guideLabel?: string;
+  guideUrl?: string;
 }
 export interface ParsedFaq {
   question: string;
@@ -128,6 +131,8 @@ export interface ParsedTrip {
   metaKeywords: string[];
   focusKeyword: string;
   badge: string;
+  heroImage?: string;
+  gallery?: string[];
 }
 
 export interface ParseResult {
