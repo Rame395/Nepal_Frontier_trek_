@@ -113,11 +113,15 @@ export const priceTierInputSchema = z
     minGroup: z.coerce.number().int().min(1).max(100),
     maxGroup: z.coerce.number().int().min(1).max(100),
     label: optionalTrimmedString(),
-    price: z.coerce.number().int().min(1000).max(50000000),
-    priceUsd: z.preprocess(
-      (val) => (val === "" || val === null || val === undefined ? null : val),
-      z.coerce.number().int().min(0).max(500000).nullable().optional()
+    price: z.preprocess(
+      (val) => (val === "" || val === null || val === undefined ? 0 : val),
+      z.coerce.number().int().min(0).max(50000000).default(0)
     ),
+    priceUsd: z.coerce
+      .number()
+      .int()
+      .min(1, "Tier price (USD) is required")
+      .max(500000),
   })
   .refine((t) => t.maxGroup >= t.minGroup, {
     message: "Max group size must be >= min group size",
@@ -142,11 +146,11 @@ export const tripCreateSchema = z.object({
   days: z.coerce.number().int().min(1),
   maxAltitude: z.coerce.number().int().min(0),
   difficulty: z.string().trim().min(2).default("Moderate"),
-  price: z.coerce.number().int().min(1000),
-  priceUsd: z.preprocess(
-    (val) => (val === "" || val === null || val === undefined ? null : val),
-    z.coerce.number().int().min(0).nullable().optional()
+  price: z.preprocess(
+    (val) => (val === "" || val === null || val === undefined ? 0 : val),
+    z.coerce.number().int().min(0).default(0)
   ),
+  priceUsd: z.coerce.number().int().min(1, "Price (USD) is required"),
   groupMax: z.coerce.number().int().min(1).default(8),
   seasonMonths: z
     .array(z.coerce.number().int().min(1).max(12))
@@ -204,6 +208,10 @@ export const tripDraftSchema = tripCreateSchema.extend({
   price: z.preprocess(
     (val) => (val === "" || val === null || val === undefined ? 0 : val),
     z.coerce.number().int().min(0).default(0)
+  ),
+  priceUsd: z.preprocess(
+    (val) => (val === "" || val === null || val === undefined ? null : val),
+    z.coerce.number().int().min(0).nullable().optional()
   ),
 });
 

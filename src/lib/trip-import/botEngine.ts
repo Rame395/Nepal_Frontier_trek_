@@ -353,6 +353,7 @@ CRITICAL ANTI-HALLUCINATION & ACCURACY RULES:
 2. If the document includes pricing (either NPR or USD, or group price tiers), extract them accurately into "price", "priceUsd", and "priceTiers".
 3. If the document begins with an SEO Keyword Research table (e.g., columns "Keyword | Volume | KD"), extract the keywords into "metaKeywords" and "focusKeyword", and IGNORE all "Volume" and "KD" numbers — never confuse search volume with price, days, or altitude.
 4. For itinerary stages:
+   - NEVER compress or summarize day descriptions ("note") into a short 1-sentence blurb! Preserve ALL route details, viewpoints, villages, pacing/rhythm advice, lodge arrival notes, and "Trekking tips:" from the source document as full, rich multi-paragraph text (separated by \n\n).
    - Use the OVERNIGHT / DESTINATION elevation for "altitude" (meters integer as string, e.g. "4950"). If a stage climbs a higher pass/summit (like Kala Patthar 5644m or Lobuche Summit 6119m) and then descends to sleep at a lower village, use the sleeping camp altitude if known or flag it in "reviewFlags".
    - If a stage is a driving day (e.g. "7-8 hours drive"), mention the driving duration in "note" and "transport", do NOT invent walking hours.
    - Normalize "dayLabel" to "Day 1", "Day 2", etc.
@@ -396,7 +397,7 @@ CRITICAL ANTI-HALLUCINATION & ACCURACY RULES:
       "dayLabel": "Day 1",
       "title": "string",
       "altitude": "string (integer meters)",
-      "note": "string",
+      "note": "string (FULL multi-paragraph description preserving all landmarks, pacing advice, and Trekking tips — do NOT summarize into 1 sentence)",
       "meals": "string",
       "accommodation": "string",
       "distanceKm": "string",
@@ -429,7 +430,7 @@ export async function runBotExtraction(params: {
   const rawObj = await callLlmForJson({
     prompt: buildTripExtractionPrompt(params.tone, params.customTone),
     source: params.source,
-    maxOutputTokens: 16384,
+    maxOutputTokens: 32768,
   });
 
   const exchangeRate =
