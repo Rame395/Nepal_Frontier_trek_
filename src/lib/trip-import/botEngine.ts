@@ -361,7 +361,9 @@ CRITICAL ANTI-HALLUCINATION & ACCURACY RULES:
    - Use the OVERNIGHT / DESTINATION elevation for "altitude" (meters integer as string, e.g. "4950"). If a stage climbs a higher pass/summit (like Kala Patthar 5644m or Lobuche Summit 6119m) and then descends to sleep at a lower village, use the sleeping camp altitude if known or flag it in "reviewFlags".
    - Extract walking OR driving/bus duration into "durationHrs" (e.g. "5-6 hrs walk" or "6-7 hrs drive").
    - Normalize "dayLabel" to "Day 1", "Day 2", etc.
-5. For "customSections", preserve all valuable thematic sections from the document such as "Why Choose...", "Landscape & Culture", "Best Time / Season", "Weather & Temperature", "Permits", "Add-ons & Options", and "How to Customize Your Trip" (placement: "overview" or "know_before_you_go", style: "article" | "callout" | "note" | "warning").
+5. For "customSections", DO NOT skip, drop, or over-summarize ANY titled or numbered section from the source document! Extract EVERY thematic/cost/preparation section as its own item with FULL, unabridged content (preserving bullet points "• ..." and "Step 1:", "Step 2:", etc. on separate lines with \n):
+   - Place key decision & flexibility sections ("Add-ons and Options", "How to Customize Your Trip", "Why Choose...", "Recent Updates and Developments", "Local Company vs International Company") at placement: "overview" so customers see them immediately near the top of the trip page! Use style: "callout" for "Add-ons and Options" and "How to Customize Your Trip", and style: "article" for the others.
+   - Place practical cost, logistics, & preparation sections ("Transportation Costs", "Accommodation During the Trek", "Food Expenses", "Drinking Water", "Guide & Porter Costs", "Gear & Equipment", "Travel Insurance", "Nepal Visa", "Tipping", "Tips for Saving Money", "Best Time / Season", "Permits") at placement: "know_before_you_go" (style: "article" or "note", and "warning" for Insurance/Altitude safety).
 6. Group inclusions cleanly into "includeGroups" and exclusions into "excludeGroups" using icons from: ${SERVICE_ICONS.join(", ")}. Also provide flat arrays "includesFlat" and "excludesFlat".
 7. Extract all FAQs into "faqs" ([{ "question": "...", "answer": "..." }]).
 8. Return ONLY valid JSON matching this exact shape:
@@ -409,7 +411,7 @@ CRITICAL ANTI-HALLUCINATION & ACCURACY RULES:
       "transport": "string"
     }
   ],
-  "customSections": [{ "title": "string", "content": "string", "style": "article", "placement": "know_before_you_go" }],
+  "customSections": [{ "title": "string", "content": "string (FULL text with \\n line breaks for bullets & steps)", "style": "article | callout | note | warning", "placement": "overview | itinerary | know_before_you_go | bottom" }],
   "priceTiers": [{ "minGroup": "1", "maxGroup": "1", "label": "1 person", "price": "", "priceUsd": "" }],
   "departures": [{ "startDate": "YYYY-MM-DD", "endDate": "YYYY-MM-DD", "status": "OPEN", "seatsTotal": "8", "priceOverride": "", "notes": "" }],
   "faqs": [{ "question": "string", "answer": "string" }],
@@ -434,7 +436,7 @@ export async function runBotExtraction(params: {
   const rawObj = await callLlmForJson({
     prompt: buildTripExtractionPrompt(params.tone, params.customTone),
     source: params.source,
-    maxOutputTokens: 20480,
+    maxOutputTokens: 24576,
   });
 
   const exchangeRate =
