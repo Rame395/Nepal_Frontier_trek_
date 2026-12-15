@@ -1,11 +1,13 @@
 import { Suspense } from "react";
 import { hasAdminPermission, requireAdmin } from "@/lib/auth/guards";
+import { getBotMaskedSettings } from "@/lib/trip-import/botConfig";
 import AdminBotStudioClient from "@/components/admin/AdminBotStudioClient";
 
 async function AdminBotGate() {
   const auth = await requireAdmin({ permission: "trips:read" });
   const canWriteTrips = hasAdminPermission(auth.admin.role, "trips:write");
   const canWriteJournal = hasAdminPermission(auth.admin.role, "journal:write");
+  const botSettings = await getBotMaskedSettings();
 
   return (
     <AdminBotStudioClient
@@ -18,8 +20,13 @@ async function AdminBotGate() {
       permissions={auth.permissions}
       canWriteTrips={canWriteTrips}
       canWriteJournal={canWriteJournal}
-      hasGeminiKey={Boolean(process.env.GEMINI_API_KEY?.trim())}
-      hasOpenAiFallback={Boolean(process.env.OPENAI_API_KEY?.trim())}
+      hasGeminiKey={
+        botSettings.geminiKeysMasked.length > 0 || botSettings.hasEnvGeminiKey
+      }
+      hasOpenAiFallback={
+        botSettings.hasOpenAiKey || botSettings.hasEnvOpenAiKey
+      }
+      initialBotSettings={botSettings}
     />
   );
 }

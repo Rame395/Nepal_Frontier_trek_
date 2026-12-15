@@ -400,7 +400,7 @@ export async function getAdminSiteSettings(): Promise<SiteSettingDTO> {
         updatedAt: true,
       },
     });
-    row = legacy ? { ...legacy, partnerWithUs: null } : null;
+    row = legacy ? { ...legacy, partnerWithUs: null, botConfig: null } : null;
   }
 
   if (!row) return DEFAULT_SITE_SETTINGS;

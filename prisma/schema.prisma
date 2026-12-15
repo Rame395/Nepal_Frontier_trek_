@@ -668,6 +668,9 @@ model SiteSetting {
   // Partner With Us page config (JSON of PartnerWithUsConfigDTO)
   partnerWithUs          Json?
 
+  // KUSHAL'S BOT encrypted AI key & model settings (JSON)
+  botConfig              Json?
+
   updatedAt              DateTime @updatedAt
 }
 

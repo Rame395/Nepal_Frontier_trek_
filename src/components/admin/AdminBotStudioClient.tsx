@@ -13,6 +13,7 @@ import {
   FileText,
   FileUp,
   History,
+  KeyRound,
   Loader2,
   Mountain,
   Pause,
@@ -28,6 +29,7 @@ import {
   type BotToneId,
 } from "@/lib/trip-import/botTonePresets";
 import type { ReadinessCheckItem } from "@/lib/trip-import/factChecker";
+import type { BotMaskedSettings } from "@/lib/trip-import/botConfig";
 import AdminShell, { type AdminIdentityDTO } from "./AdminShell";
 
 type BotContentType = "trip" | "guide" | "journal";
@@ -122,6 +124,7 @@ export default function AdminBotStudioClient({
   canWriteJournal,
   hasGeminiKey,
   hasOpenAiFallback,
+  initialBotSettings,
 }: {
   admin: AdminIdentityDTO;
   permissions: readonly string[];
@@ -129,8 +132,24 @@ export default function AdminBotStudioClient({
   canWriteJournal: boolean;
   hasGeminiKey: boolean;
   hasOpenAiFallback: boolean;
+  initialBotSettings: BotMaskedSettings;
 }) {
   const defaultType: BotContentType = canWriteTrips ? "trip" : "journal";
+  const [botSettings, setBotSettings] = useState<BotMaskedSettings>(initialBotSettings);
+  const [keysPanelOpen, setKeysPanelOpen] = useState(
+    !hasGeminiKey
+  );
+  const [geminiKeysInput, setGeminiKeysInput] = useState("");
+  const [openaiKeyInput, setOpenaiKeyInput] = useState("");
+  const [selectedModel, setSelectedModel] = useState(
+    initialBotSettings.geminiModel || "gemini-2.5-flash"
+  );
+  const [savingKeys, setSavingKeys] = useState(false);
+  const [testingKey, setTestingKey] = useState(false);
+  const [keyStatusMsg, setKeyStatusMsg] = useState<{
+    type: "ok" | "err";
+    text: string;
+  } | null>(null);
   const [contentType, setContentType] = useState<BotContentType>(defaultType);
   const [tone, setTone] = useState<BotToneId>("editorial");
   const [customTone, setCustomTone] = useState("");
@@ -433,6 +452,83 @@ export default function AdminBotStudioClient({
     URL.revokeObjectURL(url);
   };
 
+  const effectiveGeminiReady =
+    botSettings.geminiKeysMasked.length > 0 || botSettings.hasEnvGeminiKey || hasGeminiKey;
+  const effectiveOpenAiReady =
+    botSettings.hasOpenAiKey || botSettings.hasEnvOpenAiKey || hasOpenAiFallback;
+
+  const handleSaveKeys = async (clearGemini = false) => {
+    setSavingKeys(true);
+    setKeyStatusMsg(null);
+    try {
+      const res = await authFetch("/api/admin/bot/settings", {
+        method: "POST",
+        body: JSON.stringify({
+          action: "save",
+          geminiKeysText: clearGemini ? "" : geminiKeysInput,
+          clearGeminiKeys: clearGemini,
+          openaiKey: openaiKeyInput.trim() || undefined,
+          geminiModel: selectedModel,
+        }),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        settings?: BotMaskedSettings;
+        error?: string;
+      };
+      if (!res.ok || !json.ok || !json.settings) {
+        setKeyStatusMsg({
+          type: "err",
+          text: json.error || "Could not save AI keys.",
+        });
+        return;
+      }
+      setBotSettings(json.settings);
+      setGeminiKeysInput("");
+      setOpenaiKeyInput("");
+      setKeyStatusMsg({
+        type: "ok",
+        text: clearGemini
+          ? "Cleared UI-saved Gemini keys (using .env if present)."
+          : "Encrypted & saved AI keys + model preference.",
+      });
+    } finally {
+      setSavingKeys(false);
+    }
+  };
+
+  const handleTestKey = async () => {
+    setTestingKey(true);
+    setKeyStatusMsg(null);
+    try {
+      const firstPasted = geminiKeysInput
+        .split(/[\r\n,]+/)
+        .map((s) => s.trim())
+        .find(Boolean);
+      const res = await authFetch("/api/admin/bot/settings", {
+        method: "POST",
+        body: JSON.stringify({
+          action: "test",
+          testKey: firstPasted || undefined,
+          geminiModel: selectedModel,
+        }),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        message?: string;
+        error?: string;
+      };
+      setKeyStatusMsg({
+        type: json.ok ? "ok" : "err",
+        text: json.ok
+          ? json.message || "Key is active!"
+          : json.error || "Key test failed.",
+      });
+    } finally {
+      setTestingKey(false);
+    }
+  };
+
   const pendingCount = queue.filter((q) => q.status === "queued").length;
   const failedCount = queue.filter((q) => q.status === "error").length;
   const doneCount = queue.filter(
@@ -447,19 +543,27 @@ export default function AdminBotStudioClient({
       subtitle="Bulk AI content migration & SEO workstation: ingest PDFs, Word (.docx) brochures, or web URLs into verified Drafts."
       actions={
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setKeysPanelOpen((v) => !v)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#e2dfd7] bg-white px-3 py-1 text-xs font-semibold text-[#102019] hover:border-[#f7841e] cursor-pointer"
+          >
+            <KeyRound className="h-3.5 w-3.5 text-[#f7841e]" />
+            <span>AI Keys &amp; Quota</span>
+          </button>
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${
-              hasGeminiKey
+              effectiveGeminiReady
                 ? "border-emerald-200 bg-emerald-50 text-emerald-700"
                 : "border-rose-200 bg-rose-50 text-rose-700"
             }`}
           >
             <ShieldCheck className="h-3.5 w-3.5" />
             <span>
-              {hasGeminiKey ? "Gemini Engine Ready" : "Missing GEMINI_API_KEY"}
+              {effectiveGeminiReady ? "Gemini Engine Ready" : "Missing GEMINI_API_KEY"}
             </span>
           </span>
-          {hasOpenAiFallback && (
+          {effectiveOpenAiReady && (
             <span className="inline-flex items-center gap-1 rounded-full border border-[#e2dfd7] bg-white px-3 py-1 text-xs font-medium text-[#4e5e56]">
               OpenAI Failover Active
             </span>
@@ -467,6 +571,133 @@ export default function AdminBotStudioClient({
         </div>
       }
     >
+      {/* AI Keys & Multi-Key Rotation Manager */}
+      {keysPanelOpen && (
+        <section className="rounded-2xl border border-[#e2dfd7] bg-white p-5 shadow-xs space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#eae6dd] pb-3">
+            <div>
+              <h2 className="font-heading text-base font-bold text-[#102019]">
+                AI Keys &amp; Quota Manager
+              </h2>
+              <p className="text-xs text-[#4e5e56]">
+                Paste 1 or multiple Gemini API keys (one per line). If a key hits its daily quota, the bot automatically rotates to the next key.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+              {botSettings.geminiKeysMasked.map((m, idx) => (
+                <span
+                  key={`${m}-${idx}`}
+                  className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono font-semibold text-emerald-800"
+                >
+                  UI Key #{idx + 1}: {m}
+                </span>
+              ))}
+              {botSettings.hasEnvGeminiKey && (
+                <span className="rounded-full border border-[#e2dfd7] bg-[#faf8f4] px-2.5 py-0.5 font-semibold text-[#4e5e56]">
+                  .env Backup Active
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold text-[#102019]">
+                Gemini API Key(s) — one per line
+              </label>
+              <textarea
+                rows={3}
+                value={geminiKeysInput}
+                onChange={(e) => setGeminiKeysInput(e.target.value)}
+                placeholder={"AIzaSy... (Key 1)\nAIzaSy... (Optional Backup Key 2)"}
+                className="w-full rounded-xl border border-[#e2dfd7] bg-[#faf8f4] p-2.5 font-mono text-xs text-[#102019] focus:border-[#f7841e] focus:outline-none"
+              />
+            </div>
+            <div className="space-y-3">
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-[#102019]">
+                  Preferred Gemini Model
+                </label>
+                <select
+                  value={selectedModel}
+                  onChange={(e) => setSelectedModel(e.target.value)}
+                  className="w-full rounded-xl border border-[#e2dfd7] bg-[#faf8f4] px-3 py-2 text-xs text-[#102019] focus:border-[#f7841e] focus:outline-none"
+                >
+                  <option value="gemini-2.5-flash">
+                    gemini-2.5-flash (Best Quality &amp; Accuracy)
+                  </option>
+                  <option value="gemini-3.5-flash-lite">
+                    gemini-3.5-flash-lite (Fast &amp; High Free Quota)
+                  </option>
+                  <option value="gemini-2.5-pro">
+                    gemini-2.5-pro (Heavy Reasoning)
+                  </option>
+                </select>
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-[#102019]">
+                  Optional OpenAI Fallback Key (DOCX / URLs)
+                </label>
+                <input
+                  type="password"
+                  value={openaiKeyInput}
+                  onChange={(e) => setOpenaiKeyInput(e.target.value)}
+                  placeholder={
+                    botSettings.openaiKeyMasked
+                      ? `Saved: ${botSettings.openaiKeyMasked}`
+                      : "sk-..."
+                  }
+                  className="w-full rounded-xl border border-[#e2dfd7] bg-[#faf8f4] px-3 py-2 font-mono text-xs text-[#102019] focus:border-[#f7841e] focus:outline-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          {keyStatusMsg && (
+            <div
+              className={`rounded-xl border px-3.5 py-2 text-xs font-medium ${
+                keyStatusMsg.type === "ok"
+                  ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                  : "border-rose-200 bg-rose-50 text-rose-800"
+              }`}
+            >
+              {keyStatusMsg.text}
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled={savingKeys}
+                onClick={() => void handleSaveKeys(false)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#f7841e] hover:bg-[#de7110] disabled:opacity-50 px-4 py-2 text-xs font-semibold text-white cursor-pointer"
+              >
+                {savingKeys ? "Saving..." : "Save Keys & Model"}
+              </button>
+              <button
+                type="button"
+                disabled={testingKey}
+                onClick={() => void handleTestKey()}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#e2dfd7] bg-white hover:border-[#f7841e] disabled:opacity-50 px-4 py-2 text-xs font-semibold text-[#102019] cursor-pointer"
+              >
+                {testingKey ? "Testing..." : "Test Key & Quota"}
+              </button>
+            </div>
+            {botSettings.geminiKeysMasked.length > 0 && (
+              <button
+                type="button"
+                disabled={savingKeys}
+                onClick={() => void handleSaveKeys(true)}
+                className="text-xs font-semibold text-rose-600 hover:underline cursor-pointer"
+              >
+                Clear UI-Saved Keys
+              </button>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* Content Type Tabs */}
       <section className="rounded-2xl border border-[#e2dfd7] bg-white p-5 shadow-xs space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eae6dd] pb-4">

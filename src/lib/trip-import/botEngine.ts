@@ -6,6 +6,7 @@ import {
   BOT_TONE_PRESETS,
   type BotToneId,
 } from "@/lib/trip-import/botTonePresets";
+import { getBotRuntimeConfig } from "@/lib/trip-import/botConfig";
 import type { ExtractedSource } from "@/lib/trip-import/extractSource";
 import {
   computeDocReadiness,
@@ -179,26 +180,27 @@ async function callLlmForJson(params: {
   source: ExtractedSource;
   maxOutputTokens?: number;
 }): Promise<Record<string, unknown>> {
-  const geminiKey = process.env.GEMINI_API_KEY?.trim();
-  const openaiKey = process.env.OPENAI_API_KEY?.trim();
+  const runtimeCfg = await getBotRuntimeConfig();
+  const geminiKeys = runtimeCfg.geminiKeys;
+  const openaiKey = runtimeCfg.openaiKey;
 
-  if (!geminiKey && !(openaiKey && params.source.kind === "text")) {
+  if (geminiKeys.length === 0 && !(openaiKey && params.source.kind === "text")) {
     throw new Error(
-      "GEMINI_API_KEY is not configured in .env. Add GEMINI_API_KEY from Google AI Studio (aistudio.google.com) to enable KUSHAL'S BOT."
+      "No AI API key configured. Add a Gemini API Key in the AI Keys & Quota Manager above (or set GEMINI_API_KEY in .env)."
     );
   }
 
   const maxOutputTokens = params.maxOutputTokens ?? 16384;
+  let primaryError = "";
   let lastError = "Extraction failed";
 
-  if (geminiKey) {
-    const envModel = process.env.GEMINI_MODEL?.trim();
-    const primaryModel =
-      envModel && envModel !== "gemini-2.0-flash"
-        ? envModel
-        : "gemini-2.5-flash";
+  if (geminiKeys.length > 0) {
     const modelChain = Array.from(
-      new Set([primaryModel, "gemini-3.8-flash", "gemini-2.5-flash-lite"])
+      new Set([
+        runtimeCfg.geminiModel,
+        "gemini-3.5-flash-lite",
+        "gemini-2.5-flash",
+      ])
     );
 
     const parts: Array<Record<string, unknown>> = [{ text: params.prompt }];
@@ -224,78 +226,96 @@ async function callLlmForJson(params: {
       },
     });
 
-    const waitMs = [1500, 3000, 5000];
+    keyLoop: for (let kIdx = 0; kIdx < geminiKeys.length; kIdx++) {
+      const activeKey = geminiKeys[kIdx]!;
+      const keyLabel = geminiKeys.length > 1 ? `Key #${kIdx + 1}, ` : "";
 
-    for (let i = 0; i < modelChain.length; i++) {
-      const candidateModel = modelChain[i]!;
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-        candidateModel
-      )}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+      for (let i = 0; i < modelChain.length; i++) {
+        const candidateModel = modelChain[i]!;
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+          candidateModel
+        )}:generateContent?key=${encodeURIComponent(activeKey)}`;
 
-      for (let retry = 0; retry < 2; retry++) {
-        try {
-          const attempt = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: requestBody,
-            signal: AbortSignal.timeout(45000),
-          });
+        for (let retry = 0; retry < 2; retry++) {
+          try {
+            const attempt = await fetch(endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: requestBody,
+              signal: AbortSignal.timeout(45000),
+            });
 
-          if (!attempt.ok) {
-            const errText = await attempt.text().catch(() => "");
-            lastError = `Gemini API error (${candidateModel}, HTTP ${attempt.status}): ${
-              errText.slice(0, 220) || "Request failed"
-            }`;
+            if (!attempt.ok) {
+              const errText = await attempt.text().catch(() => "");
+              const msg = `Gemini API error (${keyLabel}${candidateModel}, HTTP ${attempt.status}): ${
+                errText.slice(0, 220) || "Request failed"
+              }`;
+              lastError = msg;
+              if (!primaryError && attempt.status !== 404) {
+                primaryError = msg;
+              }
 
-            const isTransient =
-              attempt.status === 429 ||
-              attempt.status === 500 ||
-              attempt.status === 502 ||
-              attempt.status === 503 ||
-              attempt.status === 504;
+              // If this key is invalid/quota-exhausted (401/403/429) and another key exists, rotate immediately
+              if (
+                (attempt.status === 401 ||
+                  attempt.status === 403 ||
+                  attempt.status === 429) &&
+                kIdx + 1 < geminiKeys.length
+              ) {
+                continue keyLoop;
+              }
 
-            if (!isTransient && attempt.status !== 404) {
-              throw new Error(lastError);
+              const isTransient =
+                attempt.status === 429 ||
+                attempt.status === 500 ||
+                attempt.status === 502 ||
+                attempt.status === 503 ||
+                attempt.status === 504;
+
+              if (!isTransient && attempt.status !== 404) {
+                throw new Error(msg);
+              }
+              if (isTransient && retry === 0 && i === 0) {
+                await new Promise((r) => setTimeout(r, 1200));
+                continue;
+              }
+              break;
             }
-            if (isTransient && retry === 0 && i === 0) {
-              await new Promise((r) => setTimeout(r, 1500));
-              continue;
+
+            const data = (await attempt.json()) as {
+              candidates?: Array<{
+                content?: { parts?: Array<{ text?: string }> };
+              }>;
+            };
+            const rawJsonText =
+              data.candidates?.[0]?.content?.parts
+                ?.map((p) => p.text ?? "")
+                .join("")
+                .trim() || "";
+
+            const parsed = tryParseJsonObject(rawJsonText);
+            if (parsed) return parsed;
+
+            lastError = `Model ${candidateModel} returned incomplete JSON.`;
+            if (retry === 0) {
+              await new Promise((r) => setTimeout(r, 1000));
             }
-            break;
-          }
-
-          const data = (await attempt.json()) as {
-            candidates?: Array<{
-              content?: { parts?: Array<{ text?: string }> };
-            }>;
-          };
-          const rawJsonText =
-            data.candidates?.[0]?.content?.parts
-              ?.map((p) => p.text ?? "")
-              .join("")
-              .trim() || "";
-
-          const parsed = tryParseJsonObject(rawJsonText);
-          if (parsed) return parsed;
-
-          lastError = `Model ${candidateModel} returned incomplete JSON.`;
-          if (retry === 0) {
-            await new Promise((r) => setTimeout(r, 1200));
-          }
-        } catch (err) {
-          if (
-            err instanceof Error &&
-            err.message.startsWith("Gemini API error") &&
-            !/429|500|502|503|504|404/.test(err.message)
-          ) {
-            throw err;
-          }
-          lastError =
-            err instanceof Error
-              ? err.message
-              : "Network error calling Gemini API";
-          if (retry === 0) {
-            await new Promise((r) => setTimeout(r, waitMs[i] ?? 2000));
+          } catch (err) {
+            if (
+              err instanceof Error &&
+              err.message.startsWith("Gemini API error") &&
+              !/429|500|502|503|504|404/.test(err.message)
+            ) {
+              throw err;
+            }
+            lastError =
+              err instanceof Error
+                ? err.message
+                : "Network error calling Gemini API";
+            if (!primaryError) primaryError = lastError;
+            if (retry === 0 && i === 0) {
+              await new Promise((r) => setTimeout(r, 1200));
+            }
           }
         }
       }
@@ -340,7 +360,7 @@ async function callLlmForJson(params: {
     }
   }
 
-  throw new Error(lastError);
+  throw new Error(primaryError || lastError);
 }
 
 function buildTripExtractionPrompt(toneId: BotToneId, customTone?: string): string {
