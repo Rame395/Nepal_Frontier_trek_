@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import {
-  Compass,
-  HeartHandshake,
-  Radio,
-  ShieldCheck,
-} from "lucide-react";
+import { Compass } from "lucide-react";
 import { CompanyPageHero } from "@/components/company/CompanyPageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getPublishedTeamMembers } from "@/lib/data";
@@ -47,24 +42,6 @@ const FALLBACK_TEAM = [
     alt: "Turquoise glacial lakes beneath Cho Oyu along the Gokyo high trail in Nepal",
     quote:
       "Acclimatization is chemistry and discipline. We track oxygen saturation daily so your body adapts with ease.",
-  },
-];
-
-const FIELD_STANDARDS = [
-  {
-    icon: ShieldCheck,
-    title: "IFMGA & NNMGA Certified Leaders",
-    desc: "Lead guides carry official Nepal Mountaineering Association, Trekking Guide, and Ministry of Tourism credentials.",
-  },
-  {
-    icon: Radio,
-    title: "Wilderness First Aid & Oximetry",
-    desc: "Twice-daily blood-oxygen screening, satellite communication backup, and rapid Kathmandu helicopter rescue coordination.",
-  },
-  {
-    icon: HeartHandshake,
-    title: "Direct Full-Time Crew",
-    desc: "Zero subcontracting—our guides and porters work year-round with our Thamel operations family on fair wage contracts.",
   },
 ];
 
@@ -161,29 +138,6 @@ export default async function OurTeamPage() {
                   </div>
                 </article>
               ))}
-            </div>
-
-            {/* Field Standards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {FIELD_STANDARDS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.title}
-                    className="rounded-[12px] border border-[#e7e3dc] bg-white p-6 space-y-3"
-                  >
-                    <div className="grid h-10 w-10 place-items-center rounded-[8px] bg-[#fdf4ec] text-[#f7841e]">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <h3 className="font-heading text-lg font-bold text-[#102019]">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-[#57534e] leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                );
-              })}
             </div>
           </div>
         </section>
