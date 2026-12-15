@@ -155,7 +155,7 @@ export default async function OurTeamPage() {
                       </p>
                     </div>
 
-                    <p className="rounded-[8px] border border-[#efece6] bg-[#faf8f4] p-3 text-sm italic text-[#57534e] leading-relaxed">
+                    <p className="rounded-[8px] border border-[#efece6] bg-[#faf8f4] p-3 text-sm font-bold text-[#102019] leading-relaxed">
                       &ldquo;{member.quote}&rdquo;
                     </p>
                   </div>

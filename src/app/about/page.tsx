@@ -411,7 +411,7 @@ export default async function AboutPage() {
                       </p>
                     </div>
 
-                    <p className="mt-2 rounded-[8px] bg-[#faf8f4] border border-[#efece6] p-3 text-sm italic text-[#57534e] leading-relaxed">
+                    <p className="mt-2 rounded-[8px] bg-[#faf8f4] border border-[#efece6] p-3 text-sm font-bold text-[#102019] leading-relaxed">
                       &ldquo;{member.quote}&rdquo;
                     </p>
                   </div>

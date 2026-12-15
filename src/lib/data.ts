@@ -355,9 +355,53 @@ function serializeTrip(t: PrismaTripFull): TripDTO {
 }
 
 export async function getAdminSiteSettings(): Promise<SiteSettingDTO> {
-  const row = await prisma.siteSetting.findUnique({
-    where: { id: "default" },
-  });
+  let row: Awaited<ReturnType<typeof prisma.siteSetting.findUnique>> | null = null;
+  try {
+    row = await prisma.siteSetting.findUnique({
+      where: { id: "default" },
+    });
+  } catch (err) {
+    // Fallback if SiteSetting.partnerWithUs hasn't been pushed to DB yet (P2022)
+    const code = (err as { code?: string })?.code;
+    if (code !== "P2022") throw err;
+    const legacy = await prisma.siteSetting.findUnique({
+      where: { id: "default" },
+      select: {
+        id: true,
+        siteName: true,
+        tagline: true,
+        contactEmail: true,
+        contactPhone: true,
+        whatsappNumber: true,
+        officeAddress: true,
+        officeHours: true,
+        footerDescription: true,
+        registrationNo: true,
+        australiaWhatsapp: true,
+        japanWhatsapp: true,
+        defaultCurrency: true,
+        usdExchangeRate: true,
+        announcementBanner: true,
+        announcementActive: true,
+        instagramUrl: true,
+        facebookUrl: true,
+        tiktokUrl: true,
+        youtubeUrl: true,
+        tripadvisorUrl: true,
+        gaMeasurementId: true,
+        gtmContainerId: true,
+        googleSiteVerification: true,
+        bingSiteVerification: true,
+        facebookPixelId: true,
+        defaultMetaTitle: true,
+        defaultMetaDescription: true,
+        defaultOgImage: true,
+        heroSlides: true,
+        updatedAt: true,
+      },
+    });
+    row = legacy ? { ...legacy, partnerWithUs: null } : null;
+  }
 
   if (!row) return DEFAULT_SITE_SETTINGS;
 
