@@ -2,12 +2,16 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import {
   ArrowRight,
+  Building2,
+  CheckCircle2,
   Compass,
+  Globe2,
   HeartHandshake,
   Leaf,
-  Mountain,
-  Radio,
   ShieldCheck,
+  Sparkles,
+  TrendingUp,
+  Users,
 } from "lucide-react";
 import { CompanyPageHero } from "@/components/company/CompanyPageHero";
 import { AnimatedCounter } from "@/components/motion/AnimatedCounter";
@@ -18,37 +22,108 @@ import { getPublishedTeamMembers } from "@/lib/data";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return buildPageMetadata("/about");
+  const base = await buildPageMetadata("/about");
+  return {
+    ...base,
+    title: {
+      absolute: "About Nepal Frontier Treks | Top Nepal Trekking Agency",
+    },
+    description:
+      "Meet Nepal Frontier Treks, a trusted Nepal trekking company with expert local guides. Learn our story and mission. Read more.",
+  };
 }
 
 const STATS = [
-  { target: 14, suffix: "+", label: "Years Guiding" },
-  { target: 35, suffix: "+", label: "Himalayan Routes" },
-  { target: 4800, suffix: "+", label: "Happy Travellers" },
-  { target: 100, suffix: "%", label: "Local Sherpa Crew" },
+  { target: 150, suffix: "+", label: "Treks successfully completed" },
+  { target: 5, suffix: "+ yrs", label: "Working in Nepal trekking" },
+  { target: 25, suffix: "+", label: "Trained guides and porters" },
+  { target: 200, suffix: "+", label: "Satisfied trekkers" },
 ];
 
-const WHY_CHOOSE_US = [
+const HAPPINESS_PILLARS = [
   {
-    icon: HeartHandshake,
-    title: "100% Fair Porter & Guide Welfare",
-    desc: "Fair wages, comprehensive high-altitude medical insurance, warm expedition gear allowances, and strict 25kg porter load limits.",
+    number: "01",
+    icon: Compass,
+    title: "Pillar 1 – Purpose",
+    paragraphs: [
+      "We are not merely concerned with guiding treks in the Himalayas. We value Nepal's mountains, we want to help out its people, and more importantly, we want future generations to be able to enjoy the same landscape and culture that attracts tourists today.",
+      "Everything we do is planned based on sustainable tourism, genuine cultural exchange, and minimal environmental impact. First thing we do is always rely on local guides, porters, teahouses, and suppliers, which makes sure that tourism dollars reach local population. Apart from trekking, we also engage in community-based activities in areas of education, healthcare and conservation.",
+    ],
   },
   {
-    icon: Mountain,
-    title: "Conservative Acclimatization",
-    desc: "We never trade safety margins for faster schedules. Every stage elevation observes UIAA high-altitude medical guidelines.",
+    number: "02",
+    icon: Sparkles,
+    title: "Pillar 2 – Flexibility",
+    paragraphs: [
+      "Flexibility is the ability to adapt our services, decisions and operations to changing circumstances while maintaining our commitment to people, nature and responsible tourism. We believe flexibility builds resilience, trust and long-term sustainability.",
+      "This very same flexibility applies to our customers, in form of life-long deposits, ethical booking procedures, easy cancellations and assistance that goes beyond the point of making the bookings. For our staff, this principle means flexible working hours, professional assistance and volunteering opportunities.",
+    ],
+  },
+  {
+    number: "03",
+    icon: TrendingUp,
+    title: "Pillar 3 – Growth",
+    paragraphs: [
+      "We do not measure our development based on the number of trekkers that come each year. It is measured based on the impacts that we make, which is the reason we continue to invest in training of our guides and employees. We train in areas of leadership, safety, and customer services.",
+      "As our company grows, our focus on the communities we partner with continues to grow too, developing local supply chains, supporting local businesses, and ensuring tourism money stays within the mountain areas it should be in. We provide opportunities for personal and professional development, learning leadership and career development to our staffs, trekking leaders, and porters.",
+    ],
+  },
+  {
+    number: "04",
+    icon: HeartHandshake,
+    title: "Pillar 4 – Connection",
+    paragraphs: [
+      "All of our journeys begin with a connection. We connect travelers with the beauty of Nepal through genuine connections, not through manufactured ones, and the kind of exchange where something is left behind by both parties.",
+      "The connection we form goes deeper than that too. We operate on the principles of Leave No Trace, reduce single-use plastic, engage in conservation efforts, and encourage climate-aware trekking in protected areas such as Sagarmatha National Park. Through trust between ourselves and our travelers, and genuine partnerships within our communities, we are building something lasting much longer than one journey.",
+    ],
+  },
+];
+
+const STAKEHOLDER_COMMITMENTS = [
+  {
+    icon: Compass,
+    title: "Customers – Authentic, immersive, responsible travel",
+    desc: "We build every trek around real experiences, not a packaged version of Nepal designed to look good in photos. That means honest guidance on environmental impact, genuine time spent with local communities along the trail, and itineraries that put responsible travel ahead of convenience.",
+  },
+  {
+    icon: Users,
+    title: "Employees – Inclusive culture, flexibility, volunteer opportunities",
+    desc: "Our guides, porters, and office team work in a culture built on inclusion, not just stated as a value on a page. Flexibility is part of how we schedule and support our team, and we actively create space for employees to take part in local volunteer work, from trail cleanups to community support projects near their home villages.",
+  },
+  {
+    icon: Building2,
+    title: "Local Communities – Local employment, local suppliers, community tourism",
+    desc: "Every trek we run puts money back into the villages it passes through. We hire local guides and porters first, source food and supplies from local vendors along each route, and design community based tourism experiences so the benefits of trekking stay with the people who actually live in these mountains, not just outside operators.",
   },
   {
     icon: Leaf,
-    title: "Leave No Trace Stewardship",
-    desc: "We carry out all non-biodegradable waste, prioritize solar-powered teahouses, and reinvest in local Himalayan trail conservation.",
+    title: "Environment – Responsible tourism and climate initiatives",
+    desc: "We treat the trail as something to protect, not just walk through. This means leave no trace practices on every trek, reducing single use plastic across our routes, and supporting local conservation efforts in protected areas like Sagarmatha National Park, where tourism pressure has real consequences if it isn't managed carefully.",
   },
   {
-    icon: Radio,
-    title: "Satellite Comm & Rescue Link",
-    desc: "Every departure carries Garmin inReach satellite trackers and daily pulse oximeters with 24/7 Kathmandu rescue coordination.",
+    icon: Globe2,
+    title: "Society – Giving back beyond the trail",
+    desc: "We believe a trekking company's impact should extend past the people who book a trip with us. Nepal Frontier Treks supports community focused giving in the regions we operate, from education initiatives to health-related support projects, so trekking here contributes something lasting to Nepali society.",
   },
+  {
+    icon: ShieldCheck,
+    title: "Business – Long-term profitability through trust and purpose",
+    desc: "We think long-term profitability comes from doing right by people, not cutting corners to save money. By building genuine trust with trekkers, guides, and the communities we work in, sustainable growth follows naturally instead of being forced through shortcuts.",
+  },
+];
+
+const MISSION_POINTS = [
+  "Sustainable itineraries that minimize environmental impact on fragile mountain trails",
+  "Long-term partnerships with local communities, not one-time transactions",
+  "Fair employment and training for local guides and porters",
+  "Ongoing support for conservation efforts in protected areas like Sagarmatha National Park",
+];
+
+const VISION_POINTS = [
+  "Growing sustainable tourism practices across every route we operate",
+  "Expanding opportunities for local guides and mountain communities",
+  "Introducing more trekkers to lesser known regions beyond Everest and Annapurna",
+  "Setting a higher standard for safety and transparency in Himalayan trekking",
 ];
 
 const LEADERSHIP_TEAM = [
@@ -178,21 +253,28 @@ export default async function AboutPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pb-12 border-b border-[#e7e3dc]">
               <div className="lg:col-span-5 space-y-3">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f7841e]">
-                  Who We Are
+                  Nepal Frontier Treks
                 </p>
                 <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#102019] tracking-tight leading-[1.08]">
-                  A refusal to turn sacred peaks into crowded conveyor belts.
+                  Handled by people who have actually walked these trails.
                 </h2>
               </div>
-              <div className="lg:col-span-7 space-y-5">
+              <div className="lg:col-span-7 space-y-4">
                 <p className="text-[15.5px] sm:text-base text-[#57534e] leading-[1.82]">
-                  Born in Thamel, Kathmandu from decades of rope-fixing,
-                  high-pass guiding, and family roots across the Khumbu,
-                  Annapurna, and Manaslu valleys, Nepal Frontier Trek chooses
-                  depth over volume. While commercial operators compress
-                  acclimatization and pack crowds behind a single guide, we
-                  preserve strict 1:6 guide-to-guest ratios, unhurried rest
-                  days, and genuine ties with every teahouse along the way.
+                  Nepal Frontier Treks started with a simple idea: trekking in the
+                  Himalayas should be handled by people who have actually walked
+                  these trails, not just sold them. We&apos;re a Nepal trekking
+                  company built by local guides and travel planners who know the
+                  Everest and Annapurna regions the way most people know their own
+                  neighborhood.
+                </p>
+                <p className="text-[15.5px] sm:text-base text-[#57534e] leading-[1.82]">
+                  Our team has spent years learning what keeps travelers safe at
+                  altitude, which lodges are worth staying at, and which routes
+                  are worth the extra day. That experience shapes every itinerary
+                  and safety protocol we build, so when you book with Nepal
+                  Frontier Treks, you&apos;re getting a team that has genuinely
+                  done this before.
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
                   <Link
@@ -217,29 +299,32 @@ export default async function AboutPage() {
               <div className="lg:col-span-5 space-y-5">
                 <ScrollReveal direction="left" delay={0} distance={24} duration={700}>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f7841e]">
-                    01 · Our Mission
+                    Our Mission
                   </p>
                   <h3 className="mt-2 font-heading text-2xl sm:text-3xl font-bold text-[#102019] tracking-tight leading-[1.12]">
-                    Guiding with patience, discipline, and alpine craft.
+                    Safe, memorable, and sustainable Himalayan trekking.
                   </h3>
                   <p className="mt-3 text-[15px] text-[#57534e] leading-[1.8]">
-                    Our mission is to craft self-paced Himalayan expeditions
-                    where preparation, honest local leadership, and conservative
-                    acclimatization let every traveller experience high altitude
-                    with confidence—without sacrificing comfort or cultural
-                    respect.
+                    Our mission is to make trekking in Nepal accessible, safe, and
+                    genuinely memorable for travelers of every experience level.
+                    Beyond that, we&apos;re working to become Nepal&apos;s leading
+                    eco-friendly tour operator, building every itinerary around
+                    sustainable tourism practices and long-term support for the
+                    communities our travelers visit along the way.
                   </p>
                 </ScrollReveal>
 
-                <div className="border-l-2 border-[#f7841e] pl-4 space-y-1">
-                  <p className="text-sm font-semibold text-[#102019]">
-                    Certified Sherpa &amp; Tamang Leads on Every Departure
-                  </p>
-                  <p className="text-xs sm:text-sm text-[#6b665f]">
-                    Zero subcontracting—your guide is a full-time member of our
-                    Kathmandu &amp; Khumbu mountaineering family.
-                  </p>
-                </div>
+                <ul className="space-y-2.5 pt-1">
+                  {MISSION_POINTS.map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-2.5 text-sm text-[#102019] leading-relaxed"
+                    >
+                      <CheckCircle2 className="h-4 w-4 text-[#f7841e] shrink-0 mt-0.5" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div className="lg:col-span-7">
@@ -270,49 +355,53 @@ export default async function AboutPage() {
               <div className="lg:col-span-6 order-1 lg:order-2 space-y-5">
                 <ScrollReveal direction="right" delay={0} distance={24} duration={700}>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f7841e]">
-                    02 · Our Vision
+                    Our Vision
                   </p>
                   <h3 className="mt-2 font-heading text-2xl sm:text-3xl font-bold text-[#102019] tracking-tight leading-[1.12]">
-                    A mountain world where travel sustains the valleys it visits.
+                    Every trek sustains the guides, porters, and villages behind it.
                   </h3>
                   <p className="mt-3 text-[15px] text-[#57534e] leading-[1.8]">
-                    We envision Himalayan adventure tourism anchored in shared
-                    prosperity—where mountain porters thrive with dignity,
-                    alpine trails remain clean for future generations, and guests
-                    return changed by stillness rather than hurried checklists.
+                    We want Nepal Frontier Treks to be the reason more travelers
+                    choose to experience the Himalayas responsibly, walking trails
+                    that respect local communities and the fragile mountain
+                    environment they depend on. Our vision goes beyond a single
+                    trek. We&apos;re working toward a future where every trip we run
+                    supports the guides, porters, and villages that make Nepal
+                    trekking possible in the first place.
+                  </p>
+                  <p className="mt-3 text-[15px] text-[#57534e] leading-[1.8]">
+                    We also see trekking as an economic multiplier for the regions
+                    we operate in. Every trekker who books with us puts money into
+                    local guides, porters, teahouses, transport, and small shops
+                    along the trail, and that spending moves through the local
+                    economy well beyond the initial booking, supporting families
+                    and businesses long after the trekking season ends. Alongside
+                    that, we&apos;re committed to cultural preservation, making sure
+                    the Sherpa, Gurung, Tamang, and Magar traditions that shape
+                    these trails stay alive and authentic, not diluted into a
+                    generic version built only for tourists. As trekking grows in
+                    Nepal, we want to be part of making sure it strengthens local
+                    culture and livelihoods rather than replacing them.
                   </p>
                 </ScrollReveal>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#e7e3dc]">
-                  <div>
-                    <p className="text-sm font-bold text-[#102019]">1:6 Ratio</p>
-                    <p className="text-xs text-[#6b665f] mt-0.5">
-                      Intimate small-group pacing
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-[#102019]">
-                      UIAA Pacing
-                    </p>
-                    <p className="text-xs text-[#6b665f] mt-0.5">
-                      Built-in acclimatization days
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-[#102019]">
-                      Direct Impact
-                    </p>
-                    <p className="text-xs text-[#6b665f] mt-0.5">
-                      Local lodges &amp; trail stewardship
-                    </p>
-                  </div>
-                </div>
+                <ul className="space-y-2.5 pt-2 border-t border-[#e7e3dc]">
+                  {VISION_POINTS.map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-2.5 text-sm text-[#102019] leading-relaxed"
+                    >
+                      <CheckCircle2 className="h-4 w-4 text-[#f7841e] shrink-0 mt-0.5" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 4. WHY CHOOSE US (4-CARD FEATURE GRID) */}
+        {/* 4. 4 PILLARS OF HAPPINESS BUSINESS MODEL */}
         <section
           id="why-travel-with-us"
           className="scroll-mt-28 w-full bg-white border-y border-[#e7e3dc] py-16 sm:py-24 px-5 sm:px-8"
@@ -321,36 +410,65 @@ export default async function AboutPage() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="space-y-2 max-w-2xl">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f7841e]">
-                  Why Choose Us
+                  Our Philosophy
                 </p>
                 <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#102019] tracking-tight">
-                  Built for Altitude, Guided by Integrity
+                  4 Pillars of Happiness Business Model
                 </h2>
               </div>
-              <p className="text-sm text-[#57534e] max-w-md leading-relaxed">
-                Every detail—from luggage weight ethics to satellite rescue
-                standby—is engineered around mountain safety and human care.
+              <p className="text-sm text-[#57534e] max-w-xl leading-relaxed">
+                At Nepal Frontier Treks, happiness isn&apos;t an afterthought—it is
+                the foundation of how we work with our communities. We believe
+                that a successful organization creates value not only for
+                travelers, but also for COMMUNITIES. We DO the right thing while
+                leading the community. We embrace every circumstance and try to
+                include everyone, feeling Happy under our business model.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {WHY_CHOOSE_US.map((item) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {HAPPINESS_PILLARS.map((pillar) => (
+                <article
+                  key={pillar.number}
+                  className="rounded-[12px] border border-[#e7e3dc] bg-[#faf8f4] p-6 sm:p-7 space-y-4"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="grid h-10 w-10 place-items-center rounded-[8px] bg-[#fdf4ec] text-[#f7841e]">
+                        <pillar.icon className="h-5 w-5" />
+                      </div>
+                      <h3 className="font-heading text-xl font-bold text-[#102019] tracking-tight">
+                        {pillar.title}
+                      </h3>
+                    </div>
+                    <span className="font-heading text-2xl font-bold text-[#f7841e]/35">
+                      {pillar.number}
+                    </span>
+                  </div>
+                  <div className="space-y-3 text-sm text-[#57534e] leading-relaxed">
+                    {pillar.paragraphs.map((para, i) => (
+                      <p key={i}>{para}</p>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 pt-2">
+              {STAKEHOLDER_COMMITMENTS.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-[12px] border border-[#e7e3dc] bg-[#faf8f4] hover:bg-white hover:border-[#f7841e]/45 p-6 transition-colors flex flex-col justify-between space-y-5"
+                  className="rounded-[12px] border border-[#e7e3dc] bg-white p-5 sm:p-6 space-y-3"
                 >
-                  <div className="space-y-4">
-                    <div className="grid h-10 w-10 place-items-center rounded-[8px] bg-[#fdf4ec] text-[#f7841e]">
-                      <item.icon className="h-5 w-5" />
-                    </div>
-                    <h3 className="font-heading text-lg font-bold text-[#102019] tracking-tight">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-[#57534e] leading-relaxed">
-                      {item.desc}
-                    </p>
+                  <div className="grid h-9 w-9 place-items-center rounded-[8px] bg-[#fdf4ec] text-[#f7841e]">
+                    <item.icon className="h-4 w-4" />
                   </div>
-                  <span className="block h-0.5 w-8 rounded-full bg-[#f7841e]/75" />
+                  <h3 className="font-heading text-base sm:text-lg font-bold text-[#102019] leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#57534e] leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
               ))}
             </div>
@@ -366,11 +484,16 @@ export default async function AboutPage() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="space-y-2 max-w-2xl">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f7841e]">
-                  Veteran Guides
+                  Meet Our Team
                 </p>
                 <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#102019] tracking-tight">
-                  The Men &amp; Women Leading Your Route
+                  Local Guides &amp; Travel Experts Ready to Help
                 </h2>
+                <p className="text-sm text-[#57534e] leading-relaxed">
+                  Can&apos;t find the answer you&apos;re looking for? Please send
+                  us a message—our friendly team of local guides and travel experts
+                  is ready to help you plan your Nepal trekking adventure.
+                </p>
               </div>
               <Link
                 href="/our-team"

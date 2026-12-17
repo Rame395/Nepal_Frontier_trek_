@@ -2,46 +2,54 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
+  CheckCircle2,
   Compass,
   HeartHandshake,
-  Mountain,
-  ShieldCheck,
+  Sparkles,
+  TrendingUp,
 } from "lucide-react";
 import { CompanyPageHero } from "@/components/company/CompanyPageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Our Vision",
+  title: "Our Vision & Mission",
   description:
-    "How Nepal Frontier Trek leads responsible, Sherpa-guided Himalayan treks and expeditions out of Kathmandu with fair porter welfare and transparent pricing.",
+    "Discover Nepal Frontier Treks' mission, vision, and 4 Pillars of Happiness business model supporting local guides, porters, and Himalayan communities.",
 };
 
 const PILLARS = [
   {
     number: "01",
     icon: Compass,
-    title: "Local Sherpa Leadership",
-    desc: "Every trek is organized directly by licensed Nepali mountain leaders who grew up on these trails—bringing real route judgement, weather awareness, and cultural familiarity instead of outsourced agencies.",
+    title: "Pillar 1 – Purpose",
+    desc: "We value Nepal's mountains and its people, planning every journey around sustainable tourism, local guides, porters, teahouses, and community initiatives in education, healthcare, and conservation.",
   },
   {
     number: "02",
-    icon: Mountain,
-    title: "Acclimatisation Before Speed",
-    desc: "High altitude rewards patience. We design measured daily ascents, rest days in acclimatisation hubs like Namche Bazaar and Samagaon, and carry calibrated pulse oximeters on every high-pass route.",
+    icon: Sparkles,
+    title: "Pillar 2 – Flexibility",
+    desc: "We adapt to changing circumstances while staying committed to people and nature—offering life-long deposits, ethical booking procedures, easy cancellations, and supportive scheduling for our crew.",
   },
   {
     number: "03",
-    icon: ShieldCheck,
-    title: "Transparent Kathmandu Pricing",
-    desc: "Trekkers work directly with our Thamel operations desk with honest USD tariffs covering permits, guides, porters, lodges, and domestic flights—without overseas middleman markups or hidden add-ons.",
+    icon: TrendingUp,
+    title: "Pillar 3 – Growth",
+    desc: "We measure growth by the impact we create—investing in guide leadership and safety training, developing local supply chains, and keeping tourism revenue within mountain communities.",
   },
   {
     number: "04",
     icon: HeartHandshake,
-    title: "Trail & Community Stewardship",
-    desc: "Fair wages, full porter insurance, proper alpine gear for crew, and staying at locally owned teahouses ensure your journey keeps economic value directly inside mountain villages.",
+    title: "Pillar 4 – Connection",
+    desc: "Every journey begins with genuine connection—operating on Leave No Trace principles, reducing single-use plastic, and encouraging climate-aware trekking in protected areas like Sagarmatha National Park.",
   },
+];
+
+const VISION_POINTS = [
+  "Growing sustainable tourism practices across every route we operate",
+  "Expanding opportunities for local guides and mountain communities",
+  "Introducing more trekkers to lesser known regions beyond Everest and Annapurna",
+  "Setting a higher standard for safety and transparency in Himalayan trekking",
 ];
 
 export default function OurVisionPage() {
@@ -58,8 +66,8 @@ export default function OurVisionPage() {
       <div className="min-h-screen bg-[#fcfbf9] text-[#102019]">
         <CompanyPageHero
           eyebrow="Company · Kathmandu, Nepal"
-          title="Our Vision for Himalayan Travel"
-          subtitle="Walking through the high Himalaya should leave mountain communities stronger, keep every guest safe through honest pacing, and feel personal from first email to final flight."
+          title="Our Vision & Mission"
+          subtitle="We want Nepal Frontier Treks to be the reason more travelers choose to experience the Himalayas responsibly, walking trails that respect local communities and the fragile mountain environment they depend on."
           imageSrc="/images/trips/hero-ama-dablam.jpg"
           imageAlt="Ama Dablam rising above sunlit Himalayan valleys in Nepal"
           objectPosition="object-top"
@@ -67,17 +75,30 @@ export default function OurVisionPage() {
 
         <div className="w-full py-14 sm:py-18 px-5 sm:px-8">
           <div className="max-w-5xl mx-auto space-y-10">
-            {/* Grounded Editorial Quote / Purpose Block */}
+            {/* Vision & Economic Multiplier Block */}
             <div className="rounded-[12px] border border-[#e7e3dc] border-l-4 border-l-[#f7841e] bg-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div className="space-y-2 max-w-2xl">
+              <div className="space-y-3 max-w-2xl">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f7841e]">
-                  Looking Ahead · 2026 &amp; Beyond
+                  Our Vision
                 </p>
                 <p className="text-base sm:text-lg font-medium text-[#102019] leading-relaxed">
-                  Small-group Himalayan trekking that trades rushed checklists
-                  for acclimatised itineraries, direct Nepali operations, and
-                  respectful partnerships across Nepal, Tibet, and Bhutan.
+                  Our vision goes beyond a single trek. We&apos;re working toward
+                  a future where every trip we run supports the guides, porters,
+                  and villages that make Nepal trekking possible in the first
+                  place—and keeps Sherpa, Gurung, Tamang, and Magar traditions
+                  alive and authentic.
                 </p>
+                <ul className="grid sm:grid-cols-2 gap-2 pt-1">
+                  {VISION_POINTS.map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-2 text-xs sm:text-sm text-[#57534e]"
+                    >
+                      <CheckCircle2 className="h-4 w-4 text-[#f7841e] shrink-0 mt-0.5" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div className="shrink-0">
