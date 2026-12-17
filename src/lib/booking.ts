@@ -29,6 +29,34 @@ export function formatPriceUsd(
   return formatUsd(nprToUsd(nprAmount, explicitUsd, exchangeRate));
 }
 
+export function getStartingUsd(
+  trip: {
+    price: number;
+    priceUsd?: number | null;
+    priceTiers?: Array<{ price: number; priceUsd?: number | null }> | null;
+  },
+  exchangeRate?: number | null
+): number {
+  const tiers = trip.priceTiers ?? [];
+  if (tiers.length > 0) {
+    return Math.min(
+      ...tiers.map((t) => nprToUsd(t.price, t.priceUsd, exchangeRate))
+    );
+  }
+  return nprToUsd(trip.price, trip.priceUsd, exchangeRate);
+}
+
+export function formatStartingPriceUsd(
+  trip: {
+    price: number;
+    priceUsd?: number | null;
+    priceTiers?: Array<{ price: number; priceUsd?: number | null }> | null;
+  },
+  exchangeRate?: number | null
+): string {
+  return formatUsd(getStartingUsd(trip, exchangeRate));
+}
+
 export function formatRs(amount: number): string {
   return formatPriceUsd(amount);
 }

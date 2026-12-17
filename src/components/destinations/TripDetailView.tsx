@@ -67,7 +67,7 @@ import {
   useSavedTripSlugs,
 } from "@/lib/trip-client-store";
 import { downloadTripPdf } from "@/lib/trip-pdf";
-import { formatPriceUsd, nprToUsd } from "@/lib/booking";
+import { formatPriceUsd, formatStartingPriceUsd, nprToUsd } from "@/lib/booking";
 import { trackViewTrip } from "@/lib/analytics";
 import {
   matchTravelGuideForDayTitle,
@@ -983,7 +983,7 @@ export function TripDetailView({
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 pt-1">
             <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-white/15 backdrop-blur-md border border-white/15 px-3 py-1.5 text-xs sm:text-[13px] font-medium text-white tabular-nums">
               <Banknote className="h-3.5 w-3.5 text-[#f7841e] shrink-0" />
-              <span>From {formatPriceUsd(trip.price, trip.priceUsd, usdExchangeRate)}</span>
+              <span>From {formatStartingPriceUsd(trip, usdExchangeRate)}</span>
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-white/15 backdrop-blur-md border border-white/15 px-3 py-1.5 text-xs sm:text-[13px] font-medium text-white tabular-nums">
               <Calendar className="h-3.5 w-3.5 text-[#f7841e] shrink-0" />

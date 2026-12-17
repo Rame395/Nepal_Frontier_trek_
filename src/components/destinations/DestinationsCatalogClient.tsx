@@ -24,7 +24,7 @@ import { TripCard } from "@/components/destinations/TripCard";
 import { RegionSeoContentSection } from "@/components/destinations/RegionSeoContentSection";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { SafeImage } from "@/components/ui/SafeImage";
-import { nprToUsd } from "@/lib/booking";
+import { getStartingUsd } from "@/lib/booking";
 import { useSavedTripSlugs } from "@/lib/trip-client-store";
 import {
   PEAK_BRACKETS,
@@ -252,7 +252,7 @@ export function DestinationsCatalogClient({
 
     if (sortBy === "price-asc") {
       return [...filtered].sort(
-        (a, b) => nprToUsd(a.price, a.priceUsd) - nprToUsd(b.price, b.priceUsd)
+        (a, b) => getStartingUsd(a) - getStartingUsd(b)
       );
     }
     if (sortBy === "duration-asc") {

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Clock, Mountain } from "lucide-react";
 import type { TripDTO } from "@/lib/types";
-import { formatPriceUsd } from "@/lib/booking";
+import { formatStartingPriceUsd } from "@/lib/booking";
 
 export function TripCard({ trip }: { trip: TripDTO; index?: number }) {
   return (
@@ -55,7 +55,7 @@ export function TripCard({ trip }: { trip: TripDTO; index?: number }) {
             From / person
           </span>
           <span className="font-heading text-xl font-bold text-[#f7841e]">
-            {formatPriceUsd(trip.price, trip.priceUsd)}
+            {formatStartingPriceUsd(trip)}
           </span>
         </div>
       </div>

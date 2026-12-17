@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import prisma from "@/lib/prisma";
 import { hasAdminPermission, requireAdmin } from "@/lib/auth/guards";
+import { parsePriceTiers } from "@/lib/weather-locations";
 import AdminTripsClient from "@/components/admin/AdminTripsClient";
 
 async function AdminTripsGate() {
@@ -27,6 +28,8 @@ async function AdminTripsGate() {
         maxAltitude: true,
         difficulty: true,
         price: true,
+        priceUsd: true,
+        priceTiers: true,
         groupMax: true,
         isPublished: true,
         isFeatured: true,
@@ -82,6 +85,7 @@ async function AdminTripsGate() {
       canWrite={canWrite}
       initialTrips={trips.map((t) => ({
         ...t,
+        priceTiers: parsePriceTiers(t.priceTiers),
         isTopTrek: Boolean(t.isTopTrek),
         updatedAt: t.updatedAt.toISOString(),
       }))}

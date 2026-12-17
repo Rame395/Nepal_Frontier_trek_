@@ -3,6 +3,8 @@ import prisma from "@/lib/prisma";
 import { requireAdminApi } from "@/lib/auth/guards";
 import { revalidatePublicCatalog, slugify } from "@/lib/admin-cache";
 import { tripCreateSchema, tripDraftSchema } from "@/lib/admin-trip-schemas";
+import { getStartingUsd, USD_EXCHANGE_RATE } from "@/lib/booking";
+import { parsePriceTiers } from "@/lib/weather-locations";
 
 export async function GET(request: Request) {
   const auth = await requireAdminApi(request, { permission: "trips:read" });
@@ -144,7 +146,10 @@ export async function POST(request: Request) {
         days: d.days,
         maxAltitude: d.maxAltitude,
         difficulty: d.difficulty,
-        price: d.price,
+        price:
+          d.priceUsd && d.priceUsd > 0 && (d.price < 1000 || d.price === d.priceUsd)
+            ? Math.round(d.priceUsd * USD_EXCHANGE_RATE)
+            : d.price,
         priceUsd: d.priceUsd ?? null,
         groupMax: d.groupMax,
         seasonMonths,
@@ -250,6 +255,18 @@ export async function POST(request: Request) {
         },
       },
     });
+
+    const effectiveUsd = getStartingUsd({
+      price: created.price,
+      priceUsd: created.priceUsd,
+      priceTiers: parsePriceTiers(created.priceTiers),
+    });
+    if (effectiveUsd > 0) {
+      await prisma.trekRoute.updateMany({
+        where: { linkedTripSlug: created.slug },
+        data: { priceFrom: effectiveUsd },
+      });
+    }
 
     revalidatePublicCatalog([`/destinations/${created.slug}`]);
     return NextResponse.json({ ok: true, trip: created }, { status: 201 });

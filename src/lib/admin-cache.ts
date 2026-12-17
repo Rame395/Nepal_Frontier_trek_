@@ -12,8 +12,10 @@ export function slugify(input: string): string {
 export function revalidatePublicCatalog(extraPaths: string[] = []): void {
   revalidateTag("taxonomy", { expire: 0 });
   revalidateTag("trips", { expire: 0 });
+  revalidateTag("treks", { expire: 0 });
   revalidatePath("/", "layout");
   revalidatePath("/destinations");
+  revalidatePath("/treks");
   revalidatePath("/sitemap.xml");
   for (const path of extraPaths) {
     if (path && path.startsWith("/")) {

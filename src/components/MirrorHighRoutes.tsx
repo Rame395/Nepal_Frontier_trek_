@@ -17,7 +17,7 @@ import {
   Gauge,
   Mountain,
 } from "lucide-react";
-import { formatPriceUsd } from "@/lib/booking";
+import { formatStartingPriceUsd } from "@/lib/booking";
 import type { TripDTO } from "@/lib/types";
 import { ScrollReveal } from "./motion/ScrollReveal";
 
@@ -287,7 +287,7 @@ export default function MirrorHighRoutes({
                 {/* Top Price & Trail Status */}
                 <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-2">
                   <span className="inline-block rounded-full bg-white/95 backdrop-blur-sm px-3 py-1 text-[11px] font-semibold text-[#111827] tabular-nums shadow-xs">
-                    From {formatPriceUsd(trip.price, trip.priceUsd)}
+                    From {formatStartingPriceUsd(trip)}
                   </span>
 
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-black/45 backdrop-blur-sm border border-white/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/95">
@@ -471,7 +471,7 @@ export default function MirrorHighRoutes({
                 {/* Top-left dynamic price badge */}
                 <div className="absolute top-3 left-3">
                   <span className="inline-block rounded-full bg-white/95 backdrop-blur-sm px-3 py-1 text-[11px] font-semibold text-[#111827] tabular-nums shadow-xs">
-                    From {formatPriceUsd(trip.price, trip.priceUsd)}
+                    From {formatStartingPriceUsd(trip)}
                   </span>
                 </div>
 

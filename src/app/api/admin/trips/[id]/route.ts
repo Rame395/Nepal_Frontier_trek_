@@ -3,6 +3,8 @@ import prisma from "@/lib/prisma";
 import { requireAdminApi } from "@/lib/auth/guards";
 import { revalidatePublicCatalog, slugify } from "@/lib/admin-cache";
 import { tripDraftPatchSchema, tripPatchSchema } from "@/lib/admin-trip-schemas";
+import { getStartingUsd, USD_EXCHANGE_RATE } from "@/lib/booking";
+import { parsePriceTiers } from "@/lib/weather-locations";
 
 class DepartureConflictError extends Error {}
 
@@ -140,6 +142,20 @@ export async function PATCH(
       }
     }
 
+    const nextUsd = d.priceUsd !== undefined ? d.priceUsd ?? null : existing.priceUsd;
+    const normalizedPrice = (() => {
+      if (d.price !== undefined) {
+        if (nextUsd && nextUsd > 0 && (d.price < 1000 || d.price === nextUsd)) {
+          return Math.round(nextUsd * USD_EXCHANGE_RATE);
+        }
+        return d.price;
+      }
+      if (d.priceUsd !== undefined && nextUsd && nextUsd > 0) {
+        return Math.round(nextUsd * USD_EXCHANGE_RATE);
+      }
+      return undefined;
+    })();
+
     const updated = await prisma.$transaction(async (tx) => {
       const trip = await tx.trip.update({
         where: { id },
@@ -159,7 +175,7 @@ export async function PATCH(
           ...(d.days !== undefined ? { days: d.days } : {}),
           ...(d.maxAltitude !== undefined ? { maxAltitude: d.maxAltitude } : {}),
           ...(d.difficulty !== undefined ? { difficulty: d.difficulty } : {}),
-          ...(d.price !== undefined ? { price: d.price } : {}),
+          ...(normalizedPrice !== undefined ? { price: normalizedPrice } : {}),
           ...(d.priceUsd !== undefined ? { priceUsd: d.priceUsd ?? null } : {}),
           ...(d.groupMax !== undefined ? { groupMax: d.groupMax } : {}),
           ...(d.seasonMonths !== undefined ? { seasonMonths: d.seasonMonths } : {}),
@@ -382,6 +398,22 @@ export async function PATCH(
 
       return trip;
     });
+
+    const effectiveUsd = getStartingUsd({
+      price: updated.price,
+      priceUsd: updated.priceUsd,
+      priceTiers: parsePriceTiers(updated.priceTiers),
+    });
+    if (effectiveUsd > 0) {
+      await prisma.trekRoute.updateMany({
+        where: {
+          linkedTripSlug: {
+            in: Array.from(new Set([existing.slug, updated.slug])),
+          },
+        },
+        data: { priceFrom: effectiveUsd },
+      });
+    }
 
     revalidatePublicCatalog([
       `/destinations/${existing.slug}`,
