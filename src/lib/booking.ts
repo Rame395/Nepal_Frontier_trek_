@@ -57,6 +57,20 @@ export function formatStartingPriceUsd(
   return formatUsd(getStartingUsd(trip, exchangeRate));
 }
 
+export function formatTripTariffLabel(
+  trip: {
+    price: number;
+    priceUsd?: number | null;
+    priceOnRequest?: boolean | null;
+    priceTiers?: Array<{ price: number; priceUsd?: number | null }> | null;
+  },
+  options?: { prefix?: string; exchangeRate?: number | null }
+): string {
+  if (trip.priceOnRequest) return "Price on request";
+  const prefix = options?.prefix ?? "";
+  return `${prefix}${formatStartingPriceUsd(trip, options?.exchangeRate)}`;
+}
+
 export function formatRs(amount: number): string {
   return formatPriceUsd(amount);
 }

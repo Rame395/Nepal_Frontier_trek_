@@ -12,7 +12,7 @@ import {
   MapPin,
   Mountain,
 } from "lucide-react";
-import { formatStartingPriceUsd } from "@/lib/booking";
+import { formatTripTariffLabel } from "@/lib/booking";
 import type { TripDTO } from "@/lib/types";
 
 export default function BestSellingPackagesSection({
@@ -144,7 +144,7 @@ export default function BestSellingPackagesSection({
             className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pt-2 -mt-2 pb-3 -mx-1 px-1"
           >
             {bestSellers.map((trip, index) => {
-              const priceLabel = formatStartingPriceUsd(trip);
+              const priceLabel = formatTripTariffLabel(trip, { prefix: "From " });
               const rankLabel = `#${String(index + 1).padStart(2, "0")}`;
 
               return (

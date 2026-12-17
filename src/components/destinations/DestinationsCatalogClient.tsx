@@ -251,9 +251,11 @@ export function DestinationsCatalogClient({
     );
 
     if (sortBy === "price-asc") {
-      return [...filtered].sort(
-        (a, b) => getStartingUsd(a) - getStartingUsd(b)
-      );
+      return [...filtered].sort((a, b) => {
+        if (a.priceOnRequest && !b.priceOnRequest) return 1;
+        if (!a.priceOnRequest && b.priceOnRequest) return -1;
+        return getStartingUsd(a) - getStartingUsd(b);
+      });
     }
     if (sortBy === "duration-asc") {
       return [...filtered].sort((a, b) => a.days - b.days);

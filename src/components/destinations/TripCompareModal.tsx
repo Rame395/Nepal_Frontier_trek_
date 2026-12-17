@@ -917,7 +917,9 @@ export function TripCompareModal({
                   {selectedTrips.map((item) => {
                     const usd = nprToUsd(item.price, item.priceUsd);
                     const isLowest =
-                      showWinnerBadges && usd === metrics.lowestUsd;
+                      !item.priceOnRequest &&
+                      showWinnerBadges &&
+                      usd === metrics.lowestUsd;
                     return (
                       <td
                         key={`price-${item.slug}`}
@@ -925,11 +927,15 @@ export function TripCompareModal({
                       >
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="text-base font-bold text-[#102019] tabular-nums">
-                            {formatPriceUsd(item.price, item.priceUsd)}
+                            {item.priceOnRequest
+                              ? "Price on request"
+                              : formatPriceUsd(item.price, item.priceUsd)}
                           </span>
-                          <span className="text-[11px] text-[#57534e]">
-                            / guest
-                          </span>
+                          {!item.priceOnRequest && (
+                            <span className="text-[11px] text-[#57534e]">
+                              / guest
+                            </span>
+                          )}
                           {isLowest && (
                             <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
                               Lowest

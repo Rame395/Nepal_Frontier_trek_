@@ -177,6 +177,9 @@ export async function PATCH(
           ...(d.difficulty !== undefined ? { difficulty: d.difficulty } : {}),
           ...(normalizedPrice !== undefined ? { price: normalizedPrice } : {}),
           ...(d.priceUsd !== undefined ? { priceUsd: d.priceUsd ?? null } : {}),
+          ...(d.priceOnRequest !== undefined
+            ? { priceOnRequest: d.priceOnRequest }
+            : {}),
           ...(d.groupMax !== undefined ? { groupMax: d.groupMax } : {}),
           ...(d.seasonMonths !== undefined ? { seasonMonths: d.seasonMonths } : {}),
           ...(d.startPoint !== undefined ? { startPoint: d.startPoint } : {}),
@@ -404,7 +407,7 @@ export async function PATCH(
       priceUsd: updated.priceUsd,
       priceTiers: parsePriceTiers(updated.priceTiers),
     });
-    if (effectiveUsd > 0) {
+    if (!updated.priceOnRequest && effectiveUsd > 0) {
       await prisma.trekRoute.updateMany({
         where: {
           linkedTripSlug: {

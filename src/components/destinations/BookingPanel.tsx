@@ -328,32 +328,43 @@ function BookingPanelInner({
     }
   };
 
+  const isPriceOnRequest = Boolean(trip.priceOnRequest);
   const formattedSelectedDate = activeDateIso
     ? fmtDisplayDate(activeDateIso)
     : "Flexible Dates";
 
   const whatsappBookingHref = `https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(
-    `Hi Nepal Frontier Treks, I would like to book ${trip.name} (${trip.days} ${
-      trip.days === 1 ? "Day" : "Days"
-    }).\n• Departure Date: ${formattedSelectedDate}\n• Travellers: ${travellers}\n• Rate: ${formatUsd(
-      activeUnitPrice
-    )}/person\n• Total Quote: ${formatUsd(
-      total
-    )}\nPlease confirm availability and booking steps.`
+    isPriceOnRequest
+      ? `Hi Nepal Frontier Treks, I would like to request a quote for ${trip.name} (${trip.days} ${
+          trip.days === 1 ? "Day" : "Days"
+        }).\n• Departure Date: ${formattedSelectedDate}\n• Travellers: ${travellers}\n• Tariff: Price on request\nPlease share available options and pricing.`
+      : `Hi Nepal Frontier Treks, I would like to book ${trip.name} (${trip.days} ${
+          trip.days === 1 ? "Day" : "Days"
+        }).\n• Departure Date: ${formattedSelectedDate}\n• Travellers: ${travellers}\n• Rate: ${formatUsd(
+          activeUnitPrice
+        )}/person\n• Total Quote: ${formatUsd(
+          total
+        )}\nPlease confirm availability and booking steps.`
   )}`;
 
   const emailEnquiryHref = `mailto:${cleanEmail}?subject=${encodeURIComponent(
     `Trip enquiry: ${trip.name} (${formattedSelectedDate})`
   )}&body=${encodeURIComponent(
-    `Hi Nepal Frontier Treks Team,\n\nI would like to learn more about ${
-      trip.name
-    } (${trip.days} ${
-      trip.days === 1 ? "Day" : "Days"
-    }).\n\n• Preferred departure: ${formattedSelectedDate}\n• Travellers: ${travellers}\n• Estimated total: ${formatUsd(
-      total
-    )} (${formatUsd(
-      activeUnitPrice
-    )}/person)\n\nPlease confirm availability and next steps.`
+    isPriceOnRequest
+      ? `Hi Nepal Frontier Treks Team,\n\nI would like to request a quote for ${
+          trip.name
+        } (${trip.days} ${
+          trip.days === 1 ? "Day" : "Days"
+        }).\n\n• Preferred departure: ${formattedSelectedDate}\n• Travellers: ${travellers}\n• Tariff: Price on request\n\nPlease share pricing and next steps.`
+      : `Hi Nepal Frontier Treks Team,\n\nI would like to learn more about ${
+          trip.name
+        } (${trip.days} ${
+          trip.days === 1 ? "Day" : "Days"
+        }).\n\n• Preferred departure: ${formattedSelectedDate}\n• Travellers: ${travellers}\n• Estimated total: ${formatUsd(
+          total
+        )} (${formatUsd(
+          activeUnitPrice
+        )}/person)\n\nPlease confirm availability and next steps.`
   )}`;
 
   const handleOpenInquiry = () => {
@@ -643,17 +654,28 @@ function BookingPanelInner({
             </div>
 
             <div className="text-right">
-              <p className="text-xl font-bold text-[#102019] tabular-nums leading-tight">
-                {formatUsd(activeUnitPrice)}
-              </p>
-              <div className="mt-0.5 flex items-center justify-end gap-1.5">
-                {hasGroupDiscount && (
-                  <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
-                    Group rate
-                  </span>
-                )}
-                <p className="text-xs text-[#57534e]">Per person</p>
-              </div>
+              {isPriceOnRequest ? (
+                <>
+                  <p className="text-base font-bold text-[#102019] leading-tight">
+                    Price on request
+                  </p>
+                  <p className="mt-0.5 text-xs text-[#57534e]">Custom quote</p>
+                </>
+              ) : (
+                <>
+                  <p className="text-xl font-bold text-[#102019] tabular-nums leading-tight">
+                    {formatUsd(activeUnitPrice)}
+                  </p>
+                  <div className="mt-0.5 flex items-center justify-end gap-1.5">
+                    {hasGroupDiscount && (
+                      <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+                        Group rate
+                      </span>
+                    )}
+                    <p className="text-xs text-[#57534e]">Per person</p>
+                  </div>
+                </>
+              )}
             </div>
           </div>
 
@@ -661,10 +683,10 @@ function BookingPanelInner({
           <div className="border-t border-[#e3ddd3] pt-4 space-y-1">
             <div className="flex items-baseline justify-between gap-3">
               <span className="text-[15px] font-medium text-[#57534e]">
-                Total Quote
+                {isPriceOnRequest ? "Tariff" : "Total Quote"}
               </span>
-              <span className="text-2xl font-bold text-[#f7841e] tabular-nums">
-                {formatUsd(total)}
+              <span className="text-xl sm:text-2xl font-bold text-[#f7841e] tabular-nums">
+                {isPriceOnRequest ? "Price on request" : formatUsd(total)}
               </span>
             </div>
             <p className="flex items-center gap-1.5 text-[11px] text-[#6b665f]">
@@ -683,7 +705,7 @@ function BookingPanelInner({
                 trackBeginBooking({
                   slug: trip.slug,
                   name: trip.name,
-                  totalAmount: total,
+                  totalAmount: isPriceOnRequest ? 0 : total,
                   travellers,
                 });
                 trackWhatsAppClick(`booking_panel_${trip.slug}`);
@@ -691,7 +713,9 @@ function BookingPanelInner({
               className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1ebe57] px-5 py-3.5 text-sm font-semibold text-white transition-colors shadow-sm"
             >
               <MessageCircle className="h-4 w-4 shrink-0" />
-              <span>Book via WhatsApp</span>
+              <span>
+                {isPriceOnRequest ? "Request Quote via WhatsApp" : "Book via WhatsApp"}
+              </span>
             </a>
 
             <div className="grid grid-cols-2 gap-2.5">
@@ -723,7 +747,7 @@ function BookingPanelInner({
               · {travellers} {travellers === 1 ? "guest" : "guests"}
             </span>
             <span className="font-bold text-[#f7841e] tabular-nums shrink-0">
-              {formatUsd(total)}
+              {isPriceOnRequest ? "Price on request" : formatUsd(total)}
             </span>
           </div>
 

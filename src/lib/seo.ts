@@ -414,7 +414,7 @@ export function buildTouristTripJsonLd(
         ...(day.note ? { description: day.note } : {}),
       })),
     },
-    offers,
+    ...(trip.priceOnRequest ? {} : { offers }),
     ...(avgRating !== null
       ? {
           aggregateRating: {

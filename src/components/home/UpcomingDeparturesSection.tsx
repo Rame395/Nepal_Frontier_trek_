@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowRight, CalendarDays, Users } from "lucide-react";
-import { formatPriceUsd, formatStartingPriceUsd } from "@/lib/booking";
+import { formatPriceUsd, formatTripTariffLabel } from "@/lib/booking";
 import type { TripDTO } from "@/lib/types";
 
 type DepartureMode = "group" | "private";
@@ -102,7 +102,7 @@ export default function UpcomingDeparturesSection({
         difficulty: trip.difficulty,
         dateLabel: "Daily flexible departures",
         availabilityLabel: "Private guide & porter",
-        priceLabel: formatStartingPriceUsd(trip),
+        priceLabel: formatTripTariffLabel(trip),
       }));
     }
 
@@ -124,10 +124,12 @@ export default function UpcomingDeparturesSection({
           dateLabel: formatDateRange(dep.startDate, dep.endDate),
           availabilityLabel:
             remaining > 0 ? `${remaining} seats left` : "Waitlist",
-          priceLabel: formatPriceUsd(
-            dep.priceOverride ?? trip.price,
-            dep.priceOverride ? null : trip.priceUsd
-          ),
+          priceLabel: trip.priceOnRequest
+            ? "Price on request"
+            : formatPriceUsd(
+                dep.priceOverride ?? trip.price,
+                dep.priceOverride ? null : trip.priceUsd
+              ),
           sortTs: Number.isNaN(ts) ? Number.MAX_SAFE_INTEGER : ts,
         });
       }
@@ -155,7 +157,7 @@ export default function UpcomingDeparturesSection({
         difficulty: trip.difficulty,
         dateLabel: "Spring / Autumn 2026–2027",
         availabilityLabel: `Small group (max ${trip.groupMax})`,
-        priceLabel: formatStartingPriceUsd(trip),
+        priceLabel: formatTripTariffLabel(trip),
       });
       if (scheduled.length + supplements.length >= 7) break;
     }

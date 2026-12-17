@@ -29,6 +29,7 @@ async function AdminTripsGate() {
         difficulty: true,
         price: true,
         priceUsd: true,
+        priceOnRequest: true,
         priceTiers: true,
         groupMax: true,
         isPublished: true,

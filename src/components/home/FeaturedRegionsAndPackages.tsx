@@ -13,7 +13,7 @@ import {
   MapPin,
   Mountain,
 } from "lucide-react";
-import { formatStartingPriceUsd } from "@/lib/booking";
+import { formatTripTariffLabel } from "@/lib/booking";
 import type { DestinationRegionDTO, TripDTO } from "@/lib/types";
 
 const MONTH_ABBR = [
@@ -63,7 +63,7 @@ function formatSeasonRange(months: number[]): string {
 const REGION_PRIORITY = ["everest", "annapurna", "manaslu", "langtang", "mustang"];
 
 function RouteSlideCard({ trip }: { trip: TripDTO }) {
-  const priceLabel = formatStartingPriceUsd(trip);
+  const priceLabel = formatTripTariffLabel(trip, { prefix: "From " });
   const summary = (trip.tagline || trip.overview || "").trim();
 
   return (

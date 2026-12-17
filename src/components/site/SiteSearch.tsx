@@ -25,7 +25,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { SafeImage } from "@/components/ui/SafeImage";
-import { nprToUsd } from "@/lib/booking";
+import { formatTripTariffLabel, nprToUsd } from "@/lib/booking";
 import type {
   DestinationTaxonomyDTO,
   NavSearchDocsDTO,
@@ -479,7 +479,13 @@ export default function SiteSearch({
         .join(" ");
       const altitudeKeywords =
         trip.maxAltitude >= 5000 ? "high altitude high-altitude summit" : "";
-      const usdPrice = nprToUsd(trip.price, trip.priceUsd, usdExchangeRate);
+      const usdPrice = trip.priceOnRequest
+        ? undefined
+        : nprToUsd(trip.price, trip.priceUsd, usdExchangeRate);
+      const priceText = formatTripTariffLabel(trip, {
+        prefix: "From ",
+        exchangeRate: usdExchangeRate,
+      });
 
       return {
         id: `trip-${trip.slug}`,
@@ -491,7 +497,7 @@ export default function SiteSearch({
           trip.maxAltitude > 0
             ? `${trip.maxAltitude.toLocaleString("en-US")} m`
             : "",
-          `From $${usdPrice.toLocaleString("en-US")}`,
+          priceText,
         ]
           .filter(Boolean)
           .join(" · "),
@@ -507,7 +513,7 @@ export default function SiteSearch({
         usdPrice,
         maxAltitude: trip.maxAltitude,
         difficulty: trip.difficulty,
-        keywords: `${trip.slug} ${trip.country} ${trip.region ?? ""} ${regionName} ${countryName} ${trip.area} ${categoryNames} ${trip.difficulty} ${trip.days} day days ${trip.maxAltitude} ${trip.price} ${usdPrice} usd ${altitudeKeywords} ${aliases}`,
+        keywords: `${trip.slug} ${trip.country} ${trip.region ?? ""} ${regionName} ${countryName} ${trip.area} ${categoryNames} ${trip.difficulty} ${trip.days} day days ${trip.maxAltitude} ${trip.price} ${usdPrice ?? "price on request"} usd ${altitudeKeywords} ${aliases}`,
       };
     });
 

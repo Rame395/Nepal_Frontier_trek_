@@ -158,6 +158,7 @@ export interface AdminTripEditorDTO {
   difficulty: string;
   price: number;
   priceUsd: number | null;
+  priceOnRequest?: boolean;
   groupMax: number;
   seasonMonths: number[];
   startPoint: string;
@@ -262,6 +263,7 @@ interface TripFormState {
   difficulty: string;
   price: string;
   priceUsd: string;
+  priceOnRequest: boolean;
   groupMax: string;
   seasonMonths: number[];
   startPoint: string;
@@ -361,6 +363,7 @@ function buildInitialFormState(
       difficulty: "Moderate",
       price: "145000",
       priceUsd: "1150",
+      priceOnRequest: false,
       groupMax: "10",
       seasonMonths: [3, 4, 5, 10, 11],
       startPoint: "Kathmandu",
@@ -435,6 +438,7 @@ function buildInitialFormState(
       trip.priceUsd !== null && trip.priceUsd !== undefined
         ? String(trip.priceUsd)
         : "",
+    priceOnRequest: Boolean(trip.priceOnRequest),
     groupMax: String(trip.groupMax),
     seasonMonths: trip.seasonMonths,
     startPoint: trip.startPoint,
@@ -1392,7 +1396,10 @@ export default function AdminTripEditorClient({
     if (form.categories.length === 0) missing.push("Category");
     if (!form.tagline.trim() || form.tagline.trim().length < 2) missing.push("Tagline");
     if (!form.overview.trim() || form.overview.trim().length < 10) missing.push("Overview");
-    if (!form.priceUsd.trim() || (Number.parseInt(form.priceUsd, 10) || 0) < 1) {
+    if (
+      !form.priceOnRequest &&
+      (!form.priceUsd.trim() || (Number.parseInt(form.priceUsd, 10) || 0) < 1)
+    ) {
       missing.push("Price (USD)");
     }
     if (!form.maxAltitude.trim()) missing.push("Max altitude");
@@ -1502,6 +1509,7 @@ export default function AdminTripEditorClient({
         form.priceUsd.trim() !== ""
           ? Number.parseInt(form.priceUsd, 10)
           : null,
+      priceOnRequest: form.priceOnRequest,
       groupMax: Math.max(1, Number.parseInt(form.groupMax || "8", 10) || 8),
       seasonMonths:
         form.seasonMonths.length > 0 ? form.seasonMonths : [3, 4, 5, 10, 11],
@@ -3718,12 +3726,37 @@ export default function AdminTripEditorClient({
       {activeTab === "cost" && (
         <div className="space-y-6">
           <section className="rounded-2xl border border-[#e2dfd7] bg-white p-6 shadow-xs space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#f7841e]">
-              Base Package Tariff
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#f7841e]">
+                Base Package Tariff
+              </p>
+              <label className="inline-flex items-center gap-2.5 rounded-xl border border-[#e2dfd7] bg-[#faf8f4] px-3.5 py-2 text-xs font-semibold text-[#102019] cursor-pointer hover:border-[#f7841e] transition-colors">
+                <input
+                  type="checkbox"
+                  disabled={!canWrite}
+                  checked={form.priceOnRequest}
+                  onChange={(e) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      priceOnRequest: e.target.checked,
+                    }))
+                  }
+                  className="h-4 w-4 rounded border-[#d6d0c4] text-[#f7841e] focus:ring-[#f7841e]"
+                />
+                <span>Hide price &amp; show &ldquo;Price on request&rdquo;</span>
+              </label>
+            </div>
+            {form.priceOnRequest && (
+              <div className="rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-2.5 text-xs font-medium text-amber-900">
+                Public cards, the Cost section, and the Booking box will display{" "}
+                <strong>Price on request</strong> with a WhatsApp quote button instead of a dollar price.
+              </div>
+            )}
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
-                <label className={LABEL_CLS}>Price (USD $) *</label>
+                <label className={LABEL_CLS}>
+                  Price (USD $) {form.priceOnRequest ? "— Optional" : "*"}
+                </label>
                 <input
                   type="number"
                   min={1}

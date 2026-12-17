@@ -18,7 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { authFetch } from "@/lib/auth/client";
-import { formatStartingPriceUsd } from "@/lib/booking";
+import { formatTripTariffLabel } from "@/lib/booking";
 import type { TripPriceTierDTO } from "@/lib/types";
 import AdminShell, { type AdminIdentityDTO } from "./AdminShell";
 
@@ -36,6 +36,7 @@ export interface AdminTripRowDTO {
   difficulty: string;
   price: number;
   priceUsd: number | null;
+  priceOnRequest?: boolean;
   priceTiers?: TripPriceTierDTO[];
   groupMax: number;
   isPublished: boolean;
@@ -476,9 +477,10 @@ export default function AdminTripsClient({
                     </span>
                   </td>
                   <td className="py-3.5 pr-4 font-semibold text-[#f7841e] tabular-nums whitespace-nowrap">
-                    {formatStartingPriceUsd({
+                    {formatTripTariffLabel({
                       price: t.price,
                       priceUsd: t.priceUsd,
+                      priceOnRequest: t.priceOnRequest,
                       priceTiers: t.priceTiers,
                     })}
                   </td>

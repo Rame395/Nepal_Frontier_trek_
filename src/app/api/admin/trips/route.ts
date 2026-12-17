@@ -151,6 +151,7 @@ export async function POST(request: Request) {
             ? Math.round(d.priceUsd * USD_EXCHANGE_RATE)
             : d.price,
         priceUsd: d.priceUsd ?? null,
+        priceOnRequest: Boolean(d.priceOnRequest),
         groupMax: d.groupMax,
         seasonMonths,
         startPoint: d.startPoint,
@@ -261,7 +262,7 @@ export async function POST(request: Request) {
       priceUsd: created.priceUsd,
       priceTiers: parsePriceTiers(created.priceTiers),
     });
-    if (effectiveUsd > 0) {
+    if (!created.priceOnRequest && effectiveUsd > 0) {
       await prisma.trekRoute.updateMany({
         where: { linkedTripSlug: created.slug },
         data: { priceFrom: effectiveUsd },

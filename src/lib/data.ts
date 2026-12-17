@@ -269,6 +269,7 @@ function serializeTrip(t: PrismaTripFull): TripDTO {
     difficulty: t.difficulty,
     price: t.price,
     priceUsd: t.priceUsd,
+    priceOnRequest: Boolean(t.priceOnRequest),
     groupMax: t.groupMax,
     seasonMonths: t.seasonMonths,
     start: t.startPoint,
@@ -669,6 +670,7 @@ export async function getNavTrips(): Promise<NavTripDTO[]> {
       difficulty: true,
       price: true,
       priceUsd: true,
+      priceOnRequest: true,
     },
   });
 }
@@ -1122,6 +1124,7 @@ export async function getComparableTrips(): Promise<ComparableTripDTO[]> {
       difficulty: true,
       price: true,
       priceUsd: true,
+      priceOnRequest: true,
       groupMax: true,
       seasonMonths: true,
       startPoint: true,
@@ -1145,6 +1148,7 @@ export async function getComparableTrips(): Promise<ComparableTripDTO[]> {
     difficulty: t.difficulty,
     price: t.price,
     priceUsd: t.priceUsd,
+    priceOnRequest: Boolean(t.priceOnRequest),
     groupMax: t.groupMax,
     seasonMonths: t.seasonMonths,
     start: t.startPoint,

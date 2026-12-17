@@ -150,7 +150,11 @@ export const tripCreateSchema = z.object({
     (val) => (val === "" || val === null || val === undefined ? 0 : val),
     z.coerce.number().int().min(0).default(0)
   ),
-  priceUsd: z.coerce.number().int().min(1, "Price (USD) is required"),
+  priceUsd: z.preprocess(
+    (val) => (val === "" || val === null || val === undefined ? null : val),
+    z.coerce.number().int().min(0).nullable().optional()
+  ),
+  priceOnRequest: z.boolean().optional().default(false),
   groupMax: z.coerce.number().int().min(1).default(8),
   seasonMonths: z
     .array(z.coerce.number().int().min(1).max(12))
@@ -229,11 +233,15 @@ export const tripPatchSchema = z.object({
   days: z.coerce.number().int().min(1).optional(),
   maxAltitude: z.coerce.number().int().min(0).optional(),
   difficulty: z.string().trim().min(2).optional(),
-  price: z.coerce.number().int().min(1000).optional(),
+  price: z.preprocess(
+    (val) => (val === "" || val === null || val === undefined ? 0 : val),
+    z.coerce.number().int().min(0).optional()
+  ),
   priceUsd: z.preprocess(
     (val) => (val === "" || val === null || val === undefined ? null : val),
     z.coerce.number().int().min(0).nullable().optional()
   ),
+  priceOnRequest: z.boolean().optional(),
   groupMax: z.coerce.number().int().min(1).optional(),
   seasonMonths: z.array(z.coerce.number().int().min(1).max(12)).optional(),
   startPoint: z.string().trim().min(2).optional(),

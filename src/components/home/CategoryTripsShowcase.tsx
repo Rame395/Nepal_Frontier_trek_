@@ -11,7 +11,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { ArrowLeft, ArrowRight, Heart, Star } from "lucide-react";
-import { formatStartingPriceUsd } from "@/lib/booking";
+import { formatTripTariffLabel } from "@/lib/booking";
 import type { TripCategoryDTO, TripDTO } from "@/lib/types";
 import {
   CulturalTourIcon,
@@ -459,11 +459,13 @@ export default function CategoryTripsShowcase({
                         {routeSummary}
                       </span>
                       <span className="shrink-0 tabular-nums text-right">
-                        <span className="text-[11px] font-medium text-[#4b5563]">
-                          From{" "}
-                        </span>
+                        {!trip.priceOnRequest && (
+                          <span className="text-[11px] font-medium text-[#4b5563]">
+                            From{" "}
+                          </span>
+                        )}
                         <span className="text-[16px] font-bold text-[#111827]">
-                          {formatStartingPriceUsd(trip)}
+                          {formatTripTariffLabel(trip)}
                         </span>
                       </span>
                     </div>

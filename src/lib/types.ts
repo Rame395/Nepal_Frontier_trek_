@@ -160,6 +160,7 @@ export interface TripDTO {
   difficulty: string;
   price: number;
   priceUsd?: number | null;
+  priceOnRequest?: boolean;
   groupMax: number;
   seasonMonths: number[];
   start: string;
@@ -212,6 +213,7 @@ export interface NavTripDTO {
   difficulty: string;
   price: number;
   priceUsd?: number | null;
+  priceOnRequest?: boolean;
 }
 
 export interface ComparableTripDTO {
@@ -226,6 +228,7 @@ export interface ComparableTripDTO {
   difficulty: string;
   price: number;
   priceUsd?: number | null;
+  priceOnRequest?: boolean;
   groupMax: number;
   seasonMonths: number[];
   start: string;

@@ -202,6 +202,7 @@ model Trip {
   difficulty      String
   price           Int
   priceUsd        Int?
+  priceOnRequest  Boolean  @default(false)
   groupMax        Int      @default(8)
   seasonMonths    Int[]
   startPoint      String

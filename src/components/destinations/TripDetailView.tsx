@@ -67,7 +67,7 @@ import {
   useSavedTripSlugs,
 } from "@/lib/trip-client-store";
 import { downloadTripPdf } from "@/lib/trip-pdf";
-import { formatPriceUsd, formatStartingPriceUsd, nprToUsd } from "@/lib/booking";
+import { formatPriceUsd, formatTripTariffLabel, nprToUsd } from "@/lib/booking";
 import { trackViewTrip } from "@/lib/analytics";
 import {
   matchTravelGuideForDayTitle,
@@ -983,7 +983,12 @@ export function TripDetailView({
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 pt-1">
             <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-white/15 backdrop-blur-md border border-white/15 px-3 py-1.5 text-xs sm:text-[13px] font-medium text-white tabular-nums">
               <Banknote className="h-3.5 w-3.5 text-[#f7841e] shrink-0" />
-              <span>From {formatStartingPriceUsd(trip, usdExchangeRate)}</span>
+              <span>
+                {formatTripTariffLabel(trip, {
+                  prefix: "From ",
+                  exchangeRate: usdExchangeRate,
+                })}
+              </span>
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-white/15 backdrop-blur-md border border-white/15 px-3 py-1.5 text-xs sm:text-[13px] font-medium text-white tabular-nums">
               <Calendar className="h-3.5 w-3.5 text-[#f7841e] shrink-0" />
@@ -1686,25 +1691,50 @@ export function TripDetailView({
                   Cost
                 </h2>
 
-                <div className="inline-flex items-baseline gap-1.5 rounded-full border border-[#e7e3dc] bg-[#faf9f6] px-4 py-1.5">
-                  <span className="text-xs font-medium text-[#6b665f]">From</span>
-                  <span className="text-base sm:text-lg font-bold text-[#102019] tabular-nums">
-                    $
-                    {(trip.priceTiers.length > 0
-                      ? Math.min(
-                          ...trip.priceTiers.map((t) =>
-                            nprToUsd(t.price, t.priceUsd, usdExchangeRate)
+                {trip.priceOnRequest ? (
+                  <div className="inline-flex items-baseline gap-1.5 rounded-full border border-[#e7e3dc] bg-[#faf9f6] px-4 py-1.5">
+                    <span className="text-sm sm:text-base font-bold text-[#102019]">
+                      Price on request
+                    </span>
+                  </div>
+                ) : (
+                  <div className="inline-flex items-baseline gap-1.5 rounded-full border border-[#e7e3dc] bg-[#faf9f6] px-4 py-1.5">
+                    <span className="text-xs font-medium text-[#6b665f]">From</span>
+                    <span className="text-base sm:text-lg font-bold text-[#102019] tabular-nums">
+                      $
+                      {(trip.priceTiers.length > 0
+                        ? Math.min(
+                            ...trip.priceTiers.map((t) =>
+                              nprToUsd(t.price, t.priceUsd, usdExchangeRate)
+                            )
                           )
-                        )
-                      : nprToUsd(trip.price, trip.priceUsd, usdExchangeRate)
-                    ).toLocaleString("en-US")}
-                  </span>
-                  <span className="text-xs font-medium text-[#f7841e]">USD</span>
-                </div>
+                        : nprToUsd(trip.price, trip.priceUsd, usdExchangeRate)
+                      ).toLocaleString("en-US")}
+                    </span>
+                    <span className="text-xs font-medium text-[#f7841e]">USD</span>
+                  </div>
+                )}
               </div>
 
               <div className="space-y-6">
-              {/* Dynamic Group Price Breakdown Table */}
+              {trip.priceOnRequest ? (
+                <div className="rounded-[12px] border border-[#e7e3dc] bg-[#faf9f6] p-5 sm:p-6 space-y-2">
+                  <p className="text-base font-semibold text-[#102019]">
+                    Price on request
+                  </p>
+                  <p className="text-sm text-[#57534e] leading-relaxed">
+                    Tariff for {trip.name} is tailored to your group size, preferred dates, and custom logistics. Use the{" "}
+                    <a
+                      href="#book"
+                      className="font-semibold text-[#f7841e] hover:underline"
+                    >
+                      booking &amp; enquiry panel
+                    </a>{" "}
+                    or message us on WhatsApp for a direct quote.
+                  </p>
+                </div>
+              ) : (
+              /* Dynamic Group Price Breakdown Table */
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
                   <Users className="h-4 w-4 text-[#f7841e] shrink-0" />
@@ -1773,6 +1803,7 @@ export function TripDetailView({
                   );
                 })()}
               </div>
+              )}
 
               {/* Compact Value Strip */}
               <div className="grid gap-3 sm:grid-cols-3 rounded-[12px] border border-[#e7e3dc] bg-[#faf9f6] p-4">

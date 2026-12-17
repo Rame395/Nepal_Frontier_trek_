@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { SafeImage } from "@/components/ui/SafeImage";
-import { formatPriceUsd } from "@/lib/booking";
+import { formatTripTariffLabel } from "@/lib/booking";
 import {
   SAVED_TRIPS_EVENT,
   SAVED_TRIPS_STORAGE_KEY,
@@ -156,7 +156,10 @@ export default function SavedTripsDrawer({
                           {trip.maxAltitude > 0
                             ? ` · ${trip.maxAltitude.toLocaleString("en-US")} m`
                             : ""}
-                          {` · From ${formatPriceUsd(trip.price, trip.priceUsd, usdExchangeRate)}`}
+                          {` · ${formatTripTariffLabel(trip, {
+                            prefix: "From ",
+                            exchangeRate: usdExchangeRate,
+                          })}`}
                         </p>
                       </div>
                       <button
