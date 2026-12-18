@@ -20,6 +20,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  Compass,
   Expand,
   FileText,
   Footprints,
@@ -345,23 +346,23 @@ function renderFormattedRichText(content: string) {
 
         const first = lines[0];
         if (first.startsWith("## ") || first.startsWith("### ")) {
-          const isH5 = first.startsWith("### ");
-          const headingText = first.slice(isH5 ? 4 : 3).trim();
+          const isH4 = first.startsWith("### ");
+          const headingText = first.slice(isH4 ? 4 : 3).trim();
           const restLines = lines.slice(1);
-          const headingEl = isH5 ? (
-            <h5
-              key={`${bIdx}-h`}
-              className="font-heading text-lg font-semibold text-[#102019] pt-2 first:pt-0"
-            >
-              {renderInlineEmphasis(headingText)}
-            </h5>
-          ) : (
+          const headingEl = isH4 ? (
             <h4
               key={`${bIdx}-h`}
-              className="font-heading text-xl sm:text-[22px] font-bold text-[#f7841e] pt-3 first:pt-0 tracking-tight"
+              className="font-heading text-base sm:text-lg font-semibold text-[#102019] pt-2 first:pt-0"
             >
               {renderInlineEmphasis(headingText)}
             </h4>
+          ) : (
+            <h3
+              key={`${bIdx}-h`}
+              className="font-heading text-lg sm:text-[21px] font-bold text-[#102019] border-l-2 border-[#f7841e] pl-3 pt-1 first:pt-0 tracking-tight"
+            >
+              {renderInlineEmphasis(headingText)}
+            </h3>
           );
 
           if (restLines.length === 0) return headingEl;
@@ -1359,6 +1360,44 @@ export function TripDetailView({
                 </span>
               </div>
 
+              {/* Quick Scannable Specs Strip */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 rounded-[10px] border border-[#efece6] bg-[#faf8f4] p-3.5 text-xs">
+                <div>
+                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#6b665f]">
+                    Duration
+                  </span>
+                  <span className="font-semibold text-[#102019]">
+                    {trip.days} {trip.days === 1 ? "Day" : "Days"}
+                  </span>
+                </div>
+                <div>
+                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#6b665f]">
+                    Max Altitude
+                  </span>
+                  <span className="font-semibold text-[#102019]">
+                    {trip.maxAltitude > 0
+                      ? `${trip.maxAltitude.toLocaleString("en-US")} m`
+                      : "Lowland"}
+                  </span>
+                </div>
+                <div>
+                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#6b665f]">
+                    Difficulty
+                  </span>
+                  <span className="font-semibold text-[#102019]">
+                    {trip.difficulty}
+                  </span>
+                </div>
+                <div>
+                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#6b665f]">
+                    Route
+                  </span>
+                  <span className="font-semibold text-[#102019]">
+                    {trip.start} → {trip.end}
+                  </span>
+                </div>
+              </div>
+
               <TripVoiceoverPlayer
                 tripSlug={trip.slug}
                 overview={trip.overview}
@@ -1382,10 +1421,90 @@ export function TripDetailView({
             </div>
           </section>
 
-          {/* WHY CHOOSE THIS TREK & ADMIN OVERVIEW CUSTOM SECTIONS */}
-          <div id="why-choose" className="scroll-mt-[136px] lg:scroll-mt-[144px] space-y-6">
-            {overviewCustomSections.map(renderCustomSection)}
-          </div>
+          {/* WHY CHOOSE, LANDSCAPE & CULTURE, & ORGANIZED OVERVIEW CARDS */}
+          {(() => {
+            const isLandscapeOrCulture = (s: TripCustomSectionDTO) =>
+              /\b(landscape|culture|cultural|scenery|people|heritage)\b/i.test(
+                s.title
+              );
+
+            const landscapeCultureSections = overviewCustomSections.filter(
+              isLandscapeOrCulture
+            );
+            const nonLandscapeSections = overviewCustomSections.filter(
+              (s) => !isLandscapeOrCulture(s)
+            );
+            const compactCallouts = nonLandscapeSections.filter(
+              (s) => s.style === "callout" || s.style === "note"
+            );
+            const articleSections = nonLandscapeSections.filter(
+              (s) => s.style !== "callout" && s.style !== "note"
+            );
+
+            return (
+              <div
+                id="why-choose"
+                className="scroll-mt-[136px] lg:scroll-mt-[144px] space-y-6"
+              >
+                {/* Landscape & Culture Grouped Block */}
+                {landscapeCultureSections.length > 0 && (
+                  <div className="rounded-[16px] border border-[#e7e3dc] bg-white p-6 sm:p-8 shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-5">
+                    <div className="flex items-center gap-2.5 border-b border-[#efece6] pb-3.5">
+                      <span className="grid h-9 w-9 place-items-center rounded-[8px] bg-[#fdf4ec] text-[#f7841e] shrink-0">
+                        <Compass className="h-4 w-4" />
+                      </span>
+                      <div>
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#f7841e]">
+                          Trail Experience
+                        </p>
+                        <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#102019] tracking-tight">
+                          {landscapeCultureSections.length === 1
+                            ? landscapeCultureSections[0]!.title
+                            : "Landscape & Culture"}
+                        </h3>
+                      </div>
+                    </div>
+
+                    {landscapeCultureSections.length === 1 ? (
+                      renderFormattedRichText(
+                        landscapeCultureSections[0]!.content
+                      )
+                    ) : (
+                      <div className="grid gap-5 md:grid-cols-2">
+                        {landscapeCultureSections.map((sec) => (
+                          <div
+                            key={sec.id}
+                            className="rounded-[12px] border border-[#efece6] bg-[#faf8f4] p-5 space-y-2.5"
+                          >
+                            <h4 className="font-heading text-lg font-bold text-[#102019]">
+                              {sec.title}
+                            </h4>
+                            {renderFormattedRichText(sec.content)}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Side-by-side Callouts / Add-ons / How to Customize */}
+                {compactCallouts.length > 0 && (
+                  <div
+                    className={
+                      compactCallouts.length > 1
+                        ? "grid gap-5 md:grid-cols-2 items-stretch"
+                        : "space-y-5"
+                    }
+                  >
+                    {compactCallouts.map(renderCustomSection)}
+                  </div>
+                )}
+
+                {/* Remaining Overview Article Sections */}
+                {articleSections.map(renderCustomSection)}
+              </div>
+            );
+          })()}
 
           {/* SECTION 4: UNIFIED ITINERARY ACCORDION + ADMIN CUSTOM SECTIONS */}
           {trip.itinerary.length > 0 && (
