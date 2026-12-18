@@ -1881,8 +1881,17 @@ export default function AdminTripEditorClient({
       region: regionSlug,
       categories: categorySlugs.length ? categorySlugs : prev.categories,
       area: trip.area || prev.area,
-      image: trip.heroImage || prev.image,
-      gallery: trip.gallery && trip.gallery.length > 0 ? trip.gallery : prev.gallery,
+      image:
+        mode === "edit" && prev.image?.trim()
+          ? prev.image
+          : trip.heroImage || prev.image,
+      gallery:
+        mode === "edit" && prev.gallery.length > 0
+          ? prev.gallery
+          : trip.gallery && trip.gallery.length > 0
+          ? trip.gallery
+          : prev.gallery,
+      mapImage: prev.mapImage,
       days: trip.days || prev.days,
       maxAltitude: trip.maxAltitude || prev.maxAltitude,
       difficulty: trip.difficulty || prev.difficulty,
@@ -1943,7 +1952,7 @@ export default function AdminTripEditorClient({
           }))
         : prev.priceTiers,
       itinerary: trip.itinerary.length
-        ? trip.itinerary.map((d) => ({
+        ? trip.itinerary.map((d, idx) => ({
             dayLabel: d.dayLabel,
             title: d.title,
             altitude: d.altitude,
@@ -1953,7 +1962,10 @@ export default function AdminTripEditorClient({
             distanceKm: d.distanceKm,
             durationHrs: d.durationHrs,
             transport: d.transport,
-            image: d.image || "",
+            image:
+              mode === "edit" && prev.itinerary[idx]?.image
+                ? prev.itinerary[idx].image
+                : d.image || "",
             guideLabel: d.guideLabel || "",
             guideUrl: d.guideUrl || "",
           }))

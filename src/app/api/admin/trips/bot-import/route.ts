@@ -536,7 +536,15 @@ export async function POST(request: Request) {
     const tripBaseSlug = slugify(t.slug || t.name || "draft-trip") || `draft-trip-${Date.now()}`;
     const existingTrip = await prisma.trip.findUnique({
       where: { slug: tripBaseSlug },
-      select: { id: true, name: true, slug: true, isPublished: true },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        isPublished: true,
+        image: true,
+        gallery: true,
+        mapImage: true,
+      },
     });
 
     const tripFields = {
@@ -655,6 +663,15 @@ export async function POST(request: Request) {
             where: { id: existingTrip.id },
             data: {
               ...tripFields,
+              // Never overwrite existing uploaded photos or route map on draft re-import
+              image: existingTrip.image?.trim()
+                ? existingTrip.image
+                : tripFields.image,
+              gallery:
+                existingTrip.gallery && existingTrip.gallery.length > 0
+                  ? existingTrip.gallery
+                  : tripFields.gallery,
+              mapImage: existingTrip.mapImage ?? null,
               itinerary: { create: itineraryRows },
               faqs: { create: faqRows },
             },
