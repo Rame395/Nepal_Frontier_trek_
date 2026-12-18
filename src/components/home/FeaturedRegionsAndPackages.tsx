@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -74,11 +74,10 @@ function RouteSlideCard({ trip }: { trip: TripDTO }) {
         href={`/destinations/${trip.slug}`}
         className="relative aspect-[16/10] w-full bg-[#ece7de] overflow-hidden block"
       >
-        <Image
+        <SafeImage
           src={trip.image}
           alt={trip.name}
           fill
-          unoptimized={trip.image.startsWith("/api/uploads/")}
           sizes="(max-width: 768px) 85vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />

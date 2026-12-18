@@ -33,6 +33,9 @@ export function ElevationProfile({
   const padBottom = showLabels ? 34 : 18;
 
   const { coords, line, area, max } = useMemo(() => {
+    if (points.length === 0) {
+      return { coords: [], line: "", area: "", min: 0, max: 0 };
+    }
     const alts = points.map((p) => p.altitude);
     const min = Math.min(...alts);
     const max = Math.max(...alts);
@@ -59,6 +62,10 @@ export function ElevationProfile({
   }, [points, H, padTop, padBottom]);
 
   const peakIndex = points.findIndex((p) => p.altitude === max);
+
+  if (points.length === 0) {
+    return null;
+  }
 
   const selectNearestPoint = (clientX: number, rect: DOMRect) => {
     if (!interactive || coords.length === 0) return;

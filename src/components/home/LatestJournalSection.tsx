@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import type { JournalPostDTO } from "@/lib/types";
@@ -66,12 +66,11 @@ export default function LatestJournalSection({
             >
               <div className="relative h-[210px] sm:h-[250px] lg:h-[270px] w-full overflow-hidden bg-[#f5f3ef]">
                 {lead.image?.trim() ? (
-                  <Image
+                  <SafeImage
                     src={lead.image}
                     alt={lead.title}
                     fill
                     sizes="(max-width: 1024px) 100vw, 58vw"
-                    unoptimized={lead.image.startsWith("/api/uploads/")}
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
                 ) : (
@@ -132,12 +131,11 @@ export default function LatestJournalSection({
                   >
                     <div className="relative w-28 sm:w-32 h-[88px] sm:h-[96px] shrink-0 rounded-[10px] overflow-hidden bg-[#f5f3ef]">
                       {post.image?.trim() ? (
-                        <Image
+                        <SafeImage
                           src={post.image}
                           alt={post.title}
                           fill
                           sizes="140px"
-                          unoptimized={post.image.startsWith("/api/uploads/")}
                           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                         />
                       ) : (

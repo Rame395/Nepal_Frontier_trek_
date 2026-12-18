@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -153,11 +153,10 @@ export default function BestSellingPackagesSection({
                   href={`/destinations/${trip.slug}`}
                   className="group relative shrink-0 snap-start w-[82vw] max-w-[340px] sm:max-w-none sm:w-[calc((100%-20px)/2)] md:w-[calc((100%-40px)/3)] xl:w-[calc((100%-60px)/4)] h-[380px] sm:h-[420px] xl:h-[440px] rounded-[16px] overflow-hidden bg-[#102019] border border-[#102019]/12 hover:border-[#f7841e]/60 shadow-[0_6px_22px_rgba(16,32,25,0.08)] hover:shadow-[0_18px_38px_rgba(16,32,25,0.18)] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1"
                 >
-                  <Image
+                  <SafeImage
                     src={trip.image}
                     alt={trip.name}
                     fill
-                    unoptimized={trip.image.startsWith("/api/uploads/")}
                     sizes="(max-width: 640px) 82vw, (max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
                     className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                   />

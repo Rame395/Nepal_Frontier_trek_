@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { Compass } from "lucide-react";
 import { CompanyPageHero } from "@/components/company/CompanyPageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -107,12 +107,11 @@ export default async function OurTeamPage() {
                 >
                   <div className="p-3 pb-0">
                     <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[10px] bg-[#f4f0e8]">
-                      <Image
+                      <SafeImage
                         src={member.image}
                         alt={member.alt}
                         fill
                         sizes="(max-width: 768px) 100vw, 33vw"
-                        unoptimized={member.image.startsWith("/api/uploads/")}
                         className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     </div>

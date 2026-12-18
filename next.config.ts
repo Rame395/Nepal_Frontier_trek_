@@ -16,7 +16,7 @@ const cspDirectives = [
     .join(" "),
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "img-src 'self' data: blob: https://lh3.googleusercontent.com https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com",
+  "img-src 'self' data: blob: https:",
   "media-src 'self' blob: data:",
   "worker-src 'self' blob:",
   "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://analytics.google.com https://challenges.cloudflare.com https://accounts.google.com https://www.facebook.com",

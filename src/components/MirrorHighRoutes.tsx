@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { SafeImage } from "@/components/ui/SafeImage";
 import {
   useCallback,
   useEffect,
@@ -262,12 +262,11 @@ export default function MirrorHighRoutes({
                 key={`mobile-${trip.id}`}
                 className="group relative w-[290px] sm:w-[330px] h-[480px] shrink-0 rounded-[28px] overflow-hidden shadow-[0_12px_32px_-8px_rgba(15,23,42,0.18)] snap-center select-none"
               >
-                <Image
+                <SafeImage
                   src={trip.image}
                   alt={trip.name}
                   fill
                   sizes="330px"
-                  unoptimized={trip.image.startsWith("/api/uploads/")}
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08]"
                 />
 
@@ -457,7 +456,7 @@ export default function MirrorHighRoutes({
 
             const photoPanel = (
               <div className="relative h-[235px] sm:h-[285px] lg:h-[315px] w-full overflow-hidden rounded-[20px] bg-stone-900">
-                <Image
+                <SafeImage
                   src={trip.image}
                   alt={trip.name}
                   fill

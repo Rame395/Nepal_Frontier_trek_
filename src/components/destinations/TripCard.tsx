@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { ArrowUpRight, Clock, Mountain } from "lucide-react";
 import type { TripDTO } from "@/lib/types";
 import { formatTripTariffLabel } from "@/lib/booking";
@@ -12,7 +12,7 @@ export function TripCard({ trip }: { trip: TripDTO; index?: number }) {
       href={`/destinations/${trip.slug}`}
       className="group relative block aspect-[4/5] overflow-hidden rounded-[14px] border border-[#dfd7c9] bg-[#091e15] shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[#f7841e]/70 hover:shadow-[0_18px_40px_-14px_rgba(9,30,21,0.35)]"
     >
-      <Image
+      <SafeImage
         src={trip.image}
         alt={trip.name}
         fill

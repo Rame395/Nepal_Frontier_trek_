@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { SafeImage } from "@/components/ui/SafeImage";
 import {
   useCallback,
   useEffect,
@@ -247,7 +247,7 @@ export default function TrekkingRegions() {
               className="group relative w-[290px] sm:w-[340px] md:w-[370px] lg:w-[390px] h-[480px] sm:h-[540px] shrink-0 rounded-[28px] overflow-hidden shadow-[0_12px_32px_-8px_rgba(15,23,42,0.18)] hover:shadow-[0_28px_56px_-12px_rgba(15,23,42,0.38)] hover:-translate-y-2.5 transition-all duration-500 snap-center select-none"
             >
               {/* Background Full Photo with Bold Hover Zoom */}
-              <Image
+              <SafeImage
                 src={region.image}
                 alt={region.name}
                 fill

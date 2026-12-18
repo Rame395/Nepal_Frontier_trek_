@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
 import type { JournalPostDTO } from "@/lib/types";
 
@@ -72,11 +72,10 @@ export default function TrailResourcesAndJournal({
                   href={`/journal/${post.slug}`}
                   className="relative aspect-[16/10] w-full bg-[#ece7de] overflow-hidden block"
                 >
-                  <Image
+                  <SafeImage
                     src={post.image}
                     alt={post.title}
                     fill
-                    unoptimized={post.image.startsWith("/api/uploads/")}
                     sizes={
                       latestPosts.length >= 3
                         ? "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"

@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { SafeImage } from "@/components/ui/SafeImage";
 import {
   ArrowUpRight,
   BedDouble,
@@ -353,7 +353,7 @@ export function TripCompareModal({
                         className="flex w-full items-center gap-2.5 rounded-[10px] border border-stone-200 bg-white p-2 text-left active:scale-[0.99]"
                       >
                         <div className="relative h-10 w-12 shrink-0 overflow-hidden rounded-[8px] bg-stone-200">
-                          <Image
+                          <SafeImage
                             src={cand.image}
                             alt={cand.name}
                             fill
@@ -418,7 +418,7 @@ export function TripCompareModal({
                     className="relative overflow-hidden rounded-[14px] border border-stone-200/90 bg-white shadow-xs"
                   >
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-900">
-                      <Image
+                      <SafeImage
                         src={item.image}
                         alt={item.name}
                         fill
@@ -760,7 +760,7 @@ export function TripCompareModal({
                       >
                         <div className="group relative overflow-hidden rounded-[16px] border border-stone-200/90 bg-white shadow-xs hover:border-[#f7841e]/40 transition-colors">
                           <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-900">
-                            <Image
+                            <SafeImage
                               src={item.image}
                               alt={item.name}
                               fill
@@ -872,7 +872,7 @@ export function TripCompareModal({
                                 className="flex w-full items-center gap-2.5 rounded-[10px] border border-stone-200/80 bg-white p-1.5 text-left hover:border-[#f7841e] hover:bg-[#f7841e]/[0.03] transition-colors cursor-pointer group"
                               >
                                 <div className="relative h-9 w-11 shrink-0 overflow-hidden rounded-[7px] bg-stone-200">
-                                  <Image
+                                  <SafeImage
                                     src={cand.image}
                                     alt={cand.name}
                                     fill

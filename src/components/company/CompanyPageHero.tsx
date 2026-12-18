@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SafeImage } from "@/components/ui/SafeImage";
 
 export function CompanyPageHero({
   eyebrow,
@@ -45,7 +45,7 @@ export function CompanyPageHero({
 
         <div className="lg:col-span-5">
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] border border-[#ddd5c7] bg-[#091e15] shadow-[0_14px_34px_-16px_rgba(9,30,21,0.28)]">
-            <Image
+            <SafeImage
               src={imageSrc}
               alt={imageAlt}
               fill

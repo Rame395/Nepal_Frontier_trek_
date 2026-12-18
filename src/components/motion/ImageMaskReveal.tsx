@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 function subscribeReducedMotion(callback: () => void) {
@@ -114,13 +114,12 @@ export function ImageMaskReveal({
                 }
           }
         >
-          <Image
+          <SafeImage
             src={src}
             alt={alt}
             fill
             priority={priority}
             sizes={sizes}
-            unoptimized={src.startsWith("/api/uploads/")}
             className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
           />
         </div>

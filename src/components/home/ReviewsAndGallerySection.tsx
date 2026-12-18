@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { useMemo, useState } from "react";
 import { Check, MessageSquarePlus, Star } from "lucide-react";
 import WriteReviewModal from "@/components/reviews/WriteReviewModal";
@@ -430,7 +430,7 @@ export default function ReviewsAndGallerySection({
                   idx === 0 ? "col-span-2 row-span-2" : ""
                 }`}
               >
-                <Image
+                <SafeImage
                   src={photo.src}
                   alt={photo.alt}
                   fill

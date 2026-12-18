@@ -3,11 +3,11 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { TripDetailView } from "@/components/destinations/TripDetailView";
 import { JsonLd } from "@/components/seo/JsonLd";
-import prisma from "@/lib/prisma";
 import {
   getAllTripSlugs,
   getComparableTrips,
   getDestinationTaxonomy,
+  getPublishedTravelGuideSummaries,
   getRelatedTrips,
   getSiteSettings,
   getTripBySlug,
@@ -70,16 +70,7 @@ async function DestinationDetailContent({
   const [related, comparableTrips, travelGuides, taxonomy] = await Promise.all([
     getRelatedTrips(trip.slug, trip.region, trip.categories, 3),
     getComparableTrips(),
-    prisma.travelGuide.findMany({
-      where: { isPublished: true },
-      select: {
-        slug: true,
-        title: true,
-        location: true,
-        focusKeyword: true,
-      },
-      orderBy: { updatedAt: "desc" },
-    }),
+    getPublishedTravelGuideSummaries(),
     getDestinationTaxonomy(),
   ]);
 

@@ -46,7 +46,7 @@ export async function generateMetadata({
   }
 
   const regionName = region?.name ?? fallbackRegion!.label;
-  const countryName = region?.country.name ?? "Nepal";
+  const countryName = region?.country?.name ?? "Nepal";
   const title =
     region?.metaTitle?.trim() ||
     `${regionName} Treks & Guided Routes in ${countryName} | ${settings.siteName}`;
@@ -106,8 +106,8 @@ async function RegionLandingContent({
 
   const regionName = region?.name ?? fallbackRegion!.label;
   const regionSlug = region?.slug ?? fallbackRegion!.id;
-  const countryName = region?.country.name ?? "Nepal";
-  const countrySlug = region?.country.slug ?? "nepal";
+  const countryName = region?.country?.name ?? "Nepal";
+  const countrySlug = region?.country?.slug ?? "nepal";
 
   const siblings = taxonomy.regions
     .filter((r) => r.countrySlug === countrySlug)

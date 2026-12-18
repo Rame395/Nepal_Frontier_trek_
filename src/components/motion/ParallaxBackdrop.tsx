@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 function subscribeReducedMotion(callback: () => void) {
@@ -128,7 +128,7 @@ export function ParallaxBackdrop({
       aria-hidden="true"
       className="absolute left-0 -top-[22%] h-[144%] w-full z-0 pointer-events-none overflow-hidden md:will-change-transform"
     >
-      <Image
+      <SafeImage
         src={imageSrc}
         alt={imageAlt}
         fill

@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { SafeImage } from "@/components/ui/SafeImage";
 import {
   useCallback,
   useEffect,
@@ -302,33 +302,30 @@ export function Hero({
               >
                 {slide.mobileImage ? (
                   <>
-                    <Image
+                    <SafeImage
                       src={slide.mobileImage}
                       alt={slide.alt}
                       fill
                       priority={idx === 0}
                       sizes="100vw"
-                      unoptimized={slide.mobileImage.startsWith("/api/uploads/")}
                       className={`sm:hidden ${kenBurns} ${framing.mobilePos}`}
                     />
-                    <Image
+                    <SafeImage
                       src={slide.image}
                       alt={slide.alt}
                       fill
                       priority={idx === 0}
                       sizes="100vw"
-                      unoptimized={slide.image.startsWith("/api/uploads/")}
                       className={`hidden sm:block ${kenBurns} ${framing.desktopPos}`}
                     />
                   </>
                 ) : (
-                  <Image
+                  <SafeImage
                     src={slide.image}
                     alt={slide.alt}
                     fill
                     priority={idx === 0}
                     sizes="100vw"
-                    unoptimized={slide.image.startsWith("/api/uploads/")}
                     className={`${kenBurns} ${framing.desktopPos}`}
                   />
                 )}

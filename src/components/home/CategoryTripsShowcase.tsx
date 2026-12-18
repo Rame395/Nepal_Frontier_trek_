@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { SafeImage } from "@/components/ui/SafeImage";
 import {
   useCallback,
   useEffect,
@@ -389,12 +389,11 @@ export default function CategoryTripsShowcase({
                       aria-label={trip.name}
                       className="block w-full h-full"
                     >
-                      <Image
+                      <SafeImage
                         src={trip.image}
                         alt={trip.name}
                         fill
                         sizes="(max-width: 640px) 82vw, (max-width: 1024px) 48vw, (max-width: 1280px) 32vw, 24vw"
-                        unoptimized={trip.image.startsWith("/api/uploads/")}
                         className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
                     </Link>

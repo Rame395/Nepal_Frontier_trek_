@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { ArrowRight, Clock, Compass, MapPin, Mountain } from "lucide-react";
 import { TripCard } from "@/components/destinations/TripCard";
 import { RegionSeoContentSection } from "@/components/destinations/RegionSeoContentSection";
@@ -48,7 +48,7 @@ export function TaxonomyLandingView({
     <div className="min-h-screen bg-[#fcfbf9] text-[#102019]">
       {/* Sticky Atmospheric Dark-Pine Hero */}
       <section className="sticky top-0 z-0 flex min-h-[340px] sm:min-h-[380px] items-end overflow-hidden bg-[#091e15] pt-28 pb-10 sm:pb-12 text-white">
-        <Image
+        <SafeImage
           src={heroImage || "/images/trips/everest.jpg"}
           alt={title}
           fill

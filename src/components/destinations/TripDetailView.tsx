@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { SafeImage } from "@/components/ui/SafeImage";
 import {
@@ -729,7 +728,10 @@ export function TripDetailView({
   const primaryCategorySlug = trip.categories[0] ?? "trekking";
   const safeActivePhotoIndex =
     allPhotos.length > 0 ? Math.min(activePhotoIndex, allPhotos.length - 1) : 0;
-  const activePhoto = allPhotos[safeActivePhotoIndex] || trip.image;
+  const activePhoto =
+    allPhotos[safeActivePhotoIndex] ||
+    trip.image?.trim() ||
+    "/images/trips/everest.jpg";
 
   const countryLabel =
     trip.country.charAt(0).toUpperCase() + trip.country.slice(1);
@@ -807,7 +809,7 @@ export function TripDetailView({
         className="sticky top-0 z-0 w-full min-h-[360px] sm:min-h-[400px] lg:min-h-[430px] bg-[#091e15] flex flex-col justify-between overflow-hidden pt-20 sm:pt-24 pb-6 sm:pb-8"
       >
         {/* Full-bleed hero photograph + atmospheric dark overlay */}
-        <Image
+        <SafeImage
           key={activePhoto}
           src={activePhoto}
           alt={`${trip.name} photo ${safeActivePhotoIndex + 1}`}

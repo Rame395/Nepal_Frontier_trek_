@@ -260,9 +260,11 @@ function serializeTrip(t: PrismaTripFull): TripDTO {
     categories: t.categories,
     region: t.region,
     area: t.area,
-    image: t.image,
-    gallery: t.gallery,
-    mapImage: t.mapImage,
+    image: t.image?.trim() || "/images/trips/everest.jpg",
+    gallery: (t.gallery ?? [])
+      .map((g) => g?.trim())
+      .filter((g): g is string => Boolean(g)),
+    mapImage: t.mapImage?.trim() || null,
     videoUrl: t.videoUrl,
     days: t.days,
     maxAltitude: t.maxAltitude,
@@ -654,7 +656,7 @@ export async function getNavTrips(): Promise<NavTripDTO[]> {
   cacheLife("hours");
   cacheTag("trips", "taxonomy");
 
-  return prisma.trip.findMany({
+  const rows = await prisma.trip.findMany({
     where: { isPublished: true },
     orderBy: [{ isFeatured: "desc" }, { featuredOrder: "asc" }, { name: "asc" }],
     select: {
@@ -673,6 +675,11 @@ export async function getNavTrips(): Promise<NavTripDTO[]> {
       priceOnRequest: true,
     },
   });
+
+  return rows.map((t) => ({
+    ...t,
+    image: t.image?.trim() || "/images/trips/everest.jpg",
+  }));
 }
 
 export async function getFeaturedTrips(): Promise<TripDTO[]> {
@@ -903,6 +910,23 @@ export async function getExpeditionObjectives(): Promise<
     image: o.image,
     icon: o.icon,
   }));
+}
+
+export async function getPublishedTravelGuideSummaries() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("guides");
+
+  return prisma.travelGuide.findMany({
+    where: { isPublished: true },
+    select: {
+      slug: true,
+      title: true,
+      location: true,
+      focusKeyword: true,
+    },
+    orderBy: { updatedAt: "desc" },
+  });
 }
 
 export async function getNavSearchDocs(): Promise<NavSearchDocsDTO> {
@@ -1142,7 +1166,7 @@ export async function getComparableTrips(): Promise<ComparableTripDTO[]> {
     area: t.area,
     region: t.region,
     country: t.country,
-    image: t.image,
+    image: t.image?.trim() || "/images/trips/everest.jpg",
     days: t.days,
     maxAltitude: t.maxAltitude,
     difficulty: t.difficulty,

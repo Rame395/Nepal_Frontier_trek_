@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { ArrowUpRight } from "lucide-react";
 import type { HeroSlide } from "@/data/hero-slides";
 import { NEPAL_PROVINCES, PROVINCE_NAMES } from "@/data/nepal-provinces";
@@ -303,12 +303,11 @@ export function NepalHeroMap({
             className="group/card absolute z-40 -translate-x-1/2 -translate-y-1/2 focus-visible:outline-none"
           >
             <div className="nft-card-in relative h-[124px] w-[172px] overflow-hidden rounded-[12px] border border-white/35 bg-[#091e15]/80 backdrop-blur-sm shadow-[0_16px_38px_rgba(0,0,0,0.65)] ring-1 ring-[#f7841e]/90 transition-transform duration-300 group-hover/card:scale-[1.03] group-focus-visible/card:ring-2 group-focus-visible/card:ring-white lg:h-[152px] lg:w-[206px]">
-              <Image
+              <SafeImage
                 src={previewImg}
                 alt={activeSlide.alt}
                 fill
                 sizes="210px"
-                unoptimized={previewImg.startsWith("/api/uploads/")}
                 className={`object-cover ${
                   isSameAsSlideBg ? "object-[50%_28%] scale-125" : "object-center"
                 }`}
