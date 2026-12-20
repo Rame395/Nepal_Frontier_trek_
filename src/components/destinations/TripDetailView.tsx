@@ -1865,9 +1865,13 @@ export function TripDetailView({
                 </div>
 
                 {(() => {
-                  const lowestTierPrice =
+                  const lowestTierUsd =
                     trip.priceTiers.length > 1
-                      ? Math.min(...trip.priceTiers.map((t) => t.price))
+                      ? Math.min(
+                          ...trip.priceTiers.map((t) =>
+                            nprToUsd(t.price, t.priceUsd, usdExchangeRate)
+                          )
+                        )
                       : null;
 
                   return (
@@ -1880,9 +1884,13 @@ export function TripDetailView({
                       <div className="divide-y divide-[#efece6]">
                         {trip.priceTiers.length > 0 ? (
                           trip.priceTiers.map((tier) => {
+                            const tierUsd = nprToUsd(
+                              tier.price,
+                              tier.priceUsd,
+                              usdExchangeRate
+                            );
                             const isBestRate =
-                              lowestTierPrice !== null &&
-                              tier.price === lowestTierPrice;
+                              lowestTierUsd !== null && tierUsd === lowestTierUsd;
 
                             return (
                               <div
