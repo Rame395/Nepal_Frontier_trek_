@@ -224,7 +224,7 @@ const DEFAULT_SITE_SETTINGS: SiteSettingDTO = {
     "Nepal Trekking & Himalayan Expeditions | Everest, Annapurna & Manaslu — Nepal Frontier Trek",
   defaultMetaDescription:
     "Licensed Kathmandu Sherpa guides leading Everest Base Camp, Annapurna Circuit, Manaslu, Langtang, Tibet & Bhutan treks. Transparent pricing, acclimatization-first itineraries, and 24/7 mountain safety.",
-  defaultOgImage: "/images/trips/hero-ama-dablam.jpg",
+  defaultOgImage: "/images/og-share.jpg",
   heroSlides: HERO_SLIDES,
   partnerWithUs: DEFAULT_PARTNER_WITH_US,
 };
@@ -448,7 +448,11 @@ export async function getAdminSiteSettings(): Promise<SiteSettingDTO> {
     facebookPixelId: row.facebookPixelId,
     defaultMetaTitle: row.defaultMetaTitle,
     defaultMetaDescription: row.defaultMetaDescription,
-    defaultOgImage: row.defaultOgImage,
+    defaultOgImage:
+      row.defaultOgImage &&
+      row.defaultOgImage !== "/images/trips/hero-ama-dablam.jpg"
+        ? row.defaultOgImage
+        : DEFAULT_SITE_SETTINGS.defaultOgImage,
     heroSlides: parseHeroSlides(row.heroSlides),
     partnerWithUs: parsePartnerWithUs(row.partnerWithUs),
   };

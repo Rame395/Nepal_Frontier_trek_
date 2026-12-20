@@ -75,13 +75,16 @@ export async function generateMetadata({
       title,
       description,
       url: canonical,
-      images: [{ url: ogImage, alt: regionName }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: regionName }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
       images: [ogImage],
+    },
+    other: {
+      thumbnail: ogImage,
     },
   };
 }

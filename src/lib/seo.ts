@@ -9,9 +9,14 @@ import type {
 } from "@/lib/types";
 
 export function getSiteUrl(): string {
-  const raw =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://nepalfrontiertrek.com";
-  return raw.replace(/\/+$/, "");
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (
+    raw &&
+    !(process.env.NODE_ENV === "production" && /localhost|127\.0\.0\.1/i.test(raw))
+  ) {
+    return raw.replace(/\/+$/, "");
+  }
+  return "https://nepalfrontiertreks.com";
 }
 
 export function absoluteUrl(path: string): string {
@@ -91,6 +96,7 @@ export async function buildPageMetadata(
           width: 1200,
           height: 630,
           alt: title,
+          type: ogImage.toLowerCase().endsWith(".png") ? "image/png" : "image/jpeg",
         },
       ],
     },
@@ -99,6 +105,9 @@ export async function buildPageMetadata(
       title: seo?.ogTitle || title,
       description: seo?.ogDescription || description,
       images: [ogImage],
+    },
+    other: {
+      thumbnail: ogImage,
     },
   };
 }
@@ -141,8 +150,8 @@ export function buildTripMetadata(
       images: [
         {
           url: ogImage,
-          width: 1600,
-          height: 1008,
+          width: 1200,
+          height: 630,
           alt: trip.name,
         },
       ],
@@ -152,6 +161,9 @@ export function buildTripMetadata(
       title,
       description,
       images: [ogImage],
+    },
+    other: {
+      thumbnail: ogImage,
     },
   };
 }
@@ -184,13 +196,16 @@ export function buildTrekRouteMetadata(
       title,
       description,
       url: canonical,
-      images: [{ url: ogImage, alt: trek.name }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: trek.name }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
       images: [ogImage],
+    },
+    other: {
+      thumbnail: ogImage,
     },
   };
 }
@@ -225,13 +240,16 @@ export function buildJournalMetadata(
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
       authors: [post.authorName],
-      images: [{ url: ogImage, alt: post.title }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
       images: [ogImage],
+    },
+    other: {
+      thumbnail: ogImage,
     },
   };
 }

@@ -69,13 +69,24 @@ export async function generateMetadata(): Promise<Metadata> {
       title: settings.defaultMetaTitle,
       description: settings.defaultMetaDescription,
       url: siteUrl,
-      images: [{ url: ogImage, width: 1200, height: 630, alt: settings.siteName }],
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: settings.siteName,
+          type: "image/jpeg",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: settings.defaultMetaTitle,
       description: settings.defaultMetaDescription,
       images: [ogImage],
+    },
+    other: {
+      thumbnail: ogImage,
     },
     verification: {
       ...(settings.googleSiteVerification
