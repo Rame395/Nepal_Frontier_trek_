@@ -485,7 +485,10 @@ export async function getPageSeo(routePath: string): Promise<PageSeoDTO | null> 
     metaKeywords: row.metaKeywords,
     ogTitle: row.ogTitle,
     ogDescription: row.ogDescription,
-    ogImage: row.ogImage,
+    ogImage:
+      row.ogImage && row.ogImage !== "/images/trips/hero-ama-dablam.jpg"
+        ? row.ogImage
+        : DEFAULT_SITE_SETTINGS.defaultOgImage,
     canonicalUrl: row.canonicalUrl,
     noIndex: row.noIndex,
     structuredDataJson: row.structuredDataJson,
