@@ -109,9 +109,8 @@ export default function BestSellingPackagesSection({
           </h2>
 
           <p className="mt-3.5 text-[15px] sm:text-base text-[#57534e] leading-relaxed max-w-xl mx-auto">
-            Our most-booked Himalayan treks and peak itineraries, chosen by
-            returning trekkers for balanced acclimatisation and direct Kathmandu
-            pricing.
+            These are the treks travelers book again and again. Well tested
+            routes, reliable logistics, and guides who know every switchback.
           </p>
         </div>
 

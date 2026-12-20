@@ -209,27 +209,27 @@ function TrailPacingIcon() {
 
 const HIGHLIGHTS: HighlightItem[] = [
   {
-    id: "safety-rescue",
-    tag: "Oximeter & inReach",
-    title: "24/7 Safety & Rescue",
+    id: "leadership-safety",
+    tag: "Altitude & First Aid",
+    title: "Leadership & Safety",
     description:
-      "Daily altitude oximeter checks, Garmin inReach satellite tracking, and direct Thamel rescue dispatch.",
+      "Every trek is led by experienced guides trained in altitude safety, first aid, and emergency response, so you can focus on the view, not the what-ifs.",
     icon: <SafetyRescueIcon />,
   },
   {
-    id: "sherpa-guides",
-    tag: "Licensed & Insured",
-    title: "Licensed Local Guides",
+    id: "local-expert-guide",
+    tag: "Born on the Trail",
+    title: "Local Expert Guide",
     description:
-      "Year-round salaried lead guides born in Solukhumbu, Langtang, and Gorkha with wilderness first-aid training.",
+      "Our guides grew up near these trails. They know the shortcuts, the best tea houses, and the stories that make each route come alive.",
     icon: <SherpaGuidesIcon />,
   },
   {
-    id: "direct-pricing",
-    tag: "0% Agency Markup",
-    title: "Direct Local Pricing",
+    id: "customer-satisfaction",
+    tag: "25,000+ Travelers",
+    title: "Customer Satisfaction",
     description:
-      "Itemized USD rates straight from our Kathmandu desk with all permits and local taxes clearly listed.",
+      "With over 25,000 delighted travelers and consistently high ratings, we let our track record do the talking.",
     icon: <DirectPricingIcon />,
   },
   {
@@ -244,7 +244,7 @@ const HIGHLIGHTS: HighlightItem[] = [
 
 const METRICS = [
   { value: "Since 2012", label: "Kathmandu Operations" },
-  { value: "4,800+", label: "Treks & Expeditions" },
+  { value: "25,000+", label: "Delighted Travelers" },
   { value: "100%", label: "Salaried Local Crew" },
   { value: "Direct", label: "Thamel Desk Pricing" },
 ];
@@ -342,9 +342,10 @@ export default function WhyChooseUs() {
             </div>
 
             <p className="text-[15px] leading-[1.7] text-[#57534e]">
-              Private and small-group treks across Nepal, Tibet, and Bhutan—run
-              directly from our Kathmandu headquarters with seasoned local
-              mountain leaders, rigorous altitude safety, and transparent pricing.
+              Since day one, we&apos;ve believed that trekking in Nepal should
+              be handled by people who actually know the mountains. That&apos;s
+              why every trip we run is backed by local expertise, safety-first
+              planning, and a team that treats your journey like their own.
             </p>
           </div>
 

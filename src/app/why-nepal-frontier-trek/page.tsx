@@ -19,9 +19,19 @@ export const metadata: Metadata = {
 
 const ADVANTAGES = [
   {
+    icon: ShieldCheck,
+    title: "Leadership & Safety",
+    desc: "Every trek is led by experienced guides trained in altitude safety, first aid, and emergency response, so you can focus on the view, not the what-ifs.",
+  },
+  {
     icon: Compass,
-    title: "Seasoned Local Leadership",
-    desc: "Born and trained in Nepal's high valleys, our licensed Sherpa guides know every pass, teahouse host, and weather shift firsthand.",
+    title: "Local Expert Guide",
+    desc: "Our guides grew up near these trails. They know the shortcuts, the best tea houses, and the stories that make each route come alive.",
+  },
+  {
+    icon: HeartHandshake,
+    title: "Customer Satisfaction",
+    desc: "With over 25,000 delighted travelers and consistently high ratings, we let our track record do the talking.",
   },
   {
     icon: Mountain,
@@ -29,19 +39,9 @@ const ADVANTAGES = [
     desc: "We follow UIAA high-altitude pacing with built-in acclimatization days so you enjoy high passes safely without rushed ascents.",
   },
   {
-    icon: ShieldCheck,
-    title: "Safety, Oximetry & Rescue Link",
-    desc: "Calibrated pulse oximeters, Garmin inReach satellite checks, and 24/7 Thamel rescue coordination keep every trekker protected.",
-  },
-  {
     icon: MapPin,
     title: "Transparent Direct Pricing",
     desc: "Book directly with our Kathmandu operations desk with an itemized USD tariff covering permits, flights, lodges, and crew—zero overseas markups.",
-  },
-  {
-    icon: HeartHandshake,
-    title: "Ethical Crew & Porter Welfare",
-    desc: "Strict IPPG weight caps, full medical insurance, fair living wages, and cold-weather alpine kit for every guide and porter.",
   },
   {
     icon: Radio,
@@ -65,7 +65,7 @@ export default function WhyNepalFrontierTrekPage() {
         <CompanyPageHero
           eyebrow="The Nepal Frontier Difference · Thamel, Kathmandu"
           title="Why Nepal Frontier Trek"
-          subtitle="Direct Kathmandu outfitting built by mountain guides rather than middlemen—combining conservative altitude safety with warm local hospitality."
+          subtitle="Since day one, we've believed that trekking in Nepal should be handled by people who actually know the mountains. That's why every trip we run is backed by local expertise, safety-first planning, and a team that treats your journey like their own."
           imageSrc="/images/trips/annapurna.jpg"
           imageAlt="Annapurna snow peaks glowing in crisp morning light along Nepal's trekking trails"
         />
