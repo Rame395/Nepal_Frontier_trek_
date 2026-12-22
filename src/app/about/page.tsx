@@ -329,11 +329,11 @@ export default async function AboutPage() {
 
               <div className="lg:col-span-7">
                 <ImageMaskReveal
-                  src="/images/trips/manaslu.jpg"
-                  alt="Trekkers walking past stone stupas along the Manaslu Himalayan trail in Nepal"
+                  src="/images/about-mission.jpg"
+                  alt="Golden alpine light illuminating snow-covered Himalayan peaks above ridge woodland in Nepal"
                   aspectClassName="aspect-[16/10]"
                   sizes="(max-width: 1024px) 100vw, 58vw"
-                  caption="Manaslu Heritage Trail · Ancient Stupa & High Pass Route, Nepal"
+                  caption="High Himalayan Dawn · Golden Ridges & Alpine Trails, Nepal"
                 />
               </div>
             </div>
@@ -342,12 +342,12 @@ export default async function AboutPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-14">
               <div className="lg:col-span-6 order-2 lg:order-1">
                 <ImageMaskReveal
-                  src="/images/trips/langtang.jpg"
-                  alt="Stone lodge and grazing yaks beneath snow-covered Langtang peaks in Nepal"
+                  src="/images/about-vision.jpg"
+                  alt="Stone mani wall lining a Himalayan trekking trail toward towering snow-capped peaks in Nepal"
                   aspectClassName="aspect-[4/3]"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   softBottomFade="alabaster"
-                  caption="Langtang Alpine Valley · Kyanjin Village & Yak Pastures, Nepal"
+                  caption="Himalayan Trail Heritage · Stone Mani Wall & Mountain Pass, Nepal"
                   delay={80}
                 />
               </div>
