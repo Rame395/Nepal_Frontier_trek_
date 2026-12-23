@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { SafeImage } from "@/components/ui/SafeImage";
-import { Compass } from "lucide-react";
+import { connection } from "next/server";
+import { Suspense } from "react";
 import { CompanyPageHero } from "@/components/company/CompanyPageHero";
+import { TeamMemberCard } from "@/components/company/TeamMemberCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getPublishedTeamMembers } from "@/lib/data";
 import { buildBreadcrumbJsonLd } from "@/lib/seo";
@@ -45,7 +46,8 @@ const FALLBACK_TEAM = [
   },
 ];
 
-export default async function OurTeamPage() {
+async function OurTeamContent() {
+  await connection();
   const dbTeam = await getPublishedTeamMembers();
   const teamMembers =
     dbTeam.length > 0
@@ -99,48 +101,28 @@ export default async function OurTeamPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
               {teamMembers.map((member) => (
-                <article
-                  key={member.id}
-                  className="group rounded-[14px] border border-[#e7e3dc] bg-white overflow-hidden shadow-[0_1px_3px_rgba(28,25,23,0.04)] flex flex-col justify-between"
-                >
-                  <div className="p-3 pb-0">
-                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[10px] bg-[#f4f0e8]">
-                      <SafeImage
-                        src={member.image}
-                        alt={member.alt}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
-                    <div className="space-y-1.5">
-                      <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#6b665f]">
-                        <Compass className="h-3.5 w-3.5 text-[#f7841e] shrink-0" />
-                        <span>{member.experience}</span>
-                      </div>
-                      <h3 className="font-heading text-2xl font-bold text-[#102019] tracking-tight">
-                        {member.name}
-                      </h3>
-                      <p className="text-xs sm:text-sm font-semibold text-[#f7841e]">
-                        {member.role}
-                      </p>
-                    </div>
-
-                    <p className="rounded-[8px] border border-[#efece6] bg-[#faf8f4] p-3 text-sm font-bold text-[#102019] leading-relaxed">
-                      &ldquo;{member.quote}&rdquo;
-                    </p>
-                  </div>
-                </article>
+                <TeamMemberCard key={member.id} member={member} />
               ))}
             </div>
           </div>
         </section>
       </div>
     </>
+  );
+}
+
+export default function OurTeamPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#fcfbf9] flex items-center justify-center font-mono text-sm text-[#f7841e]">
+          Loading Mountain Team…
+        </div>
+      }
+    >
+      <OurTeamContent />
+    </Suspense>
   );
 }

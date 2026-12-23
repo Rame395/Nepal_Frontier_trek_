@@ -431,16 +431,16 @@ export default function AdminTeamClient({
 
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-bold uppercase tracking-wider text-[#4e5e56] mb-1.5">
-                    Quote / Short Bio
+                    Bio / Field Quote
                   </label>
                   <textarea
-                    rows={3}
-                    placeholder="Short field quote or philosophy from the team member..."
+                    rows={6}
+                    placeholder="Write a full biography, guiding background, or personal quote from the team member..."
                     value={form.quote}
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, quote: e.target.value }))
                     }
-                    className="rounded-none w-full rounded-[10px] border border-stone-300 px-3.5 py-2 text-sm text-[#102019] focus:border-[#f7841e] focus:outline-none"
+                    className="w-full rounded-[10px] border border-stone-300 px-3.5 py-2.5 text-sm text-[#102019] leading-relaxed focus:border-[#f7841e] focus:outline-none"
                   />
                 </div>
 

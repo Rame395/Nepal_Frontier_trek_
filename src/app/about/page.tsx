@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { connection } from "next/server";
+import { Suspense } from "react";
 import {
   ArrowRight,
   Building2,
@@ -14,6 +16,7 @@ import {
   Users,
 } from "lucide-react";
 import { CompanyPageHero } from "@/components/company/CompanyPageHero";
+import { TeamMemberCard } from "@/components/company/TeamMemberCard";
 import { AnimatedCounter } from "@/components/motion/AnimatedCounter";
 import { ImageMaskReveal } from "@/components/motion/ImageMaskReveal";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
@@ -179,7 +182,8 @@ const ACCREDITATIONS = [
   },
 ];
 
-export default async function AboutPage() {
+async function AboutContent() {
+  await connection();
   const dbTeam = await getPublishedTeamMembers();
   const teamMembers =
     dbTeam.length > 0
@@ -504,41 +508,9 @@ export default async function AboutPage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {teamMembers.map((member, idx) => (
-                <article
-                  key={member.id}
-                  className="rounded-[14px] border border-[#e7e3dc] bg-white overflow-hidden flex flex-col justify-between shadow-[0_1px_3px_rgba(28,25,23,0.04)]"
-                >
-                  <div className="p-3 pb-0">
-                    <ImageMaskReveal
-                      src={member.image}
-                      alt={member.alt}
-                      aspectClassName="aspect-[4/3]"
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      delay={idx * 80}
-                    />
-                  </div>
-
-                  <div className="p-5 space-y-2.5 flex-1 flex flex-col justify-between">
-                    <div className="space-y-1.5">
-                      <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#6b665f]">
-                        <Compass className="h-3.5 w-3.5 text-[#f7841e] shrink-0" />
-                        <span>{member.experience}</span>
-                      </div>
-                      <h3 className="font-heading text-2xl font-bold text-[#102019] tracking-tight">
-                        {member.name}
-                      </h3>
-                      <p className="text-xs sm:text-sm font-semibold text-[#f7841e]">
-                        {member.role}
-                      </p>
-                    </div>
-
-                    <p className="mt-2 rounded-[8px] bg-[#faf8f4] border border-[#efece6] p-3 text-sm font-bold text-[#102019] leading-relaxed">
-                      &ldquo;{member.quote}&rdquo;
-                    </p>
-                  </div>
-                </article>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+              {teamMembers.map((member) => (
+                <TeamMemberCard key={member.id} member={member} />
               ))}
             </div>
           </div>
@@ -588,5 +560,19 @@ export default async function AboutPage() {
         </section>
       </div>
     </>
+  );
+}
+
+export default function AboutPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#fcfbf9] flex items-center justify-center font-mono text-sm text-[#f7841e]">
+          Loading About Nepal Frontier Treks…
+        </div>
+      }
+    >
+      <AboutContent />
+    </Suspense>
   );
 }
