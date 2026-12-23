@@ -10,7 +10,7 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Our Team",
   description:
-    "Meet the licensed Sherpa expedition leaders, senior trekking guides, and Kathmandu operations crew at Nepal Frontier Trek.",
+    "Meet Senior Trekking Leader Sudip Simkhada, our government-licensed trekking guides, and Kathmandu operations crew at Nepal Frontier Treks.",
 };
 
 const FALLBACK_TEAM = [
@@ -78,7 +78,7 @@ async function OurTeamContent() {
         <CompanyPageHero
           eyebrow="Kathmandu & Khumbu Field Crew"
           title="Our Mountain Team"
-          subtitle="Senior Sherpa climbers, government-licensed trekking guides, wilderness medics, and Thamel operations staff who lead every departure directly."
+          subtitle="Senior Trekking Leader: Sudip Simkhada, alongside government-licensed trekking guides, wilderness medics, and Thamel operations staff who lead every departure directly."
           imageSrc="/images/trips/peak.jpg"
           imageAlt="High Himalayan ridge ascent led by Nepal Frontier Trek mountain guides"
         />

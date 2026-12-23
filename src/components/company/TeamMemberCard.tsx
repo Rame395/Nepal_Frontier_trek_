@@ -30,7 +30,7 @@ export function TeamMemberCard({ member }: { member: TeamCardMember }) {
             alt={member.alt}
             fill
             sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </div>
       </div>
@@ -52,7 +52,7 @@ export function TeamMemberCard({ member }: { member: TeamCardMember }) {
         {bio && (
           <div className="rounded-[10px] border border-[#efece6] bg-[#faf8f4] p-3.5 space-y-2">
             <p
-              className={`text-sm font-normal text-[#44403c] leading-relaxed whitespace-pre-line ${
+              className={`text-sm font-medium text-[#102019] leading-relaxed whitespace-pre-line ${
                 isLongBio && !expanded ? "line-clamp-4" : ""
               }`}
             >
