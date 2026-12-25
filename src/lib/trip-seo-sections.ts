@@ -96,11 +96,15 @@ function buildFallbackGuideContent(
     `Airport transfers, ${trip.start} – ${trip.end} logistics, and scheduled domestic flights or private vehicles`;
 
   switch (topic) {
-    case "difficulty":
+    case "difficulty": {
+      const isHighAlpine = trip.maxAltitude >= 4500;
       return {
         title: "Difficulty & Physical Preparation",
-        content: `Rated **${trip.difficulty}** over ${trip.days} ${trip.days === 1 ? "day" : "days"} reaching **${altLabel}**, this route rewards steady endurance rather than technical climbing skills.\n\n- Expect **5 to 7 hours of walking** on undulating stone steps, glacial moraine, or forest ridges.\n- Build aerobic fitness 6–8 weeks ahead with regular brisk hill walks, stair climbing, and weighted daypack hikes carrying 5–6 kg.`,
+        content: isHighAlpine
+          ? `Rated **${trip.difficulty}** over ${trip.days} ${trip.days === 1 ? "day" : "days"} reaching **${altLabel}**, this route rewards steady endurance rather than technical climbing skills.\n\n- Expect **5 to 7 hours of walking** across mountain trails, stone steps, and high-altitude glacial terrain.\n- Regular brisk walks, light cardio, and gradual pacing on the trail are ideal preparation.`
+          : `Rated **${trip.difficulty}** over ${trip.days} ${trip.days === 1 ? "day" : "days"} reaching **${altLabel}**, this route rewards a steady, comfortable pace rather than technical skills.\n\n- Expect **4 to 6 hours of walking** along stone steps, village paths, and scenic forest ridges.\n- Everyday walking fitness and regular light walks beforehand are plenty to enjoy the trail.`,
       };
+    }
     case "best-time":
       return {
         title: "Best Time to Trek",

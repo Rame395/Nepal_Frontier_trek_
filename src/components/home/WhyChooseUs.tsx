@@ -226,10 +226,10 @@ const HIGHLIGHTS: HighlightItem[] = [
   },
   {
     id: "customer-satisfaction",
-    tag: "25,000+ Travelers",
+    tag: "Trusted Reviews",
     title: "Customer Satisfaction",
     description:
-      "With over 25,000 delighted travelers and consistently high ratings, we let our track record do the talking.",
+      "Consistent high ratings from delighted trekkers and personal care from arrival to departure.",
     icon: <DirectPricingIcon />,
   },
   {
@@ -240,13 +240,6 @@ const HIGHLIGHTS: HighlightItem[] = [
       "Extra acclimatization days, preferred teahouse rooms, and daily schedules adjusted cleanly to your comfort.",
     icon: <TrailPacingIcon />,
   },
-];
-
-const METRICS = [
-  { value: "Since 2012", label: "Kathmandu Operations" },
-  { value: "25,000+", label: "Delighted Travelers" },
-  { value: "100%", label: "Salaried Local Crew" },
-  { value: "Direct", label: "Thamel Desk Pricing" },
 ];
 
 function TopographicPattern() {
@@ -347,20 +340,6 @@ export default function WhyChooseUs() {
               why every trip we run is backed by local expertise, safety-first
               planning, and a team that treats your journey like their own.
             </p>
-          </div>
-
-          {/* 2x2 Operational Proof Grid */}
-          <div className="rounded-[14px] border border-[#dcd4c6] bg-[#dcd4c6] overflow-hidden grid grid-cols-2 gap-px">
-            {METRICS.map((metric) => (
-              <div key={metric.value} className="bg-[#fcfbf8] p-4 sm:p-5">
-                <p className="font-heading text-2xl sm:text-[26px] font-semibold text-[#102019] leading-none tabular-nums">
-                  {metric.value}
-                </p>
-                <p className="mt-1.5 text-xs font-medium text-[#57534e]">
-                  {metric.label}
-                </p>
-              </div>
-            ))}
           </div>
 
           {/* Primary & Secondary Actions */}

@@ -6,10 +6,8 @@ import {
   ArrowLeft,
   ArrowRight,
   Calendar,
-  CheckCircle2,
   Clock,
   Mountain,
-  Sparkles,
   Tag,
 } from "lucide-react";
 import { FieldIcon } from "@/components/site/FieldIcon";
@@ -160,14 +158,6 @@ async function JournalArticleContent({
   const hasRichHtml = /<[a-z][\s\S]*>/i.test(post.content);
   const extractedFaqs = extractFaqsFromContent(post.content);
 
-  const keyTakeaways = Array.from(
-    new Set([
-      ...(post.telemetryWarning ? [post.telemetryWarning] : []),
-      ...(post.focusKeyword ? [`Topic: ${post.focusKeyword}`] : []),
-      ...extractedFaqs.slice(0, 3).map((f) => f.question),
-    ])
-  ).slice(0, 4);
-
   return (
     <div className="min-h-screen bg-[#fcfbf9] text-[#102019] pb-20">
       <ArticleReadingProgress />
@@ -268,32 +258,6 @@ async function JournalArticleContent({
 
         {/* Paper Editorial Article Body */}
         <article className="max-w-4xl mx-auto rounded-[14px] border border-[#e7e3dc] bg-white p-6 sm:p-10 lg:p-12 shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-8">
-          {/* Quick Summary & Key Takeaways (AEO / GEO block) */}
-          <div className="rounded-[12px] border border-[#e3ddd3] bg-[#faf8f4] p-5 sm:p-6 space-y-3">
-            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#f7841e]">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Quick Summary &amp; Key Takeaways</span>
-            </div>
-            <p className="text-sm sm:text-[15px] text-[#102019] leading-relaxed font-medium">
-              {post.excerpt}
-            </p>
-            {keyTakeaways.length > 0 && (
-              <ul className="grid gap-2 pt-1 sm:grid-cols-2">
-                {keyTakeaways.map((point) => (
-                  <li
-                    key={point}
-                    className="flex items-start gap-2 text-xs sm:text-[13px] text-[#57534e]"
-                  >
-                    <CheckCircle2
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#113224]"
-                      aria-hidden="true"
-                    />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
           {post.telemetryWarning && (
             <div className="rounded-[10px] border border-amber-500/30 bg-amber-50/70 px-5 py-4 flex items-center gap-3.5">
               <FieldIcon

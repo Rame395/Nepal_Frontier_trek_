@@ -31,7 +31,7 @@ const ADVANTAGES = [
   {
     icon: HeartHandshake,
     title: "Customer Satisfaction",
-    desc: "With over 25,000 delighted travelers and consistently high ratings, we let our track record do the talking.",
+    desc: "Consistent high ratings from delighted trekkers and personal care from arrival to departure.",
   },
   {
     icon: Mountain,
