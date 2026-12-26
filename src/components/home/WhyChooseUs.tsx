@@ -102,7 +102,7 @@ function SherpaGuidesIcon() {
   );
 }
 
-function DirectPricingIcon() {
+function CustomerSatisfactionIcon() {
   return (
     <svg
       viewBox="0 0 40 40"
@@ -112,7 +112,7 @@ function DirectPricingIcon() {
     >
       <defs>
         <linearGradient
-          id="nft-pricing-emerald"
+          id="nft-satisfaction-emerald"
           x1="4"
           y1="4"
           x2="34"
@@ -123,7 +123,7 @@ function DirectPricingIcon() {
           <stop offset="100%" stopColor="#047857" />
         </linearGradient>
         <linearGradient
-          id="nft-pricing-gold"
+          id="nft-satisfaction-gold"
           x1="23"
           y1="21"
           x2="37"
@@ -134,22 +134,18 @@ function DirectPricingIcon() {
           <stop offset="100%" stopColor="#f59e0b" />
         </linearGradient>
       </defs>
-      {/* Emerald price tag / verified shield */}
-      <rect x="4" y="5" width="28" height="28" rx="9" fill="url(#nft-pricing-emerald)" />
-      {/* Crisp USD mark */}
+      <rect x="4" y="5" width="28" height="28" rx="9" fill="url(#nft-satisfaction-emerald)" />
+      {/* Crisp 5-point star */}
       <path
-        d="M18 11.5V26.5M21.4 14.5C21.4 13.1 19.9 12.3 18 12.3C16.1 12.3 14.7 13.2 14.7 14.6C14.7 16.2 16.4 16.8 18.2 17.3C20.2 17.8 21.7 18.5 21.7 20.3C21.7 21.9 20.1 22.9 18 22.9C15.9 22.9 14.4 21.9 14.3 20.5"
-        stroke="#ffffff"
-        strokeWidth="2.3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M18 11.8L20.1 16.1L24.8 16.8L21.4 20.1L22.2 24.8L18 22.6L13.8 24.8L14.6 20.1L11.2 16.8L15.9 16.1L18 11.8Z"
+        fill="#ffffff"
       />
       {/* Gold verified badge */}
       <circle
         cx="29.5"
         cy="28.5"
         r="7.5"
-        fill="url(#nft-pricing-gold)"
+        fill="url(#nft-satisfaction-gold)"
         stroke="#fcfbf8"
         strokeWidth="1.8"
       />
@@ -230,7 +226,7 @@ const HIGHLIGHTS: HighlightItem[] = [
     title: "Customer Satisfaction",
     description:
       "Consistent high ratings from delighted trekkers and personal care from arrival to departure.",
-    icon: <DirectPricingIcon />,
+    icon: <CustomerSatisfactionIcon />,
   },
   {
     id: "custom-pace",
@@ -313,9 +309,9 @@ export default function WhyChooseUs() {
     >
       <TopographicPattern />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-        {/* Left Column: Balanced Editorial Story + Trust Metrics + Dual Actions */}
-        <div className="lg:col-span-5 flex flex-col justify-between gap-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        {/* Left Column: Editorial Story + Dual Actions */}
+        <div className="lg:col-span-5 flex flex-col justify-start gap-7 lg:sticky lg:top-28">
           <div className="space-y-5">
             <div className="space-y-3">
               <div className="flex items-center gap-2.5">
@@ -365,8 +361,8 @@ export default function WhyChooseUs() {
         <div className="lg:col-span-7 space-y-4">
           <div className="relative rounded-[16px] overflow-hidden border border-[#d6cdbe] bg-[#102019] aspect-[16/9] sm:aspect-[21/10] shadow-xs">
             <Image
-              src="/images/home-camp.jpg"
-              alt="Glowing expedition tents at Khumbu Glacier camp beneath Mount Everest at dusk"
+              src="/images/why-himalayas.jpg"
+              alt="Golden morning sunlight illuminating snow-covered Himalayan peaks above ridge trees in Nepal"
               fill
               sizes="(max-width: 1024px) 100vw, 58vw"
               className="object-cover object-center"
@@ -377,7 +373,7 @@ export default function WhyChooseUs() {
             />
             <div className="absolute inset-x-4 bottom-3 flex flex-wrap items-center justify-between gap-2">
               <span className="rounded-[6px] bg-[#102019]/80 backdrop-blur-xs border border-white/15 px-2.5 py-1 font-mono text-[11px] font-medium text-white/95 tabular-nums">
-                KHUMBU GLACIER CAMP · 5,364 M
+                NEPAL HIMALAYAN RIDGES · SUNRISE
               </span>
               <span className="hidden sm:inline-flex rounded-[6px] bg-[#102019]/80 backdrop-blur-xs border border-white/15 px-2.5 py-1 text-[11px] font-medium text-white/90">
                 TAAN · NMA · NTB Licensed
