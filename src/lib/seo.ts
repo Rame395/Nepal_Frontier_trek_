@@ -26,6 +26,18 @@ export function absoluteUrl(path: string): string {
   return `${getSiteUrl()}${clean}`;
 }
 
+/**
+ * WhatsApp and several social scrapers reject WebP in og:image; serve uploaded
+ * .webp assets via ?format=jpeg so link previews always render their Active Cover.
+ */
+export function toOgShareImageUrl(path: string): string {
+  const full = absoluteUrl(path);
+  if (/\/api\/uploads\/.+\.webp$/i.test(full)) {
+    return `${full}?format=jpeg`;
+  }
+  return full;
+}
+
 export interface PageSeoFallback {
   title?: string;
   description?: string;
@@ -69,7 +81,7 @@ export async function buildPageMetadata(
           "Nepal expeditions",
           "Nepal Frontier Trek",
         ];
-  const ogImage = absoluteUrl(
+  const ogImage = toOgShareImageUrl(
     seo?.ogImage || fallback?.ogImage || settings.defaultOgImage
   );
   const canonical = seo?.canonicalUrl || absoluteUrl(routePath);
@@ -127,7 +139,7 @@ export function buildTripMetadata(
     );
   const canonical =
     trip.canonicalUrl || absoluteUrl(`/destinations/${trip.slug}`);
-  const ogImage = absoluteUrl(
+  const ogImage = toOgShareImageUrl(
     trip.image || trip.ogImage || settings.defaultOgImage
   );
 
@@ -155,6 +167,7 @@ export function buildTripMetadata(
           width: 1200,
           height: 630,
           alt: trip.name,
+          type: ogImage.toLowerCase().endsWith(".png") ? "image/png" : "image/jpeg",
         },
       ],
     },
@@ -220,7 +233,7 @@ export function buildJournalMetadata(
     post.metaTitle || `${post.title} | Alpine Field Journal — ${settings.siteName}`;
   const description = post.metaDescription || post.excerpt;
   const canonical = post.canonicalUrl || absoluteUrl(`/journal/${post.slug}`);
-  const ogImage = absoluteUrl(
+  const ogImage = toOgShareImageUrl(
     post.ogImage || post.image || settings.defaultOgImage
   );
 

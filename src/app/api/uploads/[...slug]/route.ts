@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { NextResponse } from "next/server";
+import sharp from "sharp";
 
 const SAFE_SEGMENT = /^[a-zA-Z0-9._-]+$/;
 
@@ -12,7 +13,7 @@ const MIME_BY_EXT: Record<string, string> = {
 };
 
 export async function GET(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ slug: string[] }> }
 ) {
   try {
@@ -41,11 +42,21 @@ export async function GET(
     }
 
     const bytes = await readFile(resolved);
+    const wantsJpeg =
+      ext === ".webp" &&
+      new URL(request.url).searchParams.get("format") === "jpeg";
 
-    return new NextResponse(new Uint8Array(bytes), {
+    const outputBytes = wantsJpeg
+      ? await sharp(bytes)
+          .resize(1200, 630, { fit: "cover", position: "center" })
+          .jpeg({ quality: 84, mozjpeg: true })
+          .toBuffer()
+      : bytes;
+
+    return new NextResponse(new Uint8Array(outputBytes), {
       status: 200,
       headers: {
-        "Content-Type": contentType,
+        "Content-Type": wantsJpeg ? "image/jpeg" : contentType,
         "Content-Disposition": "inline",
         "X-Content-Type-Options": "nosniff",
         "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox",
