@@ -127,7 +127,9 @@ export function buildTripMetadata(
     );
   const canonical =
     trip.canonicalUrl || absoluteUrl(`/destinations/${trip.slug}`);
-  const ogImage = absoluteUrl(trip.ogImage || trip.image);
+  const ogImage = absoluteUrl(
+    trip.image || trip.ogImage || settings.defaultOgImage
+  );
 
   return {
     title: formatNextTitle(title, settings.siteName),

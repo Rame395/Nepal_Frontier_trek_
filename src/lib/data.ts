@@ -486,7 +486,9 @@ export async function getPageSeo(routePath: string): Promise<PageSeoDTO | null> 
     ogTitle: row.ogTitle,
     ogDescription: row.ogDescription,
     ogImage:
-      row.ogImage && row.ogImage !== "/images/trips/hero-ama-dablam.jpg"
+      row.ogImage &&
+      row.ogImage !== "/images/trips/hero-ama-dablam.jpg" &&
+      row.ogImage !== "/images/cta-himalaya-bg.jpg"
         ? row.ogImage
         : DEFAULT_SITE_SETTINGS.defaultOgImage,
     canonicalUrl: row.canonicalUrl,

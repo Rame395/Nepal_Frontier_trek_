@@ -236,10 +236,13 @@ export async function PATCH(
           ...(d.focusKeyword !== undefined
             ? { focusKeyword: d.focusKeyword || null }
             : {}),
-          ...(d.ogImage !== undefined
+          ...(d.image !== undefined &&
+          (d.ogImage === undefined ||
+            !d.ogImage ||
+            d.ogImage === existing.ogImage)
+            ? { ogImage: d.image }
+            : d.ogImage !== undefined
             ? { ogImage: d.ogImage || d.image || null }
-            : d.image !== undefined
-            ? { ogImage: existing.ogImage || d.image }
             : {}),
           ...(d.canonicalUrl !== undefined
             ? { canonicalUrl: d.canonicalUrl || null }

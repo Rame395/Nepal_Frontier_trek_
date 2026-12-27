@@ -320,7 +320,7 @@ export default function WhyChooseUs() {
                   <span className="h-[3px] w-6 rounded-full bg-[#f7841e]" />
                 </div>
                 <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#b85605]">
-                  Field Operations · Thamel, Kathmandu
+                  Since 2026 · Field Operations · Kathmandu
                 </p>
               </div>
 
