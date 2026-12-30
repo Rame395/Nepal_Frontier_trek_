@@ -185,6 +185,7 @@ export interface AdminTripEditorDTO {
   isFeatured: boolean;
   isTopTrek?: boolean;
   featuredOrder: number;
+  focusKeyword: string | null;
   metaTitle: string | null;
   metaDescription: string | null;
   itinerary: AdminItineraryDayDTO[];
@@ -290,6 +291,7 @@ interface TripFormState {
   isFeatured: boolean;
   isTopTrek: boolean;
   featuredOrder: string;
+  focusKeyword: string;
   metaTitle: string;
   metaDescription: string;
   itinerary: ItineraryDraft[];
@@ -390,6 +392,7 @@ function buildInitialFormState(
       isFeatured: false,
       isTopTrek: false,
       featuredOrder: "0",
+      focusKeyword: "",
       metaTitle: "",
       metaDescription: "",
       itinerary: [
@@ -479,6 +482,7 @@ function buildInitialFormState(
     isFeatured: trip.isFeatured,
     isTopTrek: Boolean(trip.isTopTrek),
     featuredOrder: String(trip.featuredOrder),
+    focusKeyword: trip.focusKeyword ?? "",
     metaTitle: trip.metaTitle ?? "",
     metaDescription: trip.metaDescription ?? "",
     itinerary: trip.itinerary.map((d) => ({
@@ -1590,6 +1594,7 @@ export default function AdminTripEditorClient({
       isFeatured: form.isFeatured,
       isTopTrek: form.isTopTrek,
       featuredOrder: Number.parseInt(form.featuredOrder || "0", 10) || 0,
+      focusKeyword: form.focusKeyword.trim() || null,
       metaTitle: form.metaTitle.trim() || null,
       metaDescription: form.metaDescription.trim() || null,
       itinerary: cleanItinerary,
@@ -1997,6 +2002,9 @@ export default function AdminTripEditorClient({
             isPublished: true,
           }))
         : prev.reviews,
+      focusKeyword:
+        (trip as { focusKeyword?: string | null }).focusKeyword ||
+        prev.focusKeyword,
       metaTitle: trip.metaTitle || prev.metaTitle,
       metaDescription: trip.metaDescription || prev.metaDescription,
       isPublished: false,
@@ -2610,7 +2618,23 @@ export default function AdminTripEditorClient({
               />
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div>
+                <label className={LABEL_CLS}>Focus Keyword (SEO)</label>
+                <input
+                  type="text"
+                  disabled={!canWrite}
+                  value={form.focusKeyword}
+                  onChange={(e) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      focusKeyword: e.target.value,
+                    }))
+                  }
+                  placeholder="e.g. Annapurna Circuit Trek with Tilicho Lake"
+                  className={INPUT_CLS}
+                />
+              </div>
               <div>
                 <label className={LABEL_CLS}>SEO Meta Title (Optional)</label>
                 <input
