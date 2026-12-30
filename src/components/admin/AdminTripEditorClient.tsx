@@ -186,6 +186,7 @@ export interface AdminTripEditorDTO {
   isTopTrek?: boolean;
   featuredOrder: number;
   focusKeyword: string | null;
+  metaKeywords: string[];
   metaTitle: string | null;
   metaDescription: string | null;
   itinerary: AdminItineraryDayDTO[];
@@ -292,6 +293,7 @@ interface TripFormState {
   isTopTrek: boolean;
   featuredOrder: string;
   focusKeyword: string;
+  metaKeywords: string;
   metaTitle: string;
   metaDescription: string;
   itinerary: ItineraryDraft[];
@@ -393,6 +395,7 @@ function buildInitialFormState(
       isTopTrek: false,
       featuredOrder: "0",
       focusKeyword: "",
+      metaKeywords: "",
       metaTitle: "",
       metaDescription: "",
       itinerary: [
@@ -483,6 +486,7 @@ function buildInitialFormState(
     isTopTrek: Boolean(trip.isTopTrek),
     featuredOrder: String(trip.featuredOrder),
     focusKeyword: trip.focusKeyword ?? "",
+    metaKeywords: (trip.metaKeywords ?? []).join(", "),
     metaTitle: trip.metaTitle ?? "",
     metaDescription: trip.metaDescription ?? "",
     itinerary: trip.itinerary.map((d) => ({
@@ -1595,6 +1599,10 @@ export default function AdminTripEditorClient({
       isTopTrek: form.isTopTrek,
       featuredOrder: Number.parseInt(form.featuredOrder || "0", 10) || 0,
       focusKeyword: form.focusKeyword.trim() || null,
+      metaKeywords: form.metaKeywords
+        .split(",")
+        .map((k) => k.trim())
+        .filter(Boolean),
       metaTitle: form.metaTitle.trim() || null,
       metaDescription: form.metaDescription.trim() || null,
       itinerary: cleanItinerary,
@@ -2005,6 +2013,11 @@ export default function AdminTripEditorClient({
       focusKeyword:
         (trip as { focusKeyword?: string | null }).focusKeyword ||
         prev.focusKeyword,
+      metaKeywords:
+        Array.isArray((trip as { metaKeywords?: string[] }).metaKeywords) &&
+        (trip as { metaKeywords?: string[] }).metaKeywords!.length > 0
+          ? (trip as { metaKeywords?: string[] }).metaKeywords!.join(", ")
+          : prev.metaKeywords,
       metaTitle: trip.metaTitle || prev.metaTitle,
       metaDescription: trip.metaDescription || prev.metaDescription,
       isPublished: false,
@@ -2618,7 +2631,7 @@ export default function AdminTripEditorClient({
               />
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label className={LABEL_CLS}>Focus Keyword (SEO)</label>
                 <input
@@ -2632,6 +2645,24 @@ export default function AdminTripEditorClient({
                     }))
                   }
                   placeholder="e.g. Annapurna Circuit Trek with Tilicho Lake"
+                  className={INPUT_CLS}
+                />
+              </div>
+              <div>
+                <label className={LABEL_CLS}>
+                  Secondary / Meta Keywords (Comma-Separated)
+                </label>
+                <input
+                  type="text"
+                  disabled={!canWrite}
+                  value={form.metaKeywords}
+                  onChange={(e) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      metaKeywords: e.target.value,
+                    }))
+                  }
+                  placeholder="e.g. Tilicho Lake Trek, Thorong La Pass, Annapurna Trekking"
                   className={INPUT_CLS}
                 />
               </div>

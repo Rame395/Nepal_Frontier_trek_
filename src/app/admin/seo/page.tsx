@@ -23,6 +23,7 @@ async function AdminSeoGate() {
           name: true,
           metaTitle: true,
           metaDescription: true,
+          focusKeyword: true,
           metaKeywords: true,
           ogImage: true,
           image: true,
@@ -86,7 +87,9 @@ async function AdminSeoGate() {
       editPath: `/admin/trips/${t.id}`,
       metaTitle: (t.metaTitle || "").trim(),
       metaDescription: (t.metaDescription || "").trim(),
-      hasFocusKeyword: (t.metaKeywords?.length ?? 0) > 0,
+      hasFocusKeyword:
+        Boolean((t.focusKeyword || "").trim()) ||
+        (t.metaKeywords?.length ?? 0) > 0,
       hasOgImage: Boolean((t.ogImage || t.image || "").trim()),
     })),
     ...posts.map((p) => ({

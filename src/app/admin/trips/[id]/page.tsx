@@ -112,6 +112,7 @@ async function AdminEditTripGate({
     isTopTrek: Boolean(trip.isTopTrek),
     featuredOrder: trip.featuredOrder,
     focusKeyword: trip.focusKeyword,
+    metaKeywords: trip.metaKeywords,
     metaTitle: trip.metaTitle,
     metaDescription: trip.metaDescription,
     itinerary: trip.itinerary.map((d) => ({
