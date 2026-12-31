@@ -78,7 +78,7 @@ async function OurTeamContent() {
         <CompanyPageHero
           eyebrow="Kathmandu & Khumbu Field Crew"
           title="Our Mountain Team"
-          subtitle="Senior Trekking Leader: Sudip Simkhada, alongside government-licensed trekking guides, wilderness medics, and Thamel operations staff who lead every departure directly."
+          subtitle="Senior Trekking Leader: Sudip Simkhada, alongside government-licensed trekking guides, wilderness medics, and Kathmandu operations staff who lead every departure directly."
           imageSrc="/images/trips/peak.jpg"
           imageAlt="High Himalayan ridge ascent led by Nepal Frontier Trek mountain guides"
         />

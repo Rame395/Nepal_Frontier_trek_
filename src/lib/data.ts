@@ -199,7 +199,7 @@ const DEFAULT_SITE_SETTINGS: SiteSettingDTO = {
   contactEmail: "info@nepalfrontiertreks.com",
   contactPhone: "+977-1-4700000",
   whatsappNumber: "+977 984-9762294",
-  officeAddress: "Thamel, Kathmandu 44600, Nepal",
+  officeAddress: "Lolang, Kathmandu 44600, Nepal",
   officeHours: "Sun–Fri · 9 AM – 6 PM NPT",
   footerDescription:
     "Kathmandu-based trekking and mountaineering outfitter leading small groups across Nepal, Tibet, and Bhutan with local Sherpa leadership.",

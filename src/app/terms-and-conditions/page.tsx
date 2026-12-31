@@ -7,7 +7,7 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Terms and Conditions",
   description:
-    "Booking terms, 20% deposit, payment methods, free Nepal trip postponement, cancellation policy, travel insurance, and flight delay rules for Nepal Frontier Treks, Thamel, Kathmandu.",
+    "Booking terms, 20% deposit, payment methods, free Nepal trip postponement, cancellation policy, travel insurance, and flight delay rules for Nepal Frontier Treks, Lolang, Kathmandu.",
 };
 
 interface TermsSection {
@@ -22,7 +22,7 @@ const SECTIONS: TermsSection[] = [
     id: "overview",
     title: "1. Introduction & Acceptance",
     paragraphs: [
-      "Nepal Frontier Treks (Thamel, Kathmandu) is a dependable, government-registered trekking and expedition company in Nepal (Govt. Regd. 411385/83/84 · TAAN · NMA · NTB) dedicated to delivering safe, well-organized Himalayan journeys with guest satisfaction and happiness as our foremost priority.",
+      "Nepal Frontier Treks (Lolang, Kathmandu) is a dependable, government-registered trekking and expedition company in Nepal (Govt. Regd. 411385/83/84 · TAAN · NMA · NTB) dedicated to delivering safe, well-organized Himalayan journeys with guest satisfaction and happiness as our foremost priority.",
       "Please read these Terms and Conditions carefully before confirming your reservation. These terms take effect from the date you book your trip with us.",
     ],
   },
@@ -125,7 +125,7 @@ const SECTIONS: TermsSection[] = [
     title: "13. Direct Bookings, Website Updates & Governing Law",
     paragraphs: [
       "These Terms and Conditions apply exclusively to trips booked directly with Nepal Frontier Treks. If you book a trip with us through any third-party agency, partner, or reseller, you are governed by that third party's terms and conditions.",
-      "We are not liable for any losses sustained due to routine updates or modifications to our website. All services operated by Nepal Frontier Treks (Govt. Regd. 411385/83/84, Thamel, Kathmandu) are governed by the tourism and civil laws of Nepal.",
+      "We are not liable for any losses sustained due to routine updates or modifications to our website. All services operated by Nepal Frontier Treks (Govt. Regd. 411385/83/84, Lolang, Kathmandu) are governed by the tourism and civil laws of Nepal.",
     ],
   },
 ];
@@ -145,10 +145,10 @@ export default function TermsAndConditionsPage() {
         <CompanyPageHero
           eyebrow="Company · Booking Agreement"
           title="Terms and Conditions"
-          subtitle="Clear booking terms, deposit & payment rules, free Nepal trip postponement, travel insurance requirements, and trekker responsibilities with Nepal Frontier Treks, Thamel, Kathmandu."
+          subtitle="Clear booking terms, deposit & payment rules, free Nepal trip postponement, travel insurance requirements, and trekker responsibilities with Nepal Frontier Treks, Lolang, Kathmandu."
           imageSrc="/images/trips/gokyo.jpg"
           imageAlt="Turquoise Gokyo lakes and glacial ridges in the Everest region"
-          metaNote="Last updated: December 2026 · Nepal Frontier Treks, Thamel, Kathmandu"
+          metaNote="Last updated: December 2026 · Nepal Frontier Treks, Lolang, Kathmandu"
         />
 
         <div className="w-full py-12 sm:py-16 px-5 sm:px-8">

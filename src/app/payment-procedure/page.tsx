@@ -25,7 +25,7 @@ const STEPS = [
   {
     step: "Step 03",
     title: "Remaining 80% Balance in Kathmandu",
-    desc: "Settle the remaining balance during your pre-trek briefing at our Thamel office before departure via cash, card, or wire confirmation.",
+    desc: "Settle the remaining balance during your pre-trek briefing at our Kathmandu office before departure via cash, card, or wire confirmation.",
   },
 ];
 
@@ -46,7 +46,7 @@ const PAYMENT_METHODS = [
   {
     icon: CreditCard,
     title: "Visa, MasterCard & American Express",
-    subtitle: "Pay online by invoice link or at our Thamel desk",
+    subtitle: "Pay online by invoice link or at our Kathmandu desk",
     details: [
       "Accepted Cards: Visa, MasterCard, American Express, UnionPay",
       "Instant digital receipt issued on confirmation",

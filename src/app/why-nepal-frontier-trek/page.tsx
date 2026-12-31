@@ -63,7 +63,7 @@ export default function WhyNepalFrontierTrekPage() {
 
       <div className="min-h-screen bg-[#fcfbf9] text-[#102019]">
         <CompanyPageHero
-          eyebrow="The Nepal Frontier Difference · Thamel, Kathmandu"
+          eyebrow="The Nepal Frontier Difference · Lolang, Kathmandu"
           title="Why Nepal Frontier Trek"
           subtitle="Since day one, we've believed that trekking in Nepal should be handled by people who actually know the mountains. That's why every trip we run is backed by local expertise, safety-first planning, and a team that treats your journey like their own."
           imageSrc="/images/trips/annapurna.jpg"

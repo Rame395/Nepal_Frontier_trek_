@@ -218,7 +218,7 @@ export default function Footer({ settings }: { settings?: SiteSettingDTO }) {
   const whatsappDigits = whatsappNumber.replace(/[^\d]/g, "");
   const whatsappUrl = whatsappDigits ? `https://wa.me/${whatsappDigits}` : "";
   const officeAddress =
-    settings?.officeAddress || "Thamel, Kathmandu 44600, Nepal";
+    settings?.officeAddress || "Lolang, Kathmandu 44600, Nepal";
   const officeHours = settings?.officeHours || "Sun–Fri · 9 AM – 6 PM NPT";
   const footerDescription =
     settings?.footerDescription ||
