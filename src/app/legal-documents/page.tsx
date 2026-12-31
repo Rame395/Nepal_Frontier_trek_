@@ -18,12 +18,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const LEGAL_CREDENTIALS = [
   {
-    code: "Reg. No. 58177/068/069",
+    code: "Reg. No. 411385/83/84",
     authority: "Office of Company Registrar",
     ministry: "Government of Nepal · Ministry of Industry",
     title: "Company Registration Certificate",
     summary:
-      "Registered private limited adventure and trekking operator incorporated in Kathmandu, Nepal under Nepal Frontier Trek Pvt. Ltd.",
+      "Registered adventure and trekking operator incorporated in Kathmandu, Nepal under Nepal Frontier Treks.",
     icon: Building2,
   },
   {

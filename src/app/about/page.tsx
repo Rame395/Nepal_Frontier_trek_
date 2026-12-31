@@ -176,7 +176,7 @@ const ACCREDITATIONS = [
     desc: "Certified for trekking peaks, fixed-rope glacier crossings, and technical alpine climbs.",
   },
   {
-    badge: "Govt. Reg. 58177",
+    badge: "Govt. Reg. 411385/83/84",
     org: "Office of Company Registrar",
     desc: "Fully registered Nepali corporation with transparent accounting and fiscal security.",
   },

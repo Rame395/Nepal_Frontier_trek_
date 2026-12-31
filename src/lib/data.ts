@@ -203,7 +203,7 @@ const DEFAULT_SITE_SETTINGS: SiteSettingDTO = {
   officeHours: "Sun–Fri · 9 AM – 6 PM NPT",
   footerDescription:
     "Kathmandu-based trekking and mountaineering outfitter leading small groups across Nepal, Tibet, and Bhutan with local Sherpa leadership.",
-  registrationNo: "Govt. Regd. 58177/068/069 · TAAN · NMA · NTB",
+  registrationNo: "Govt. Regd. 411385/83/84 · TAAN · NMA · NTB",
   australiaWhatsapp: "+61 426 378 149",
   japanWhatsapp: "+81 80 4107 0813",
   defaultCurrency: "USD",
@@ -428,7 +428,10 @@ export async function getAdminSiteSettings(): Promise<SiteSettingDTO> {
     officeHours: row.officeHours ?? DEFAULT_SITE_SETTINGS.officeHours,
     footerDescription:
       row.footerDescription ?? DEFAULT_SITE_SETTINGS.footerDescription,
-    registrationNo: row.registrationNo ?? DEFAULT_SITE_SETTINGS.registrationNo,
+    registrationNo:
+      row.registrationNo && !row.registrationNo.includes("58177")
+        ? row.registrationNo
+        : DEFAULT_SITE_SETTINGS.registrationNo,
     australiaWhatsapp:
       row.australiaWhatsapp ?? DEFAULT_SITE_SETTINGS.australiaWhatsapp,
     japanWhatsapp: row.japanWhatsapp ?? DEFAULT_SITE_SETTINGS.japanWhatsapp,

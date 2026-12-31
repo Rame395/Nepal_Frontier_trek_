@@ -7,7 +7,7 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Terms and Conditions",
   description:
-    "Booking terms, 20% deposit, payment methods, free Nepal trip postponement, cancellation policy, travel insurance, and flight delay rules for Nepal Frontier Treks Pvt. Ltd.",
+    "Booking terms, 20% deposit, payment methods, free Nepal trip postponement, cancellation policy, travel insurance, and flight delay rules for Nepal Frontier Treks, Thamel, Kathmandu.",
 };
 
 interface TermsSection {
@@ -22,7 +22,7 @@ const SECTIONS: TermsSection[] = [
     id: "overview",
     title: "1. Introduction & Acceptance",
     paragraphs: [
-      "Nepal Frontier Treks Pvt. Ltd. is a dependable, government-registered trekking and expedition company in Nepal (Govt. Regd. 58177/068/069 · TAAN · NMA · NTB) dedicated to delivering safe, well-organized Himalayan journeys with guest satisfaction and happiness as our foremost priority.",
+      "Nepal Frontier Treks (Thamel, Kathmandu) is a dependable, government-registered trekking and expedition company in Nepal (Govt. Regd. 411385/83/84 · TAAN · NMA · NTB) dedicated to delivering safe, well-organized Himalayan journeys with guest satisfaction and happiness as our foremost priority.",
       "Please read these Terms and Conditions carefully before confirming your reservation. These terms take effect from the date you book your trip with us.",
     ],
   },
@@ -40,7 +40,7 @@ const SECTIONS: TermsSection[] = [
     title: "3. Mode of Payment (WhatsApp Coordination)",
     paragraphs: [
       "All booking deposits and payment arrangements are coordinated directly with our Kathmandu operations desk via WhatsApp (+977 984-9762294). Once you confirm your trip dates on WhatsApp, our team shares your official booking invoice and verified payment instructions.",
-      "Accepted Settlement Options via WhatsApp: International bank wire transfer (SWIFT — Beneficiary: Nepal Frontier Treks Pvt. Ltd., Thamel, Kathmandu 44600, Nepal), secure card payment link (Visa, MasterCard, American Express, UnionPay — subject to a 3.5% merchant processing fee), or cash on arrival in Kathmandu for the remaining balance.",
+      "Accepted Settlement Options via WhatsApp: International bank wire transfer (SWIFT — Beneficiary: Nepal Frontier Treks · Account No.: 18901040253239 · Nepal Investment Mega Bank, Khusibun, Kathmandu, Nepal), secure card payment link (Visa, MasterCard, American Express, UnionPay — subject to a 3.5% merchant processing fee), or cash on arrival in Kathmandu for the remaining balance.",
       "Note: Any bank service charges for submitting a deposit or wire transfer are the responsibility of the client. Please share your transfer receipt or payment confirmation directly in our WhatsApp chat so we can lock in your permits and flights immediately.",
     ],
     link: {
@@ -77,7 +77,7 @@ const SECTIONS: TermsSection[] = [
     title: "7. Risk & Liabilities",
     paragraphs: [
       "All Nepal, Tibet, and Bhutan tours are operated strictly under the rules and regulations of the tourism authorities of the respective country.",
-      "Nepal Frontier Treks Pvt. Ltd. is not liable for itinerary changes or cancellations resulting from unavoidable circumstances beyond our control, including changes in government rules or restrictions, natural disasters, political instability, flight delays or cancellations, illness, accidents, or vehicle breakdowns. Any extra costs incurred due to such events must be borne by the client, which is why comprehensive travel insurance is mandatory.",
+      "Nepal Frontier Treks is not liable for itinerary changes or cancellations resulting from unavoidable circumstances beyond our control, including changes in government rules or restrictions, natural disasters, political instability, flight delays or cancellations, illness, accidents, or vehicle breakdowns. Any extra costs incurred due to such events must be borne by the client, which is why comprehensive travel insurance is mandatory.",
     ],
   },
   {
@@ -93,7 +93,7 @@ const SECTIONS: TermsSection[] = [
     title: "9. Unforeseen Circumstances",
     paragraphs: [
       "If your trip is cancelled or disrupted due to force majeure or circumstances beyond our control—including natural disasters, extreme weather conditions, political instability, government restrictions, or safety concerns—cash refunds are not issued.",
-      "However, the full amount paid will be retained as a trip credit for future travel with Nepal Frontier Treks Pvt. Ltd. This credit may be applied toward an alternative itinerary or rescheduled trip within Nepal at a later date, subject to availability and operational feasibility.",
+      "However, the full amount paid will be retained as a trip credit for future travel with Nepal Frontier Treks. This credit may be applied toward an alternative itinerary or rescheduled trip within Nepal at a later date, subject to availability and operational feasibility.",
     ],
   },
   {
@@ -109,14 +109,14 @@ const SECTIONS: TermsSection[] = [
     title: "11. Flight Delay & Cancellation",
     paragraphs: [
       "Domestic mountain flights in Nepal are weather-dependent and delays or cancellations are common during poor visibility—particularly in the Everest (Lukla), Annapurna (Jomsom), Dolpo, Simikot, and Jumla regions.",
-      "We strongly advise carrying extra funds for meals and accommodation in the event of flight holds. Nepal Frontier Treks Pvt. Ltd. is not responsible for additional personal expenses incurred due to weather-related flight delays or cancellations, so please plan buffer days and travel insurance accordingly.",
+      "We strongly advise carrying extra funds for meals and accommodation in the event of flight holds. Nepal Frontier Treks is not responsible for additional personal expenses incurred due to weather-related flight delays or cancellations, so please plan buffer days and travel insurance accordingly.",
     ],
   },
   {
     id: "during-the-tour",
     title: "12. Conduct During the Tour",
     paragraphs: [
-      "If a client engages in any unlawful, prohibited, or inappropriate activity during a trek or tour and is consequently detained, fined, deported, or required to leave Nepal, Tibet, or Bhutan by local authorities, Nepal Frontier Treks Pvt. Ltd. bears no responsibility for refunds, compensation, or recovery of unused services.",
+      "If a client engages in any unlawful, prohibited, or inappropriate activity during a trek or tour and is consequently detained, fined, deported, or required to leave Nepal, Tibet, or Bhutan by local authorities, Nepal Frontier Treks bears no responsibility for refunds, compensation, or recovery of unused services.",
       "All costs, penalties, legal fees, or consequences arising from such actions shall be borne entirely by the client.",
     ],
   },
@@ -124,8 +124,8 @@ const SECTIONS: TermsSection[] = [
     id: "direct-booking-warning",
     title: "13. Direct Bookings, Website Updates & Governing Law",
     paragraphs: [
-      "These Terms and Conditions apply exclusively to trips booked directly with Nepal Frontier Treks Pvt. Ltd. If you book a trip with us through any third-party agency, partner, or reseller, you are governed by that third party's terms and conditions.",
-      "We are not liable for any losses sustained due to routine updates or modifications to our website. All services operated by Nepal Frontier Treks Pvt. Ltd. (Govt. Regd. 58177/068/069, Thamel, Kathmandu) are governed by the tourism and civil laws of Nepal.",
+      "These Terms and Conditions apply exclusively to trips booked directly with Nepal Frontier Treks. If you book a trip with us through any third-party agency, partner, or reseller, you are governed by that third party's terms and conditions.",
+      "We are not liable for any losses sustained due to routine updates or modifications to our website. All services operated by Nepal Frontier Treks (Govt. Regd. 411385/83/84, Thamel, Kathmandu) are governed by the tourism and civil laws of Nepal.",
     ],
   },
 ];
@@ -145,10 +145,10 @@ export default function TermsAndConditionsPage() {
         <CompanyPageHero
           eyebrow="Company · Booking Agreement"
           title="Terms and Conditions"
-          subtitle="Clear booking terms, deposit & payment rules, free Nepal trip postponement, travel insurance requirements, and trekker responsibilities with Nepal Frontier Treks Pvt. Ltd."
+          subtitle="Clear booking terms, deposit & payment rules, free Nepal trip postponement, travel insurance requirements, and trekker responsibilities with Nepal Frontier Treks, Thamel, Kathmandu."
           imageSrc="/images/trips/gokyo.jpg"
           imageAlt="Turquoise Gokyo lakes and glacial ridges in the Everest region"
-          metaNote="Last updated: December 2026 · Nepal Frontier Treks Pvt. Ltd., Thamel, Kathmandu"
+          metaNote="Last updated: December 2026 · Nepal Frontier Treks, Thamel, Kathmandu"
         />
 
         <div className="w-full py-12 sm:py-16 px-5 sm:px-8">

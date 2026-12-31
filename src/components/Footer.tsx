@@ -224,7 +224,7 @@ export default function Footer({ settings }: { settings?: SiteSettingDTO }) {
     settings?.footerDescription ||
     "Kathmandu-based trekking and mountaineering outfitter leading small groups across Nepal, Tibet, and Bhutan with local Himalayan leadership.";
   const registrationNo =
-    settings?.registrationNo || "Govt. Regd. 58177/068/069 · TAAN · NMA · NTB";
+    settings?.registrationNo || "Govt. Regd. 411385/83/84 · TAAN · NMA · NTB";
 
   const facebookUrl = settings?.facebookUrl?.trim() || "https://facebook.com";
   const instagramUrl = settings?.instagramUrl?.trim() || "https://instagram.com";

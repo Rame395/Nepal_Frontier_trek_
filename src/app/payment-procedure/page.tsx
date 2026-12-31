@@ -35,10 +35,12 @@ const PAYMENT_METHODS = [
     title: "International Bank Wire (SWIFT)",
     subtitle: "Recommended for advance deposits & group bookings",
     details: [
-      "Beneficiary: Nepal Frontier Trek Pvt. Ltd.",
+      "Beneficiary: Nepal Frontier Treks",
+      "Account No.: 18901040253239",
+      "Bank: Nepal Investment Mega Bank, Khusibun, Kathmandu, Nepal",
       "Currency: US Dollars (USD)",
       "Processing Time: 2–4 international business days",
-      "Please send your wire receipt copy so we can log your booking immediately before funds clear.",
+      "Please share your wire receipt copy via WhatsApp (+977 984-9762294) so we can log your booking immediately before funds clear.",
     ],
   },
   {
